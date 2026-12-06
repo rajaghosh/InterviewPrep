@@ -962,7 +962,7 @@ graph LR
 
 ## 1. What Is the 4-Pillar Stack?
 
-![Azure AI 4-Pillar Stack](/Users/rajaghosh/.gemini/antigravity-ide/brain/4177991c-2393-4900-8d67-f779501bfbd4/azure_ai_4pillars_1782622953356.png)
+![Azure AI 4-Pillar Stack](../generated-diagrams/azure_ai_4pillars.svg)
 
 **Agentic AI**, **Azure AI Foundry**, **Semantic Kernel**, and **Azure AI Search** form Microsoft's unified, production-grade enterprise stack for building autonomous, data-grounded multi-agent applications.
 
@@ -1016,7 +1016,7 @@ flowchart TD
 
 ### Agentic Design Patterns
 
-![Agentic AI Design Patterns](/Users/rajaghosh/.gemini/antigravity-ide/brain/4177991c-2393-4900-8d67-f779501bfbd4/agentic_ai_patterns_1782622983036.png)
+![Agentic AI Design Patterns](../generated-diagrams/agentic_ai_patterns.svg)
 
 #### Pattern 1: Sequential Pipeline
 
@@ -1199,7 +1199,7 @@ flowchart LR
 
 **Semantic Kernel (SK)** is Microsoft's open-source, code-first SDK for building, managing, and programmatically orchestrating AI agents and workflows. It's the **programming bridge** between LLMs and your application logic.
 
-![Semantic Kernel SDK Architecture](/Users/rajaghosh/.gemini/antigravity-ide/brain/4177991c-2393-4900-8d67-f779501bfbd4/semantic_kernel_overview_1782623016562.png)
+![Semantic Kernel SDK Architecture](../generated-diagrams/semantic_kernel_overview.svg)
 
 ### Language Support
 
@@ -1359,7 +1359,7 @@ SK Plugin  →  Foundry Agent Tool  →  Production Agent Service
 
 **Azure AI Search** (formerly Azure Cognitive Search) is the enterprise **search and retrieval engine** purpose-built for **Retrieval-Augmented Generation (RAG)**. It goes far beyond keyword search — it's an intelligent knowledge retrieval system.
 
-![Azure AI Search Agentic Retrieval](/Users/rajaghosh/.gemini/antigravity-ide/brain/4177991c-2393-4900-8d67-f779501bfbd4/azure_ai_search_rag_1782622998584.png)
+![Azure AI Search Agentic Retrieval](../generated-diagrams/azure_ai_search_rag.svg)
 
 ### 5.1 The Search Stack
 
@@ -1455,7 +1455,7 @@ During indexing, you can apply **AI Skillsets** to enrich documents before stori
 
 ## 6. How They Work Together (End-to-End Flow)
 
-![Architecture Flow Diagram](/Users/rajaghosh/.gemini/antigravity-ide/brain/4177991c-2393-4900-8d67-f779501bfbd4/azure_ai_stack_flow_1782622962316.png)
+![Architecture Flow Diagram](../generated-diagrams/azure_ai_stack_flow.svg)
 
 ### The Production Flow
 

@@ -175,7 +175,7 @@ if __name__ == "__main__":
     
     # Write a test case modeling the 100-to-50 dynamic behavior
     with open("./workspace/doc1.md", "w") as f:
-        f.write("# Cloud Storage Setup\nDeploy AWS S3 configurations.\n![Arch](s3_diag.png)\nUse multi-factor authentication.")
+        f.write("# Cloud Storage Setup\nDeploy AWS S3 configurations.\n![Arch](../generated-diagrams/s3_diag.svg)\nUse multi-factor authentication.")
     with open("./workspace/doc2.md", "w") as f:
         f.write("# Cloud Storage Configurations\nDeploy AWS S3 bucket profiles.\nEnsure data encryption is active at rest.")
     with open("./workspace/doc3.md", "w") as f:

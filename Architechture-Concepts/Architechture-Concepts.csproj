@@ -14,4 +14,8 @@
     <Compile Include="AdditionalConcept-TBD.txt" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="AI Artifacts\" />
+  </ItemGroup>
+
 </Project>
