@@ -1,0 +1,554 @@
+Evolution of Agentic AI: Timeline
+Agentic AI has naturally evolved from GenAI LLM
+
+
+Solo LLM (2022) -> RAG (2023) -> Simple Agents (2024) -> Multi Agents (2025+)
+
+1. Solo LLM - Raw generation
+Ai generates content and can decide the output based on input guidance. Eg ideas/code, translate
+Ex - Translate & localize finance team outputs for target sales, partner, and customer teams.
+
+
+2. RAG - Reduce Hallucinations
+AI generates with contextually relevant guidance retrieved from memory
+Ex - Quickly lookup, summarize, and answer questions towards company product specs and pricing rules.
+
+
+3. Simple Agents - Self correct errors
+AI can plan, use tools and memory and iteratively reflect to act and perform multi-step reasoning
+Ex - Guide sales and support teams through bundling process, pulling data & submitting transactions
+
+
+4. Multi-Agent Fleets - Breakdown & solve complex use case
+Multiple Agents work collaboratively to solve complex tasks.
+Ex - Develop and organize sales campaign for target client, including scheduling, content prep, solution design
+
+
+
+Architechture Evolution: From AI Agents to Agentic AI systems
+
+LLM workflow
+User -> Prompt -> Rules based trigger -> LLM (With tools and data sources) -> output
+
+
+RAG 
+User -> Prompt -> RAG (With embedding + vector DB + data sources -> Data + augmentation + tools) -> output
+
+
+AI Agents
+User -> Prompt -> (Chat/context + DB + Planning <-> LLM <-> Memory + Tools + Reasoning ) -> Output
+
+
+Agentic AI
+User -> Prompt -> Agent 1 (Chat/context + DB + Planning <-> LLM <-> Memory + Tools + Reasoning )
+					| communicates
+				Agent 2 (Chat/context + DB + Planning <-> LLM <-> Memory + Tools + Reasoning )
+					-> Output
+
+
+What role does an AI agent typically play within a broader agentic AI system?
+ANS - A specific, specialized tool or building block used to execute a task within the larger system.
+
+------------------------------------
+
+Core Architecture Components of AI Agents
+
+LLM - It gives the agent the ability to understand and generate human-like language
+Conditional Logic - This is like a set of rules - 'If this happens, do that'
+Working memory  - A memory helps the agent remember what's happened before, so it's not
+starting from scratch each time.
+
+Communication Patterns for Multi Agent System
+
+Vertical 
+
+					Agent
+				------------
+				/	|   |	\
+				Ag1 Ag2 Ag3 Ag4
+
+
+
+Horizontal (collaborative)
+
+	Ag1 <-> Ag2
+	|		|
+	Ag3 <-> Ag4
+
+
+
+Vertical (Tree structure)
+
+1. Description - One agent acts as a leader and has other agent report directly to it with 
+clear division of labor.
+
+2. When to use - Best used when task require strong leadership presence, clear roles and 
+efficient decision making.
+
+3. Advantages - Efficient decision making, clear roles and responsibilities, control and coordination.
+
+4. Disadvantages - Dependence on Leader, Limited Collaboration, Risk of Overload.
+
+
+Horizontal (Collaborative) (State graph)
+
+1. Description - All agents are treated as equals and are part of one group discussion regarding
+the task.
+
+2. When to use - Generally used for tasks where collaboration, feedback and group discussion are 
+key to the success of the task.
+
+3. Advantage - Collaborative decision making, shared responsibility, creative advantage
+
+4. Disadvantage - Slower descision making, risk of conflict, lack of leadership
+
+===================================
+
+Agent = has (LLM + LOOP) + can do (PLANNING + REASONING + ACTION)
+
+
+When to use an LLM vs Single Agent vs Multi Agent
+
+
+					Non-Executable Task			|		Single Executable Tasks			|		Workflow of Tasks
+
+No Reasoning ->			LLM									NA										NA
+
+Self Reflection/->		LLM with MEM						Single Agent						Multi Agent with Supervisor
+Correction
+
+Plan and Execute->		LLM with MEM						Single Agent						Multi Agent with Supervisor
+(ReAct)
+
+Collaboration/->		Multiple LLM with MEM				Multi Agent							Multi Agent with Supervisor
+Teams
+
+
+---------------------------
+Core Agent Component
+
+1. Router: The decision-making hub
+
+LLM-Based Router
+The router is like the AI's "air traffic controller" - It decides which tool, function or helper to use
+for a given request. It it's LLM-based, it uses advanced language models to read the request and decide what to do.
+
+Intent Classification
+This is like a quick triage nurse - It quickly figures out what you want (intent) and matches it to the right 'skill'
+or function
+
+Rule-Based System
+Think of this a set of  "if-else-then-that" rules. The system just follows pre-defined paths based on your input.
+
+
+2. Skill and execution branches: The Action Performer
+
+LLM Calls
+Whenever the agent needs to read, write or understand natural language, it calls an LLM - Like when you ask for summary or
+translation.
+
+API Calls
+For tasks needing infor from other software or the internet 0 Like checking your calender or weather - the agent makes
+and API call.
+
+Application Code
+For very specific or technical tasks, the agent may use custom code - like running a sales analysis or cleaning up a spreadsheet.
+
+
+3. The information hub : Shared state/Memory
+
+Retrieved Context 
+The agent keeps notes. It remembers info from earlier conversations or queries from outside (like previous users preferences)
+
+Configuration variables
+Settings define how the agent behaves during a session, like your language preference or alert style.
+
+Execution Log
+The agent keeps a diary of all its actions - every step, every answer - So it can explain what it did or keep conversations 
+consistent
+
+========================
+
+
+Memory system in Agentic AI
+
+Why memory matters?
+Just like you remember you friend's coffee order or recall a conversations from last week, Agentic AI needs memory to 
+act intelligently. Memory lets agents keep track of previous events, user preferences and facts. It helps them connect
+information, so their answers stay relevant and feel personal.
+
+Long term memory  
+Long term memory is more like a notebook - it stores infor and experiences over time, making the agent smarter about the 
+habits and preferences.
+Ex - Data which persists over days
+
+Short term memory
+Short-term memory is like the sticky note on the desk - it holds recent info, such as the last command or message, so the 
+agent doesnot lose track during a conversation
+Ex - Data which persists for short duration like across the chat session only.
+
+=========================
+
+Tool Calling
+Tool calling is a core capacity of agentic AI systems, enabling them to autonomously access and utilize external applications
+or services. This allows the AI to expand its functionality far beyond its built-in features, making decisions and performing
+actions seemlessly to achieve its goals.
+
+
+	Intelligent Decisions
+	AI agents decide when and how to use a tool. For instance, if you ask for today's weather, the agent calls a weather API for
+	live data, freeing humans from the process entirely and boosting efficiency.
+
+	Automation Actions
+	Agents can access databases, APIs, or third-party software- for example, sending an email, searching google, or invoking a
+	calculator - all independently, as soon as the task requires specialized tools or data.
+
+	Expanded Access
+	Tool calling enables agentic AI systems to use external applications, API, or services autonomously - without waiting for 
+	human input. This gives the agent the ability to expand its capabilities and access up-to-date information or powerful 
+	functions in real time.
+
+
+==========================
+
+Human in the loop
+
+Human in the loop means that even though AI can make decisions by itself, a person still checks things or helps out 
+when needed - especially for important stuff.
+
+Human in the loop (HITL) enables organizations to combine the strengths of AI automation with critical human judgement.
+By incorporating expert review and intervention in key processes, teams address ambiguity, ethical challenges and 
+quality assurance, in context where accuracy and fairness are paramount.
+
+								AI Descisions							Human Oversight
+
+Role							Automated Processing					Expert validation
+Strength						Rapid data-driven insights				Contextual expertise applied
+Trust							Consistency and speed					Human ethics, safegaurds
+Outcomes						Scalable automation						Accountablity , confidence
+
+
+
+What are the core components of an agentic AI system
+ANS - Memory and reasoning
+
+
+
+=======================
+
+
+Popular Agentic Framework
+
+Langchain - Let's us build sequence (chains) of actions. Easily integrates with tools and APIs for flexible workflows.
+
+LLamaIndex - Focusses on connecting agents to external data sources. Great for building agents that need to search or
+summarize large datasets.
+
+Autogen - Enable multiple agents to collaborate and communicate, useful for complex workflows that need teamwork. 
+Supports multiple agents working together. Useful for tasks that require different agents to handle different parts of 
+a process.
+
+Langgraph - Uses a graph structure to visually design and manage agent workflows, making it easier to build and understand
+complex process.
+
+
+Azure AI Foundry/ AWS bedrock
+Platform as a service which provide the provision for development, provides a wrapper over open SDKs
+
+
+Langserve is used for monitoring
+
+---------------------
+
+For
+
+a. Langgraph - Graph based agent workflows. Works with LangChain & OpenAi tools. 
+			High scalable (DAG allows parallel execution)
+
+b. Microsoft agent framework (Formerly autogen) - Multi-agent orchestration 
+			(successor to AutoGen + Semantic kernel). MCP support, Azure AI Foundry, 
+			.net & Python SDKs.
+			High scalable (enterprise grade, Azure integrated)
+
+c. CrewAi - Team-based AI orchestration. Works with LangChain, OpenAI. 
+			Moderate scalable (Task based execution)
+
+d. Amazon Bedrock Agentcore (formerly bedrock agents) - Framework-agnostic runtime 
+			to deploy & operate agents at scale. Framework-Agnostic (Langgraph, CrewAi,
+			LlamaIndex, strands).
+			Very High scalable (AWS cloud infra)
+
+All are opensource except for Amazon bedrock.
+All have multi-agent support.
+
+
+----------------------
+
+LangChain : An Overview
+
+Langchain is an open-source framework designed to facilitate the development of applications
+powered by LLM. It enables seamless interaction with LLM by providing tools to manage data flow,
+memory and integrations with API, DB, and external services.
+
+How LangChain works with LLM
+
+Langchain simplifies tghe process of integrating LLM into applications by handling:
+- Prompt Management: Enhances user queries for better responses.
+- Memory: Retains conversation history for contextual awareness.
+- Data Connectivity: Enables LLMs to fetch information from external sources.
+- Agent and tool integration: Uses LLMs to make decisions based on external data sources, APIs
+		or knowledge bases.
+
+
+LangChain also connect with:
+- APIs & Databases for retrieving real-time data.
+- Memory Modules to maintain context in long conversations.
+- Agent-Based Tools to execute actions based on LLM outputs.
+
+
+When was LangChain developed?
+LangChain was first introduced in Oct 2022 by Harrison Chase to simplify the development of 
+LLM applications
+
+OpenSource?
+Yes, it is open-source and available on GitHub under the MIT License, allowing developers 
+to modify use it freely.
+
+Langchain Features
+
+- Modular architechture
+- Memory management
+- Chains
+- Vector Embedding
+- Integrations with other tools
+- Prompt template - It includes prompt template modules that enables developers to create
+	structured prompt for LLMs, facilitating smoother interactions and more accurate responses.
+
+
+
+----------------
+
+LangGraph Overview: Graph-based agent workflow.
+
+What is a graph based workflow?
+- Instead of a simple linear sequence, tasks are represented as nodes in a 
+graph, with connections showing the flow of information or decisions.
+
+Benefits:
+- Visual clarity - Easy to see and understand the workflow.
+- Easy to modify and scale - Add or change steps without breaking the whole system
+- SUpports branching and parallelism - Can handle multiple paths and simultaneous tasks
+
+LangGraph features:
+- Built on-top of the LangChain framework.
+- Can use LangChain extensions and wrappers.
+- Ideal for managing complex, multi-step agent processes
+
+Key components of LangGraph for Automating Complex workflows
+
+- Nodes - Nodes represent individual units of logic or actions (Such as calling a tool, 
+		query data sources or perform a specific task).
+
+- Edges - They define the flow between nodes, guiding how tasks are connected and executed.
+
+- Conditional Edges - It enables loop.
+
+- States - This acts as a shared memory, preserving context and enabling the use of real-time 
+		data across nodes.
+
+Fundamentals
+
+State - A shared data container passed between steps.
+Node - A function that reads tate, does work, and return updates.
+Edge - A connection that decide which node runs next.
+
+[START] -> [Node1 (X+Y)]_____> [Node3 2(XY)/(X+Y)] -----> [END]
+		-> [Node2 (X*Y)]
+
+
+-------
+
+pip install -qU langgraph
+
+
+
+from pydantic import BaseModel							#used for input validation
+from langgraph.graph import StateGraph, START, END
+
+"""
+# State is the single source of truth for our workflow. Every node receives
+the current state and can return partial update, Langgraph merged the update 
+automatically
+
+State = {key: value, key: value, ....}
+
+Think it as a shared dictionary where each nore can read from and write to.
+"""
+
+--------
+
+
+class State(BaseModel):
+	"""
+	Our shared state carries following fields - each step adds one.
+
+	x, y : input from user
+	Summation : x+y
+	Multiplication : x*y
+	harmonic mean : 2(multiplication)/(summation)
+	"""
+
+	x: int
+	y: int
+	summation: int = 0
+	multiplication: int = 0
+	harmonic_mean: float = 0.0
+
+
+print("State Keys", list(State.model_fields,keys()))
+
+
+# Define the nodes
+
+"""
+def my_node(state: MyState) -> dict:
+	# read from state
+	# do some work
+	return {"key": new_value}
+"""
+
+
+
+def summation_node(state: State) -> dict:
+	total = state.x + state.y
+	print(f"The summation is {total}")
+	return {"summation": total}
+
+def multiplication_node(state: State) -> dict:
+	product = state.x * state.y
+	print(f"The multiplication is {product}")
+	return {"multiplication": product}
+
+def harmonic_mean_node(state: State) -> dict:
+	answer = 2*state.multiplication/state.summation
+	print(f"The harmonic_mean is {answer}")
+	return {"harmonic_mean": answer}
+
+	
+
+-----------------------
+
+""" Edges ->
+
+THey connect the nodes and tells what to run next
+we also need to the graph -
+- where to start (add_edge(START,...))
+- where to finish (add_edge(...,END))
+"""
+
+
+# creation of workflow
+workflow = StateGraph(State)
+
+workflow.add_node("summation_node", summation_node)
+workflow.add_node("multiplication_node", multiplication_node)
+workflow.add_node("harmonic_mean_node", harmonic_mean_node)
+
+
+workflow.add_edge(START, "summation_node")
+workflow.add_edge(START, "multiplication_node")
+workflow.add_edge("multiplication_node","harmonic_mean_node")
+workflow.add_edge("summation_node","harmonic_mean_node")
+workflow.add_edge("harmonic_mean_node", END)
+
+# Compile
+graph = workflow.compile()
+
+graph
+
+====================
+
+# Run the graph
+"""
+	Call graph.invoke(inital_state) to execute the pipeline.
+
+"""
+
+output = graph.invoke({"x":3, "y":4})
+
+===========
+
+
+Concept -> Key API -> Role
+------------------------------
+State	-> BaseModel	-> Shared data container for the whole run
+Node	-> workflow.add_node(name, fn)		-> Function that reads State and returns partial updates
+Edge	-> workflow.add_edge(a, b)
+EntryPoint -> add_Edge(START, name)
+Termination-> add_edge(name, END)
+Invoke -> graph.invoke(state)
+
+
+
+
+
+
+
+---------------------------------
+
+
+Langchain vs langgraph vs langsmith vs langflow vs langfuse
+
+
+1. LangChain
+
+• What it is: The foundational open-source framework.
+• Core Role: Provides modular building blocks (prompts, models, memory, tools, and retrievers) to connect LLMs with external data sources in linear, step-by-step sequences ("chains").
+• Best for: Linear workflows, basic RAG (Retrieval-Augmented Generation) pipelines, and simple chatbots.
+
+2. LangGraph
+
+• What it is: An extension library built on top of LangChain for orchestration.
+• Core Role: Manages complex, stateful, and cyclical workflows with branching logic, loops, retries, and multi-agent coordination (where agents can reason, plan, and pass state back and forth).
+• Best for: Resilient, multi-step, autonomous AI agents and complex decision-making systems.
+
+3. LangSmith
+
+• What it is: A platform for observability, testing, and evaluation.
+• Core Role: Traces every LLM call, token usage, latency, error rate, and agent decision point in real time. It is made by the same team behind LangChain and LangGraph.
+• Best for: Debugging production pipelines, regression testing, quality tracking, and deep integration with the LangChain/LangGraph stack (though it can work framework-agnostically).
+
+4. LangFlow
+
+• What it is: A visual, low-code/no-code drag-and-drop user interface.
+• Core Role: Lets you visually wire together LangChain components, inspect data flow, and export the resulting pipelines to code.
+• Best for: Rapid prototyping, visual experimentation, collaborative team workshops, and non-developers.
+
+5. Langfuse
+
+• What it is: An open-source, alternative observability and analytics platform.
+• Core Role: Performs the exact same core job as LangSmith (tracing, prompt management, and evaluation), but is independently owned, MIT-licensed, and easily self-hosted.
+• Best for: Teams that prefer open-source infrastructure, need to keep trace data on their own servers, or use non-LangChain frameworks
+
+
+
+
+
+Quick Comparison Summary
+
+
+Tool		Primary Category	Key Function						Typical Use Case
+__________________________________________________________________________________________________  
+LangChain	Framework			Building blocks & chains			Prototyping linear apps & RAG
+LangGraph	Orchestrator		Stateful graphs & loops				Multi-agent systems & complex logic
+LangSmith	Observability		Tracing & testing (SaaS)			Deep debugging of LangChain/LangGraph apps
+LangFlow	Visual IDE			Drag-and-drop builder				Rapid visual MVPs & non-coder workflows
+Langfuse	Observability		Open-source tracing & analytics		Self-hosted or framework-agnostic monitoring
+
+
+
+
+
+
+
+

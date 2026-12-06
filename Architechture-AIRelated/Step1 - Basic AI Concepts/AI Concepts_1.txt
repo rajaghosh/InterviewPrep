@@ -1,0 +1,1097 @@
+What are agents?
+AI agents are autonomous resoning engine that can understand context, plan workflows, connect to external tools
+and data, and execute multi-step actions to achieve a defined goal - with minimal human intervetion.
+
+AI paradigm 
+
+AI - It is the capacity for the machines to perform human-like tasks
+	Ex - 
+	
+ML - Machine learning - it trains models to identify and predict patterns based on human processed data.
+	Ex - Predictive maintenance from time-series signals
+	
+Deep learning - It is a powerful paradigm that uses neural network models to learn patterns from raw data.
+	Ex - Cancer detection in CT scans
+	
+Gen AI - It is a subset of AI using large models to learn patterns well enough to create data.
+	Ex - Simple customer chatbot
+	
+Agentic AI involves autonomous agents that take actionns and can learn ti react based on feedback information
+from their environemnt in a multi-step manner.
+eg: Strategic panning or code writing
+
+AGI - Objective of every company is to reach AGI.  Complete autonomous state, that system know in its 
+own what to do. Human level cognitive ability. 
+
+
+Evolution
+
+Robotic process automation 
+-> Predictive Analytics ->
+-> Speech Recognition
+-> Chatbot
+-> Intelligent Automation
+-> ML
+-> Vision AI
+-> Deep learning
+-> Conversational AI
+-> Autonomous SYstems
+-> Gen AI
+-> Quantum
+
+------------
+
+Low Impact system
+-> Solo LLM
+-> Retrieval Augmentation
+-> Solo Agents
+-> Multi-Agent Fleets
+
+--------------------------------------------------------
+
+What is the key step from GenAI to AgenticAi -
+GenAi gains the ability to act autonomously
+
+How LLM work ->
+General Case -
+	Text -> LLM -> text
+	
+Example 
+	Why sky is blue ? LLM -> The Sky is blue because...........
+
+Limitation of LLM
+	What is the weather in Pune -> LLM -> i dont have the access to get real weather data
+
+
+How agents works ->
+User-> What is weather in Pune? -> LLM -> Tool Calling (integration logic: ) -> LLM gets the data -> LLM -> Weather of pune
+
+LLMs are limited by Static knowledge and lack of real-world action, creating a need for Agents 
+that can dynamically use tools, reason and execute tasks.
+
+GenAI is bad in futuritic data.
+
+Tool is the deterministic API.
+
+Note - LLM is a kind of reasoning engine
+
+What capability distinguish an agentic AI gane from a typical LLM.
+- Ability to plan, remembet and act autonomously
+
+Agentic AI components -
+Agentic AI systems are composed of several interconnected components that work together to enable
+intelligent behaviour and mimic cognitive abilities of human beings
+
+1. Tools - Connect the model to external data or interfaces for real-time interations
+2. Memory - Provide short-term context and long-term state across conversations
+3. System Prompt - Set the foundation role, style and constraints for the agent
+4. Context - Supply relevant input daga needed to fulfull a speficic user request.
+5. Subagent - Enable a complex agent to delegate specialized sub-task to other models.
+6. Skills - Store the learned capabilites, knowledge, and trained expertise of the model.
+
+AI agent components -> 
+Agent = Model + Harness
+
+Prompts can be - System prompt, User prompt and AI prompt
+ 
+ 
+*************************
+
+Evolution from AI agents to Agentic AI
+
+AI agents (Perception, Reasoning, Action) 
+		-> Evolution 
+				-> Agentic AI (Specialized Agents, Advanced reasoning, Persistant Memory, Orchestration)
+				
+	Specialized Agents - Multi-Agent Collaboration
+	Advanced Reasoning and Planning - Task-Decomposition
+	Persistant Memory - Shared Context
+	Orchestration - System Coordination
+	
+- While both AI Agents and Agentic AI systems are grounded in modular design principles, Agentic AI significantly extends the 
+foundational architechture to support more complex, distributed and adaptive behaviours.
+
+- Agentic AI takes things further by combining teams of specialized agents, adding momory to learn from experience and using smart 
+coordination so they can handle bigger, ore complex tasks together.
+
+Agent Harness - Multiple agent collaborate on orchestration (planning + reasoning + Also what agent will be called in what sequence)
+Who will get op from what. What should be the trigger. This is the Agentic eco-system. It can be single agentic system or multi-agentic
+system.
+Mostly Harness will be monitoring what is happening etc.
+Anything other than LLM, Reasoning and Output gen, rest other components in the Agentic system is called Agentic Harness.
+
+
+--------LAB--------------
+
+How to use the Azure OpenAi key
+
+
+import sys
+import init_creds as creds
+sys.path.insert(1, '../../')
+
+AZURE_OPENAI_KEY = creds.get_api_key()
+AZURE_OPENAI_ENDPOINT = creds.get_endpoint() 	#Azure foundry endpoint
+AZURE_OPENAI_API_VERSION = "2025-04-01-preview"
+
+llm = AzureChatOpenAI(
+		model = "gpt-40-mini",
+		azure_endpoint = AZURE_OPENAI_ENDPOINT,
+		api_key = AZURE_OPENAI_KEY,
+		api_version = AZURE_OPENAI_API_VERSION
+	)
+
+*****************Example OF genAi
+
+llm.invoke("Hello, how are you?").pretty_print()
+
+This is an example of deterministic and futuritic task.
+
+But this is not able to get the real-time kind of data. Ex - Current weather.
+So we need the agentic approach. We can use Langchain.
+
+===============================================
+
+from langchain.agents import create_agent
+from utils import get_tools, get_memory, get_weather
+
+# Create an agent with the LLM and tools
+agent = create_agent(
+	llm=llm,
+	tools=[get_weather],
+)
+
+# Asking the agent a question that requires real-time data
+response = agent.invoke({"messages":"What is the weather in Pune?"})
+
+# response is a dictionary containing the agent's response, including the messages generated by the agent.
+for message in response["messages"]:
+	print(message.pretty_print())
+
+=============================
+
+We have the dummy data -> utils.py
+
+utils.py 
+
+
+DUMMY_WEATHER_DATA = {
+	"pune":{
+		"location": "Pune",
+		"temperature": "30°C",
+		"condition": "Sunny",
+		"humidity": "40%",
+	},
+	"mumbai": {
+		"location": "Mumbai",
+		"temperature": "32°C",
+		"condition": "Partly Cloudy",
+		"humidity": "60%",
+	},
+	"delhi": {
+		"location": "Delhi",
+		"temperature": "35°C",
+		"condition": "Hot",
+		"humidity": "30%",
+	},
+	"hyderabad": {
+		"location": "Hyderabad",
+		"temperature": "28°C",
+		"condition": "Rainy",
+		"humidity": "70%",
+	},
+}
+
+def _normalize_location(location: str) -> str:
+	return " ".join(location.strip().lower().split())
+
+def get_weather(location: str) -> str:
+	"""Returns the weather information for the given location."""
+	weather = DUMMY_WEATHER_DATA.get(_normalize_location(location))
+
+	if weather is None:
+		supported_locations = ", ".join(
+			sorted(item["location"] for item in DUMMY_WEATHER_DATA.values())
+		)
+
+		return (
+			f"No dummy weather data available for '{location}'. "
+			f"Try one of: {supported_locations}"
+		)
+		
+	return (
+		f"Weather in {weather['location']}: "
+		f"{weather['temperature']}, {weather['condition']}, "
+		f"Humidity: {weather['humidity']}"
+	)
+
+
+	response = agent.invoke({"messages": "Is the temperature in Pune more than london today?"})
+
+======================================
+
+
+response_1 = agent.invoke({"messages": "My name is superman! How are you?"})
+response_1["messages"][-1].pretty_print()
+
+
+response_2 = agent.invoke({"messages": "What is my name?"})
+response_2["messages"][-1].pretty_print()
+
+
+Check Doppler SDK
+
+Agent without memory - It will not remember the previous context. 
+So it will not be able to answer the question like "What is my name?" after telling 
+it "My name is superman! How are you?"
+
+
+Agent with memory - It will remember the previous context. So it will be able to answer 
+the question like "What is my name?" after telling
+
+For short-term memory, we can ue the InMemorySaver to stor the conversation history in memory. 
+This allows the agent to remember the previous interaction context of the conversation and provide
+more coherent and contextually relevant responses.
+
+===
+
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent_mem = create_agent(
+	llm=llm,
+	tools=[get_weather],
+	memory=InMemorySaver() # short-term memory to store conversation history
+)
+
+# configurable thread_id to maintain conversation context across multiple invocations
+thread_config = {configurable: {"thread_id": "thread_1"}}
+
+response_1 = agent_mem.invoke({"messages": "My name is superman! How are you?"}, config=thread_config)
+response_1["messages"][-1].pretty_print()
+
+response_2 = agent_mem.invoke({"messages": "What is my name?"}, config=thread_config)
+response_2["messages"][-1].pretty_print()
+
+
+Here it is episodic memory. It will remember the previous context of the conversation 
+and provide more coherent and contextually relevant responses.
+
+===========
+
+System Prompt - It is a set of instructions that defines the 
+behavior, role, and constraints of an AI agent.
+
+#without system prompt, the agent may not have a clear understanding of its 
+role or the context in which it should operate.
+
+agent_without_sys = create_agent(
+	model=llm,
+	system_prompt="",
+)
+
+response = agent_without_sys.invoke({"messages": "What is your role?"})
+response["messages"][-1].pretty_print()
+
+# The response without the system prompt is likely to be generic 
+and may not align with the intended behavior of the agent.
+
+==============
+
+# With system prompt, the agent is provided with clear instructions about its role and behavior.
+
+agent_with_sys = create_agent(
+	model=llm,
+	system_prompt="""You are a helpful assistant that provides weather information and general knowledge."""
+)
+
+response = agent_with_sys.invoke({"messages": "What is your role?"})
+response["messages"][-1].pretty_print()
+
+
+===============================
+
+Types of AI Agent
+
+
+A. ReAct Agent (Reasoning and Acting) - MAX ITERATION = 1
+
+Interleave resoning traces with task-specific actions for dynamic problem-solving.
+
+It combines reasoning and acting capabilities, 
+allowing the agent to reason about the current situation and take 
+appropriate actions based on that reasoning.
+
+
+Def - A tool-Calling agent is a broad category: the model decides if/when to call tools and then answers.
+
+ReAct is a specific strategy inside that category: 
+1. Think about the next step (Reason)
+2. Call one tool (Act)
+3. Read tool results (Observation)
+4. Repeat until enough evidence is gathered, then answer
+
+In practice many modern tool-calling agents can behave ReAct-like, but ReAct 
+is a specific prompting strategy that encourages the model to reason and act in a structured manner.
+
+Details
+Interleave reasoning traces with task-specific actions for dynamic problem-solving.
+
+Query -> LLM -> Action (Select and Call tools) -> Observation (Read tool results) 
+		-> LLM -> Repeat until enough evidence is gathered -> LLM -> Answer
+
+
+LLM synergize reasoning and acting
+
+The model follows a continuous loop of thinking, acting, and observing to ground its responses
+in external reality
+
+A. LLM Reasoning (Thought)
+The LLM "thinks out loud" to analyze the current state, evaluate past observations, and decide the next
+logical step. This prevents hallucinations by enforcing a transparent, step-by-step reasoning process.
+
+B. Action (Tool Calling) and Observation 
+The agent executes specific actions by calling external tools or APIs, and then observes the results. 
+Observation (real-time data), which the LLM then uses to inform its next Thought.
+
+ReAct significantly improves multi-hop reasoning by forcing the model to strop and retrieve facts rather than 
+guessing.
+
+Ex - Who is the current CEO of Deloitte, and what are his recent interviews?
+
+NOTE - Every agent will be react. Other types are the extension of the react agent. So every agent will have react agent as the base.
+
+
+B. Agentic Reflection - MAX ITERATION = User Defined (generally more than 1)
+
+It is a self-reflective agent that can evaluate its own performance, 
+learn from past experiences, and adapt its behavior over time.
+
+Refine intermediate results, reinterpret stored information, and iterate through system.
+
+For each answer generation evaluation is done till answer satisfaction.
+
+
+Query -> LLM  -> Optional Processing LLM Calls or Agent Calls 
+		-> Reflection Step (Evaluate past actions and outcomes + Call tools if needed) 
+		-> LLM -> Adjust future actions based on reflection
+		-> Repeat until goal is achieved (either till final answer is generated or till assigned max no of iterations)
+		-> LLM -> Answer
+
+
+Def - 
+Iteratively refine outputs to improve output autonomously. This can be performed at any step in the workflow, 
+including after the final answer is generated. 
+The agent can reflect on its own performance, identify areas for improvement, and adjust its reasoning or actions accordingly.
+
+
+Trigger, review and refine
+- LLM, rule-based, or other model can trigger reflection.
+- Results from previous actions, decisions and output are re-ingested.
+- Identify caude of mistakes or inefficiencies.
+- Revise plans and actions to iterate on the process till final readout.
+
+Reflection is critical for tasks that require strategic thought, complex multi-step reasoning, 
+or carry risks of compunding errors; however, i increases computational cost and latency.
+
+It allows the agent to learn from its experiences and improve its performance over time.
+
+Ex - Quality review of marketing content, code generation, or strategic planning tasks.
+
+---------> CHECK CONCEPT OF LLM AS A JUDGE AND LLM AS A REFLECTOR
+
+
+
+
+
+C. Agentic Planning - Planner agent 
+
+Decompose complicated workflows into smaller, manageable tasks, and then orchestrate the 
+execution of these tasks in a logical sequence.
+
+
+Query -> LLM -> Task Decomposition (Break down complex task into smaller sub-tasks) 
+		-> Subtask Execution (Call tools or other agents to complete each sub-task) 
+		-> LLM -> Orchestration (Coordinate the execution of sub-tasks and manage dependencies) 
+		-> Repeat until all sub-tasks are completed -> LLM -> Final Answer
+
+LLM agents are used to plan
+
+Tasks are decomposed and acted upon by the LLM agents.
+
+A. LLM for task decomposition - 
+LLM used to break down problems into list of manageable sub-tasks. 
+
+This allows for more efficient problem-solving and enables the agent to tackle 
+complex challenges in a structured manner.
+
+The task-list generally also will bring in components of task decompistion, tool selection,
+reflection, and memory.
+
+B. LLM to perform each task -
+Can be subsequent simpler or specialized LLM, direct tool calls, more complex code, run-time env
+that allows code execution or other AI Agents etc.
+
+
+Planning is a powerful but complex process that is (currently) less predictable in implementation.
+
+Ex - Write a scientific report about chihuahuas.
+
+Note - Agent = LLM + Memory + Tools + Instructions(System Prompt, Skills) + Context
+
+
+
+
+
+
+
+D. Agentic tool use - 
+
+Access memory, use tools, and perform scriptable actions.
+
+Query -> LLM -> Tool Agent	- Tool Selection (Identify the appropriate tool for the task) 
+							- Tool Execution (Call the selected tool with necessary parameters 
+									+ MCP be called as a data connector)  
+		-> Return Result (context + query)-> LLM
+		-> Observation (Read tool results) 
+		-> LLM -> Final Answer
+
+Tools can be called by LLMs
+LLMs can activate tools to achieve tasks along a plan of action.
+
+
+A. LLM agent identifies best tool(s) to use:
+- Query real-time or domain-specific data
+- Web search relevant information
+- APIs or other LLMs for translation, sentiment analysis, or other specialized tasks
+- Generate script or code
+- Another LLM Agent
+
+B. Run-time of task to execute task:
+- Process, interpret and act to use the tool
+- Result must be captured and structured so that it can be passed as context or output directly.
+
+
+Tool use allows precise outputs that leverage specific tools and applicatons 
+beyong core LLM generation capabilities.
+
+Ex - Generate software code for tetris in C++.
+
+
+=====================================================================
+
+
+AI agent lifecycle (C + D^2 + T^2 + DEM_R)
+
+Start ->
+	1. Conception - 
+		- Problem definition
+		- Identify goals and objectives
+		- Determine AI agent type
+		- Gather requirements (e.g data, functionality)
+
+	2. Design
+		- Finalize agent architecture and build system design
+		- Choose AI algorithms and techniques
+		- Desig0n User interface (if applicable)
+		- Detail out data acquisition and integration
+
+	3. Development
+		- Build agent's core functionalities and conversational interface
+		- Implement AI usage chosen technologies
+		- Integrate with external systems and data sources.
+		 
+	4. Training (Optional - System prompt tuning)
+		- Prepare training data.
+		- Train models using selected algorithms
+		- Fine-tune models for improved accuracy
+
+	5. Testing/Simulation
+		- Develop simulation scenarios and environments
+		- Test agent's decision-making and behaviour
+		- Evaluate agent's performance and robustness
+		- Refine agent's design and parameters
+
+	6. Deployment
+		- Deploy AI agent into production
+		- Configure agent's channels (eg. chat, voice, messaging)
+		- Monitor performance logs and usage of metrics
+		- Ensure security and compliance
+
+	7. Evaluation
+		- Monitor agent performance metrics
+		- Geter user feedback
+		- Identify areas of improvement
+
+	8. Maintenance
+		- Update/Re-train AI model with new data
+		- Refine agent performance
+		- Address emerging issues
+		- Ensure ongoing compliance
+
+	9. Retirement
+		- Decide when to retire agent
+		- Archive or delete agent data
+		- Document lessons learned
+		- Plan for future AI agent development
+
+=============
+
+Ex - ReAct Agent
+
+
+# Tool creation
+import yfinance as yf
+
+def get_stock_price(ticker: str) -> str:
+	"""Get the current stock price for a given ticker symbol."""
+
+	stock_data = yf.Ticker(ticker).info
+	price = stock_data.get("regularMarketPrice")
+	return f"The current stock price of {ticker} is ${price:.2f}."
+
+def add_numbers(a: float, b: float) -> str:
+	"""Add two numbers and return the result."""
+	result = a + b
+	return f"The sum of {a} and {b} is {result}."
+
+
+
+from langchain.agent import create_agent
+
+react_weather_agent = create_agent(
+		model=llm,
+		tools = [get_weather, get_stock_price,  add_numbers]
+)
+
+react_response = react_weather_agent.invoke({
+	"message": """Compare the weather in Pune and London, then tell me which city is warmer.
+				Also, what the stock price of AAPL is today?
+				Add this stock price to the difference in temperature between the two cities,
+				and give me the final result."""
+})
+
+for message in react_response["messages"]
+	message.preety_prin()
+
+===================
+
+
+Reflection Agent
+
+
+from typing import Annotated, Sequence
+from typing_extensions import TypedDict
+from langchain_core.messages import BaseMessage
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.graph.message import add_messages
+
+class ReflectionState(TypedDict):
+	# add_messages appends new messages to the list instead of overwriting them
+	messages: Annotated[Sequence[BaseMessage], add_messages]
+
+def generation_node(state: ReflectionState):
+	"""Generates or refines the content based on critique."""
+	messages = state["messages"]
+
+	#if its not the first turn, the last message is a critique
+	system_prompt = SystemMessage(content=(
+		"You are an expert writer. Generate high-quality content on the user request. "
+		"If feedback is provided, revise your previous draft aggressively to address all critiques."
+	))
+
+	response = llm.invoke([system_prompt] + message)
+	return {"messages" : [response]}
+
+def reflection_node(state: ReflectionState):
+	"""Critiques the generated content and lists areas of improvement."""
+	message = state["messages"]
+
+	# the last message is the content generated by the generation_node
+	last_draft = message[-1]
+
+	critique_prompt = SystemMessage(content=(
+		"You are an expert editor. Critique the content provided by the user. "
+		"List specific areas for improvement, such as clarity, structure, and style."
+	))
+
+	# Pass the last draft to the reflector
+	response = llm.invoke([critique_prompt, HumanMessage(content = last_draft.content)])
+
+	#Format the critique as a human message so the generator reads it as new input
+	return {"messages" : [HumanMessage(content = response.content)]}
+
+
+# Loop break gaurdrail: Stop after 3 iteratiions to prevene	
+def should_continue(State: ReflectionState)
+	"""Determine whether to keep refining or stop."""
+	messages = state["messages"]
+	last_message = messages[-1]
+
+	# If the reflector approves, stop the loop
+	if "APPROVED" in last_message.content:
+		return "end"
+
+	# Gaurdrail: Stop loop after 3 reflection iterations to prevent infinite tokens
+	# (Each loop cycle adds 2 messages" 1 draft, 1 critique)
+	if len(messages) >= 6"
+		return "end"
+
+	return "continue"
+
+=====
+
+# Building the reflection agent using a state graph
+from langgraph.graph import StateGraph, START, END
+
+
+# Initialize graph with our state definition
+builder = StateGraph(ReflectionState)
+
+
+# Add Nodes
+builder.add_node("generate", generation_node)
+builder.add_node("reflect", reflection_node)
+
+# Define flow
+builder.add_edge(START, "generate")
+builder.add_edge("generate", "reflect")
+
+# Add conditional routing after reflection
+builder.add_conditional_edge(
+	"reflect",
+	should_continue,
+	{
+		"continue": "generate",
+		"end" : END
+	}
+)
+
+# Compile into a runnable agent
+reflection_agent = builder.compile()
+
+reflection_agent
+
+
+# Running the agent
+response = reflection_agent.invoke({
+	"messages":[HumanMessage(content="Write a short (2-3 sentences), viral LinkedIn post")]
+})
+
+for message in response["messages"]:
+	message.pretty_print()
+
+
+
+==============================================
+
+Agent Planning
+
+from typing import TypedDict, List
+from langgraph.grapgh import StateGraph, END
+
+# Define the shared State
+class PLanningState(TypedDict):
+	query: str				# The original user query
+	tasks: List[str]		# Sub-tasks created by the Planning LLM (Node A)
+	results: List[str]		# Results from running each task (Node B)
+	response: str			# Final answer from the Response LLM
+
+
+#----------------------------------
+# 3. Node A - Planning LLM
+#	 Break the query into a list of sub-tasks
+#----------------------------------
+def planning_node(state: PlanningState) -> PlanningState:
+	print("\n[Node A] Planning LLM - decomposing query into tasks......")
+
+	prompt = f"""You are a planning assistant. Break the following query into 3-5 clear, spefific
+	sub-tasks that can each be answered independently.
+
+	Query: {state['query']}
+	Respond with ONLY a numbered list, one task per line. No extra commentary."""
+
+	response = llm.invoke(prompt)
+	raw = response.content
+
+	# Parse the numbered list into a python list
+	tasks = []
+	for line in raw.strip().split("\n"):
+		line = line.strip()
+		if line and line[0].isdigit():
+			#Remove leading "1. " or "1) "
+			task = line.split(".", 1)[-1].split(")", 1)[-1].strip()
+			tasks.append(task)
+
+	print(f" -> {len(tasks)} tasks created")
+	for i, t in enumerate(tasks,1):
+		print(f"    {i}. {t}")
+
+	return {**state, "tasks": tasks}
+
+
+#-------------------------------------------------
+#4. Node B - Task Execution LLM
+#	Run each sub-task and collect results
+#-------------------------------------------------
+
+def task_execution_node(state: PlanningState) -> PlanningState:
+	print("\n[Node B] Task LLM - running each task...")
+
+	result = []
+	for i, task in enumerate(state["tasks"],1):
+		print(f" -> Running task {i}: {task}")
+
+		prompt = f"""Answer this specific sub-task concisely (2-4 sentences max):
+				Task: {task}
+				Context (original query): {state['query']}"""
+
+		response = llm.invoke(prompt)
+		result.append(f"Task {i} - {task}:\n {response.contebnt.strip()}")
+
+	print(f"  All {len(results)} tasks completed")
+	return {**state, "results": results}
+
+
+
+
+#-----------------------------------------------------
+#5. Node - Final Response LLM
+#	Combine context + query -> final answer
+#-----------------------------------------------------
+
+
+def response_node(state: PlanningState) -> PlanningState :
+	print("\n[Node ] Final LLM - synthesizing response...")
+
+	context = "\n\n".join(state["results"])
+
+	prompt = f"""You are a helpful assistant. Using the research below, write a clear and cohesive 
+			answer to the original query.
+			Original Query: {state['query']}
+			Research Query: {context}
+			Write a well-structured final answer."""
+
+	response = llm.invoke(prompt)
+	print(" Final response gebnerated")
+	return {**state, "response": response.content}
+
+
+# Creating the agent
+graph = StateGraph(PlanningState)
+
+# Add nodes (matching the diagram boxes)
+graph.add_node("planning_agent",	planning_node)			# LLM A
+graph.add_node("task_execution",	task_execution_node)	# LLM B
+graph.add_node("final_response",	response_node)			# Final LLM
+
+# Add edges (the arrows in the diagram)
+graph.set_entry_point("planning_agent")
+graph.add_edge("planning_agent", "task_execution)
+graph.add_edge("task_execution", "final_response")
+graph.add_edge("final_response", END)
+
+planning_agent = graph.compile()
+planning_agent
+
+
+# Running the agent
+query = "Write a scientific report about Chihuahuas"
+
+initial_state: PlanningState = {
+	"query":	query,
+	"tasks":	[],
+	"results":	[],
+	"response": "",
+}
+
+response = planning_agent.invoke(initial_state)
+
+
+print(response['response'])
+
+===========
+
+#For creating supervisor agent
+from langgraph_supervisor import create_supervisor
+
+# Defining the tools for the agent
+def add(a: float, b: float) -> float:
+	return a+b
+
+def multiply(a: float, b: float) -> float:
+	return a*b
+
+def web_search(query: str) -> str:
+	"""Search the web for information."""
+
+	return (
+		"Here are the headcounts for each of the FAANG companies in 2024:\n"
+		"**********************"
+	)
+
+# Agent
+math_agent = create_agent(
+	model = llm,
+	tool  = [add, multiply],
+	name = "math_expert",
+	system_prompt="You are a math expert. Always use one tool at a time"
+)
+
+research_agent = create_agent(
+	model = llm,
+	tools = [websearch],
+	name = "research_expert"
+	system_prompt = "You are a world class researcher with access to web search. "
+)
+
+# Create supervisor workflow
+workflow = create_supervisor(
+	[research_agent, math_agent],
+	model = llm,
+	prompt = (
+		"you are a team supervisor managig a research expert and a math expert. "
+		"for current events, use research_expert"
+		"for math problems, use math_expert"
+	)
+)
+
+supervisor = workflow.compile()
+supervisor
+
+
+# Running the supervisor agent
+response = supervisor.invoke({"messages" : "What is the total headcount of all the FAANG companies in 2024? "})
+
+for message in response["messages"]:
+	message.pretty_print()
+
+
+===========================================================
+
+
+************************************************************************
+
+Note - We can pass multiple message to the LLM as system prompt.
+
+
+
+
+
+Multi-Agent System
+
+Agents can be used in concert to tackle more complex tasks
+
+
+Agent collaboration can take various forms
+
+Agent Supervisor - One main agent + Other agents are reporting to main agent
+
+Agent Hierarchy - One superagent is calling other underlying agents like a tree. 
+Again the next level agent can behave as a sub level super agent to command other 
+agents under it.
+
+Agent Network - 
+
+Custom - 
+
+Multiple agents can collaborate to break down complex problems, with each specialized agent
+handling a specific task. Effective orchestration requires balancing control, autonomy and
+communication.
+
+
+================================================
+
+Multi-Agent Design Patterns
+
+Multiple agents can be used together to build complex multi-steps
+
+------------------------------------------------------------------>
+						Business Process							\
+-------------------------------------------------------------------->
+Step 1	|			Step 2 - n				|     Final Step		/
+------------------------------------------------------------------>
+	|
+	|
+	|
+	|	1
+	|
+	|
+	|
+----------------------------------------------------------------
+Manager Agert
+
+---- 2 -------------------------------------------------
+|
+|	Agent Orchestration
+|
+|
+|	AI AGENT 1, AI AGENT 2 (Calling tools), ...........
+|	AI AGENT N
+|
+|
+---------------------------------------------------------
+
+3 Tools (Tool1, Tool2, Tool3, Tool4,...................)
+
+4 Memory
+
+5 Loop the manager Agent
+
+6 Outcome	--------------> Connecting to Step 2 to n
+
+
+----------------
+
+1. Manager Agent receives and processes the request
+2. Manager Agent uses reasoning to disaggregate the request to reason & plan its execution.
+3. AI Agents work on their specialized tasks utilizing tools orchestrated by the manager agent.
+4. Manager Agent keeps track if actions and results through memory, ensuring smooth collaboration.
+5. Manager and AI agents dynamically react and reflects to iterate on results.
+6. Tasks get completed to acheive the goal and the final outcome is passed to 
+the next step in the process.
+
+
+Key Features
+Multi-Agent systems are characterized by:
+
+Role-Based
+Agents with modularity defined roles, expertise, and goals.
+
+Smaer Collaboration
+Agents work together, sharing insights and coordinating tasks
+
+Workflow Orchestration
+Sequential or Parallel workflows with dependency handling
+
+
+Multi-agents allow better performance on complex tasks using self-contained agents with solution
+complexity added to orchestration
+
+Ex: Consulting - w/ research, analysis, writing, review, presentation agents
+
+
+Langgraph - It is a framework (based on states) which helps us to generate STATE, EDGE, & NODE
+
+=================
+
+Agent vs Multi-Agent Systems
+
+
+LLM 
+
+A subset of GenAI solutions trained on billions of pages of content
+directed towards completing a specific task
+
+Generate - Text generation and response creation based on prompt given
+
+Process - Natural language analysis and interpretation to extract meaning, sentiment & intent
+
+Understand - Comprehension and interpretation of human language
+									|
+									|
+									|
+									|
+									|
+Agents <--------------------------------------------------------> Multi-Agent Systems
+
+
+Agents - An LLM with a defined role and access to tools to accomplish a task outside of the 
+LLM's existing capabilities
+a. Planning - Intermediate chain of thought that improves ability to perform complex reasoning
+b. Execution - Efficient implementation of tasks to achieve desired outcomes
+c. Reflection - Iterative refinement and feedback to improve initial outputs
+
+
+Multi-Agent Systems - Groups of agents capable of coordination amongst each other and with
+humans to accomplish complex tasks.
+a. Communication - Exchange of information among agents to facilitate collaboration
+b. Coordination - Alignment of actions for optimal performance and conflict avoidance.
+c. Delegation - Task assignment based on agents' capabilities, workload and expertise.
+
+
+AI Assisted and Autonomous 
+
+Business Processes
+		-> Operations
+			-> Enterprise
+
+
+Which tasks are multi-agent architechtures most leveraged?
+ANS - For solving complex, collaborative problems and automating workflows.
+
+
+Agentic AI vs Gen AI vs RPA
+
+Agentic AI - 
+a. Autonomy : High - Can act and reason independently.
+b. Decision-Making : Dynamic, context-aware
+c. Scope of Tasks : Broad, interconnected processes
+d. Learning Ability : Can learn and adapt over time
+e. Human Interaction : Minimizes need for intervention
+f. Use-Case : End-to-end workflow automation, virtual assistants, customer service
+				Agentic self-service, Autonomous vehicle road assist & warning systemsgithub
+
+Gen AI - 
+a. Autonomy : Low - requires external triggers
+b. Decision-Making : Predictive, task-specific
+c. Scope of Tasks : Narrow, single-task focus
+d. Learning Ability : Learn from data, fixed at runtime
+e. Human Interaction : Often needs orchestration
+f. Use-Case : Image recognition, forecasting, predictive maintenance, and AI-based analysis 
+				for understanding cutomer needs.
+
+RPA (Robotic Process Automation)
+a. Autonomy : None - follows strict rules
+b. Decision-Making : Deterministic, rule-based
+c. Scope of Tasks : Repetitive, structured tasks
+d. Learning Ability : No learning, static rules
+e. Human Interaction : May require human oversight
+f. Use-Case : Data entry, report generation, customer onboarding, loan processing 
+				and regularity compliance
+
+
+================================
+
+
+Agentic Use Cases 
+Agentic AI is useful for complex solutions leveraging tools, planning, reasoning and autonomous adaptability
+
+LLM - Simple Genration -> Proposal writing, multilingual support
+RAG - Context dependent	-> Legal & Policy Research, Compliance Monitoring
+Agentic - Robust solution -> Fraud Detection, Urban transportation
+Multi-Agents - Complex systems -> Scenario Planning, Economic Policy Simulation
+
+
+In Langgraph the state will be transferred between the nodes (here it is happening at application layer). 
+
+But if we are using ADK there is A2A (agant to agent) protocol (here it is happening at protocol layer) 
+happening at network level.
+
+------------
+
+
+
+Agent Example : Software Engg.
+Executable code Actions Elicit Better LLM Agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

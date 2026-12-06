@@ -1,0 +1,6 @@
+@Basic_DSA_HostAddress = http://localhost:5207
+
+GET {{Basic_DSA_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

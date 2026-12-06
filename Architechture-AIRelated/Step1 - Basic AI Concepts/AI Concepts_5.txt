@@ -1,0 +1,80 @@
+- What is MAS  (Multi-Agent System)? 
+  - MAS is a system composed of multiple autonomous entitites called agents. 
+  These agents can be software programs or robots that work together to achieve 
+  specific goals or perform tasks. Each agent operates autonomously, but they 
+  can communicate and collaborate with each other to solve complex problems 
+  that may be difficult for a single agent to handle alone. MAS is used in various 
+  applications, including robotics, distributed computing, and artificial intelligence research.	
+
+-----------------
+
+
+MAS are defined by agent autonomy, limited views and distributed control. 
+The agents in a MAS can have different levels of autonomy, meaning they can make 
+decisions and take actions independently based on their own knowledge and goals. 
+However, they may have limited views of the overall system, meaning they may not 
+have complete information about the environment or the actions of other agents. 
+Additionally, control in a MAS is distributed, meaning there is no central 
+authority that dictates the actions of all agents; instead, each agent operates
+based on its own local knowledge and interactions with other agents.
+
+Traits of MAS:
+
+Autonomy - Agents independently perceive, reason and act without centralized control,
+adapting behavior to changes in the environment.
+
+Local Views - Each agent only has partial info making collective problem-solving critical 
+for success.
+
+Decentralization - No single agent dictates the entire system; interactions and communication
+are distributed among agents.
+
+
+------------------
+
+MAS are built upon communication and coordination among agents. Communication allows agents 
+to share information, negotiate, and coordinate their actions to achieve common goals.
+Coordination mechanisms can include protocols for task allocation, conflict resolution, 
+and synchronization of actions.
+
+Coordination - Agents communicate and collaborate to achieve shared objectives, often using 
+protocols for task allocation and conflict resolution.
+
+Adaptability - Agents can adjust their behavior based on changes in the environment or the actions 
+of other agents, allowing the system to be flexible and responsive.
+
+Scalability - MAS can be scaled up or down by adding or removing agents, making 
+them suitable for increasingly complex tasks and environments.
+---------------------
+
+
+Why not a single agent system?
+
+Agent has too many tools at its disposal and makes poor decisions about which tool to call next.
+(sweet spot : 5-10 tools)
+
+Context grow too complex for a single agent to keep up.
+
+There is a need for multiple specialization area in system (e.g planner, researcher, math, expertise etc.
+
+--------------------------------
+
+Multi-Agent Systems application
+
+1. Autonomous Vehicle Fleets - 
+	Ex - Self-Driving cars coordinating at intersections or during platooning on highways.
+	How it works - Each vehicle acts as an agent, communicating with nearby vehicles to share 
+	information about traffic conditions, road hazards, and optimal routes. They can negotiate
+	right-of-way at intersections and coordinate their speeds to maintain safe distances while
+	traveling in a platoon formation. This collaboration enhances safety, reduces traffic
+	congestion, and improves overall efficiency on the roads.
+
+2. Financial trading Systems - 
+
+3. Distributed Sensor Networks -
+
+4. Smart Grid Enerrgy Management -
+
+
+
+

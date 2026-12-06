@@ -1,0 +1,24 @@
+Agent Memory
+
+----------
+
+Advanced Agent Architecture - A2A
+
+Core Concepts of A2A - The foundational pillars of A2A include core actors, agent Card,
+Agent discovery, communication and tasks, interaction mechanisms, and security
+
+
+
+
+[Prompt] -> [Agent] -> [Calling other Agents]
+  ^				|----> [Output] -----> [User] ---|
+  |												 |
+  |												 |
+  |												 |
+  |______________________________________________|
+
+
+
+Short term memory can be stored in Redis
+
+Episodic memory can be short term memory

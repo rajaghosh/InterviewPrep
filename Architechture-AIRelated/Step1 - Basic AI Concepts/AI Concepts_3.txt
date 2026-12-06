@@ -1,0 +1,562 @@
+State and context management
+
+State and context management allows agent to maintain awareness of ongoing conversations,
+user preferences and task progress.
+
+Key Points
+
+Session state:
+- Maintains information about the current conversation or task.
+
+Context Awarenes:
+- Remembers user preferences, previous questions and ongoing issues.
+
+Continuity
+- Enables the agent to resume conversation or task seamlessly.
+
+Note - Only important details needs to be stored.
+
+Ex - The agent needs to remember customer details and the current converstation flow
+
+
+
+-----------------
+
+
+Agent tool creation, use and function calling
+
+Agent use tools - external APIs, pluugins, or functions - to extend their capabilities and perform 
+actions beyond natural language understanding
+
+
+Tool Integration
+- Agent can call APIs for data retrieval, transactions or actions.
+
+Dynamic Function Calling
+- Agents decide when and how to use tools based on user intent.
+
+Extensibility
+- New tools can be addred to expand agent functionality
+
+
+Note - The agent must access backend systems to retrieve account ddata, update tickets
+or process payment
+
+----------------------------
+
+
+Short-term memory : Overview
+
+Short-term memory (STM) enables an AI agent to remember recent inputs and use them for
+immediate, context-aware decisions. This is especially vital in conversational AI, without STM,
+every exchange would feel disconnected, like talking to someone who forgets what was said moments
+ago. By retaining last few interactions, agents can maintain flow and coherence within a session.
+
+
+Short term memory
+1. Context window - how much pase input an AI model can retain and process at a time, directly
+	impacting coherence and response quality.
+
+	For the context window of 1M , there is something called "Lost in the middle" context.
+	FOr the critical instruction which are in middle of the context window can get lost when 
+	the context window size increases. The content at the start and at the end is given priority.
+
+	Check compaction concept.
+
+
+
+2. Working memory - Enables an agent to process multiple pieces of info simultaneously, making it
+	esential for reaoning, multi-step problem-solving, decision making. Memory used in a session
+	of LLM.
+
+-----------------------
+Long term memory : Overview
+Sticks around across chats, days, weeks - Maybe even for a lifetime
+
+Long term memory - 
+Persists over sessions
+Allows AI agents to persist knowledge across different conversations and sessions.
+While short-term memory only remembers what happens in the current exchange, long-term memory keeps 
+important details - like the preference, past interactions or key facts - So the agent can recall them 
+later. This makes the agent feel more consistent and personal.
+
+Long term memory - 
+
+- Explicit - (Declarative) structured, retriebable knowledge
+
+	a. Semantic - general knowledge -> concepts & facts 
+	b. Episodic - Personal experiences -> including time, place, and details of events
+
+- Implicit - (Non-Declarative), unconscious learning from past exp, like based on reinforcement 
+	learning
+	a. Procedural - Learned through working exp -> Enables learned behaviors or skills, like a robot navigating obstacles after 
+	training, without explicit instruction each time.
+	
+
+To check the token usage in claude,
+use  -> 
+/context
+
+
+
+Details - 
+
+Semantic Memory - It's agent's internal encyclopedia. It stores general facts, concepts, and 
+	world knowledge that aren't tied to a single user or events.
+	Ex - It may know visa requirments.
+	This memory helps in reasoning and decision making.
+
+	They are - 
+	- Fact based
+	- Well structured
+	- Context (user context) agnostic
+	- Ex - Chatbots
+
+Episodic Memory - It is like agent's personal diary. It remembers experiences. 
+	Ex - If user once booked a trip to Seattle for conference, the agent can recall that detail
+		along with hotel preference etc.
+	This type of memory helps the agent personalize future interactions by connecting to past events.
+
+	They are - 
+	- Time bound
+	- Exp rich
+	- Contextual - Keep details about the situation and circumstances.
+	- Ex - Share Market, Climate change
+
+Procedural Memory - It is the agent's playbook of skills and routines. This type of memory is less
+	about remembering "what happened" and more about "how to do things". Its like muscle memory. 
+	Ex - Its like the agent memory trained as per the user's activity. 
+	Once the agent say gets the most 
+	effective way to complete a task then it can consistently replicate the process effectively/
+
+	They are - 
+	- Action focussed
+	- Skill driven
+	- Implicit
+	- Ex - DevOps agent, travel booking agent
+
+All Memory
+
+
+
+									[Procedural Memory]
+											|
+User message ->	[Episodic Memory] -> System prompt ---------->
+^	|														[Working Memory]
+|	|_________> [Semantic Memory] -> Semanic Memory Message ->			 |
+|________________________________________________________________________|  	
+
+
+
+The interplay between these different types of memory is what makes modern AI Agents
+increasingly effective. Long-term memory allows them to learn from the past, 
+short-term memory ensures they stay engaged in the present, and working memory enables them
+to process multiple inputs at once.
+Together these components shape an AI's abiltiy to act autonomously, adapt intelligentsly
+and good interactions.
+
+-----> Short term memory typically uses RAM
+-----> Long term memory = Secondary Mem (it can include SQL DB too)
+
+
+## Compaction is Summerization
+
+For Long term memory we can use SQL db, Vector DB (it is faster as it uses semantic data) etc
+Typically AI data is KeyValue pair. We can use Reddis for faster R/Ww
+
+-------------------------------------
+
+What will constitute the token count?
+Input + Tool Calls + intermediate context + Outputs? Or it will be different
+
+
+For a single session of LLM the context window will be calculated
+
+
+Q. Common method for implementing an AI agent's long-term memory
+- A vector db that stores text embeddings for semantic search.
+
+
+Short-term Memory
+
+from langgraph.graph import StateGraph, MessagesState
+from langgraph.checkpoint.memory import InMemorySaver
+
+
+#Short-term memory = the graph's own state,
+# checkpointed per thread_id
+
+checkpointer = InMemorySaver()
+graph = StateGraph(MessageState)
+graph.compile(checkpointer = checkpointer)
+config = {"configurable":{"thread_id":"user-42"}}
+
+graph.invoke({"messages":[("user","What's the weather?")]},config)
+graph.invoke({"messages":[("user","Great, thens!")]},config)
+
+# Checkpointer keeps full history, trim what is needed to send to LLM
+state = graph.get_state(config)
+recent_turns = state.values["messages"][-3:]
+
+
+
+
+#Long term memory
+
+
+# Semantic (Facts and knowledge)
+
+namespace = ("memories", user_id, "semantic")
+store.put(namespace, "paris_fact",{"isCapitalOf":"France"})
+store.put(namespace, "python_fact",{"isA":"Language"})
+
+
+
+
+# Episodic
+store.put(
+			("memories",user_id,"episodic"),
+			"event_041",
+			{"event":"clicked_buy_now","ts":datetime.now()}
+		)
+
+
+
+# Procedural Memory
+def greet_user(name):
+	return (f"Hello, {name}")
+def calculate_discount(price,pct):
+	return price * (1-pct/100)
+
+store.put(
+			("memories", user_id, "procedural"),
+			"skills",
+			{	
+				"greet": greet_user,
+				"discount": calculate_discount
+			}
+		)
+
+
+Q. What is the key difference between working memory and episodic memory in AI agents?
+
+
+
+
+
+Note - In prod there are no in memory-DB it has to be persistant memory
+
+
+
+
+Vector based memory retrieval
+
+It uses embeddings (numerical representation of data) to enable semantic search and
+recall of relevant info
+
+
+Semantic Search - Find information based on meaning, not just keywords.
+
+Efficient retrieval - Quickly locates relevant documents, conversations or facts.
+
+Contextual Recall - Supports nuanced understanding and recommendations
+
+------
+
+
+1. Embed Knowledge: Convert all knowledge base texts into vector representations using a 
+embedding model.
+
+2. Store Vectors: Save these vectors in a searchable vector db.
+
+3. Embed query: When a user asks a quesstion, embed the query into a vector using the 
+same model.
+
+4. Similarity Search: Find the most similar vectors (and their texts) in the database 
+to the query vector.
+
+5. Return Results: Present the most relevant retrieved text(s) to the user or use them 
+for further response generation
+
+
+---------------------
+
+MCPs
+
+Model - The underlying generative model that poers the agent. This is the engine that determines
+	how to respond based on a retrieved context.
+
+Context - Defines the context in the form of a prompt, tool or a data resource that needs to be
+	provided to the semantic model to take action.
+
+Protocol - Standard Protocol
+
+
+Why MCP important
+
+1. Simplified integraion - It reduces needs of custom connectors, allowing AI models to interact
+with multiple tools through a standardized protocol.
+
+2. Dynamic tool discovery - AI agents can autonomously discover and orchestrate tools based on 
+task context, enhancing flexibility and efficiency.
+
+3. Decoupling of agent and context - MCP enables de-coupling of agent logic and context retrival
+logic. The context retrieval logic can be independently designed without impacting the agent.
+
+MCP Client -> MCP Server -> Specific API (from web services)
+
+------------------------------------
+MCP Core components - 
+
+1. MCP Host - The host process acts as the container and coordinator.
+	AI application environment for executing tasks. Integraties tools and data for 
+	communication with external services.
+	Ex - Claude desktop, Cursor, AI Agents
+
+2. MCP Client - Each client is created by the host and maintains an isolated server 
+	connection.
+	Manages communication between MCP host and servers. Initiates requests, 
+	queries functions, retrieves responses.
+	Processes notifications and performs data sampling.
+
+3. MCP server - Server provide specialized context and capabilities.
+	Provides access to external systems and operations. Offer tools, resources and 
+	prompts for AI models.
+
+
+---------
+
+How MCP works ->
+
+
+
+There can be data sources - 
+- Web services
+- Databases
+- Local files
+
+
+[Data Source]
+^
+|
+|
+|<--->MCP Servers <-> (Transportlayer) <-> MCP CLient <-> MCP Host <-> Prompt
+|
+|
+----> (Capabilites -> Tools, resources, prompt)
+
+
+Features - 
+1. Client-Server Model - MCP employs a client-server framework where a host application
+	interfaces with multiple servers
+
+2. Standardized Communication - Utilize JSON RPC 2.0 for two-way messaging, ensuring 
+	efficient data exchange.
+
+3. Modular Components - Supports tools, resourcesm and prompts, enabling dynamic interactions
+	with external systems.
+
+
+-----------------------------------
+
+How Multi Agent Systems, MCP and A2A protocol compliment each other
+
+Multi Agent systems leverage MCP for context and agent protocols like A2A standarizes inter
+agent communication to enable interoperability between different agent frameworks
+
+
+Multi-Agent System (MAS)
+
+- Definition - Multiple Agents collaborating or competing to solve problems
+- Purpose - Distribute tasks among agents for complex problem solving
+- How it compliments others - Use MCP to share and sync context; use A2A for 
+		messaging and collaboratiom
+- Example - Autonomous supply chain agents
+
+MCP (Model context protocol)
+
+- Definition - Protocol to provide the context to the model through a standard interface
+- Purpose - Keeps shared context sync among agents
+- How it compliments others - Backbone for consistency within MASl compliment A2A protocols
+- Example - Context-sharing between logistics and finane
+
+A2A (Agent to Agent) protocol
+
+- Definition - Protocols defining direct communication between agents
+- Purpose - Enables messaging, negotiation and task co-ordination in a standard format
+- How it compliments others - Facilitates interactions using the shared context managed by MCP
+- Example - Proposal and negotiation between agents
+
+
+Agent -> Calls MCP Server using MCP Clients
+Agent -> Communicate with other agents using A2A protocol
+
+Note - While A2A standardizes the communications between agents in a multi agent system, MCP
+standardizes the context access to the agents
+
+
+------------------------------------------
+
+MCP & LLM
+
+MCP enables LLM to search new datasets outside of their training dataset by providing a 
+standardized way to exchange context information between entities. 
+
+- Context Exchange - MCP allows LLMs to exchange context information with external datasets,
+	enabling them to access new information and update their knowledge.
+
+- Standardized context model - MCP provides a standardied context model that LLMs can
+	use to understand and process context information from external datasets.
+
+- Querying external datasets - LLMs can use MCP to query external datasets and retrieve relevant
+	information, which can then be used to update their knowledge and improve their performance.
+
+
+				*** Data Retrieval using MCP tool calling vs traditional RAG ***
+
+RAG limitations: Traditional RAG approaches rely on pre-defined datasets and retrieval mechanisms,
+	limiting their ability to access new information
+
+-----------------------------> RAG access MCP to get external datasets and relevent info
+
+MCP flexibility: MCP provides a more flexible and scalable approach to accessing external information,
+	enabling LLMs to query multiple datasets and retrieve relevant information.
+
+
+MCP enables LLMs to search new datasets outside their training dataset by providing a standardized 
+way to exchange context information between entities. This approach is more flexible and scalable
+than traditional RAG approaches, enabling the LLM to fetch specialized/up-to-date/latest info.
+
+
+
+MCP vs A2A 
+
+A2A protocol - Mostly used to communicate with Agents.
+
+MCP - Mostly used to communicate with tools in a standardized format.
+
+
+Practical application
+- Multi-framework collaboration - A2A's primary use case is enabling independent AI Agents,
+	regardless of underlying FW (eg - ADK, LangChain, CrewAI) to communicate and collaborate.
+	This is fundamental for building complex multi-agent systems where different agents 
+	specialize in different aspects of a problem.
+
+- Automated workflow orchestration - In enterprise settings, A2A can facilitate complex 
+	workflows by enabling agents to delegrate and coordinate task to other agents.
+
+- Dynamic information retrieval - Agents can communicate to retrieve and exchange real-time 
+	info.
+
+
+
+- Relation between MCP and A2A
+ANS - They are complementary; MCP handles an agent's access to tools, while A2A handles communication
+between agents.
+
+#- Consider multi-agent system (MAS) in a retail company. Which task would primarily be handled by 
+an agent using the MCP.
+AND - The logistics agent requesting an updated tracking number from an external delivery service API
+
+
+
+---------------------------
+
+
+From Shallow Loops to Deep Agents
+
+Deep Agents are an advanced agent architecture designed for handling complex, multi-step tasks that
+require sustained reasoning, tool use, and memory. Deep agents plain their actions, message evolving
+context, delegate subtasks to specialized sub-agents, and maintain state across long interactions
+
+Characteristics of Deep Agent -
+
+- Planning capability - They can break down large tasks into manageable subtasks and adjust the plan
+	as work progresses.
+
+- Context management - They retain and reference important information accross long conversations
+	and multiple steps.
+
+- Sub-agent delegation - Deep agents can launch specialized sub-agents to handle focused part of 
+	the task.
+
+- File System integration - They persist and retrieve information as needed, enabling true "memory"
+	beyong a single conversation turn.
+
+- Detailed system prompts - Deep agents follow explicit workflow for consistency and reliability while
+	operating with sophisticated instructions and examples
+
+
+
+				Agent 2.0 (Deep Agents)
+
+				Planning
+				<---|
+					|	(update)
+					|---> 
+[Context Engg]--->[Orshestrator] <-----------------> Delgates to [Sub-Agents] and get Final Ans
+			    <---|		
+					|	(read and write)
+					|--->
+				[Persistent Memory]
+
+
+Deep agent flow
+
+- Explicit planning
+- Hierchical delgation (sub-agents)
+- Persistent Memory
+- Extreme context engineering
+
+
+============================================
+
+
+Token Caching/ Prompt Caching is handled by LLM itself
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                                                                                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
