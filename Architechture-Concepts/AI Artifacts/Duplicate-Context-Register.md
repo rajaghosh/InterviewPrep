@@ -1,5 +1,12 @@
 # Duplicate and Context Overlap Register
 
+## Correction status
+
+- **S3 SVG reference:** corrected in `Developer-Tools-and-Claude-Code.md`; it now points to the existing `../Archived/sources/generated-diagrams/s3_diag.svg`.
+- **Source-text preservation:** the traceability matrix verifies that all 160 mapped source documents are fully present in their assigned topic artifact. See `Source-to-Artifact-Traceability-Matrix.md`.
+- Duplicate and overlapping material remains intentionally preserved. Similarity is not permission to remove content.
+
+
 Analyzed 160 eligible source documents (Markdown/text extraction). The source documents remain complete in the topic files and archive.
 
 ## Exact duplicates after whitespace normalization
@@ -100,7 +107,7 @@ Generated local replacements are stored in `../Archived/sources/generated-diagra
 - `semantic_kernel_overview_1782623016562.png` → `semantic_kernel_overview.svg`
 - `azure_ai_search_rag_1782622998584.png` → `azure_ai_search_rag.svg`
 - `azure_ai_stack_flow_1782622962316.png` → `azure_ai_stack_flow.svg`
-- The AWS mock example `s3_diag.png` → `s3_diag.svg`
+- The AWS mock example in `Developer-Tools-and-Claude-Code.md` now points to `../Archived/sources/generated-diagrams/s3_diag.svg` (the actual archived SVG).
 
 The `...` link in an instructional code sample is a placeholder, not an external image asset.
 

@@ -2,6 +2,40 @@
 
 > Consolidated from 21 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+## Topic orientation
+
+Agent fundamentals, orchestration, tools and protocols, multi-agent patterns, frameworks, memory and safeguards.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+For bounded agent autonomy, tool contracts, MCP integration, multi-agent trade-offs, governance and agent interview questions, see [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md).
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart TD
+  U[User goal] --> O[Agent / workflow orchestrator]
+  O --> P[Plan and select next step]
+  P --> POL[Policy, identity and authorization]
+  POL --> T[Tool or service execution]
+  T --> OBS[Observe result]
+  OBS --> D{Goal complete?}
+  D -- No --> P
+  D -- Yes --> R[Final response]
+  O -. optional delegation .-> A[Specialist agent]
+  A --> OBS
+```
+
+**Related topics:** [Generative AI and LLMs](Generative-AI-LLMs.md) · [RAG and AI Search](RAG-and-AI-Search.md) · [Azure and Cloud](Azure-and-Cloud.md) · [Security](Security-Authentication-and-Privacy.md)
+
+---
+
 ## Contents
 
 - [AI-Agent-Protocols-Overview.md](#document-001)
@@ -28,7 +62,6 @@
 
 ---
 
-<a id="document-001"></a>
 ## Source: `AI-Agent-Protocols-Overview.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
@@ -46,17 +79,20 @@ A comparison of 10 major AI agent communication and execution protocols across i
 **Core Idea:** LLMs move from text generation → structured action execution.
 
 ### Key Capabilities
+
 - Typed function outputs
 - Argument validation
 - Nested tool calls
 - Safe execution boundaries
 
 ### Where It's Used
+
 - ChatGPT tools
 - AI assistants
 - Agent frameworks
 
 ### Workflow
+
 ```
 Function exposed → Schema defined → Intent detected → Arguments validated
 ↑                                                                        ↓
@@ -72,16 +108,19 @@ Response returned ← Result structured ← Tool executed ← Function invoked
 **Core Idea:** Agents perform better when tasks are formally structured.
 
 ### Key Capabilities
+
 - Modular prompt graphs
 - Task constraints modeling
 - Optimization objectives
 - Multi-agent coordination
 
 ### Where It's Used
+
 - Advanced planning agents
 - Research-driven AI orchestration
 
 ### Workflow
+
 ```
 Task defined → Inputs structured → Constraints applied → Goals optimized
 ↑                                                                       ↓
@@ -97,16 +136,19 @@ Task finalized ← Results evaluated ← Execution coordinated ← Plan generate
 **Core Idea:** Agents behave like operating-system processes with memory and lifecycle control.
 
 ### Key Capabilities
+
 - Dependency management
 - Execution orchestration
 - Persistent agent state
 - Meta-agent supervision
 
 ### Where It's Used
+
 - Enterprise AI platforms
 - Long-running automation agents
 
 ### Workflow
+
 ```
 Agent deployed → Environment initialized → Dependencies loaded → Task scheduled
 ↑                                                                              ↓
@@ -122,17 +164,20 @@ Runtime maintained ← Output validated ← State persisted ← Execution monito
 **Core Idea:** Agents reason using structured knowledge graphs instead of plain text.
 
 ### Key Capabilities
+
 - Semantic reasoning
 - Linked data discovery
 - Knowledge graph querying
 - Context-aware intelligence
 
 ### Where It's Used
+
 - Research AI systems
 - Semantic search
 - Academic knowledge agents
 
 ### Workflow
+
 ```
 Data linked → Ontology loaded → Query constructed → Graph traversal
 ↑                                                                   ↓
@@ -148,16 +193,19 @@ Response generated ← Knowledge validation ← Insight extraction ← Semantic 
 **Core Idea:** Agents should remain framework-independent and interoperable.
 
 ### Key Capabilities
+
 - Agent discovery APIs
 - Task assignment standards
 - Status reporting models
 - Cross-platform execution
 
 ### Where It's Used
+
 - Open-source agent ecosystems
 - Interoperable AI infrastructures
 
 ### Workflow
+
 ```
 Agent registered → Capability announced → Task requested → Assignment validated
 ↑                                                                               ↓
@@ -173,17 +221,20 @@ Session closed ← Result published ← Status reported ← Execution initiated
 **Core Idea:** Tools become structured, reusable capabilities accessible to agents.
 
 ### Key Capabilities
+
 - Tool schema definition
 - Dynamic tool routing
 - Structured execution calls
 - Tool interoperability
 
 ### Where It's Used
+
 - LangChain agents
 - Automation workflows
 - AI copilots
 
 ### Workflow
+
 ```
 Tool registered → Schema defined → Capability indexed → Tool selected
 ↑                                                                     ↓
@@ -199,17 +250,20 @@ Output returned ← Result captured ← Execution triggered ← Argument parsing
 **Core Idea:** Models operate better when external knowledge is dynamically injected.
 
 ### Key Capabilities
+
 - Tool embedding
 - Memory injection
 - Dynamic context shaping
 - External knowledge linking
 
 ### Where It's Used
+
 - Claude agents
 - RAG pipelines
 - Enterprise AI copilots
 
 ### Workflow
+
 ```
 Context requested → Tool discovery → Memory retrieval → Context packaging
 ↑                                                                         ↓
@@ -225,17 +279,20 @@ Response generation ← Tool interaction ← Reasoning execution ← Model injec
 **Core Idea:** Agents coordinate tasks through negotiated roles and shared context.
 
 ### Key Capabilities
+
 - Multi-agent negotiation
 - Shared reasoning context
 - Collaborative execution
 - Distributed decision making
 
 ### Where It's Used
+
 - Gemini ecosystems
 - Autonomous research agents
 - Collaborative AI workflows
 
 ### Workflow
+
 ```
 Agent discovery → Role negotiation → Context sharing → Goal alignment
 ↑                                                                     ↓
@@ -251,17 +308,20 @@ Outcome confirmation ← Response synthesis ← Task coordination ← Message pa
 **Core Idea:** A gateway layer translates agent instructions into system-compatible actions.
 
 ### Key Capabilities
+
 - Protocol translation
 - Security enforcement
 - Access governance
 - Message routing control
 
 ### Where It's Used
+
 - Enterprise integrations
 - SaaS automation
 - API orchestration layers
 
 ### Workflow
+
 ```
 Request received → Identity verification → Protocol translation → Message normalization
 ↑                                                                                      ↓
@@ -277,17 +337,20 @@ Output delivery ← Response transformation ← System routing ← Access valida
 **Core Idea:** Agents communicate using shared operational standards to ensure interoperability.
 
 ### Key Capabilities
+
 - Agent invocation standards
 - Workflow lifecycle control
 - Cross-agent coordination
 - Structured communication contracts
 
 ### Where It's Used
+
 - Enterprise automation
 - Workflow orchestration
 - Multi-agent business systems
 
 ### Workflow
+
 ```
 Agent initializes → Capability discovery → Intent declaration → Workflow configuration
 ↑                                                                                      ↓
@@ -299,7 +362,7 @@ Lifecycle completion ← Result aggregation ← Status synchronization ← Task 
 ## Quick Comparison Table
 
 | Protocol | Origin | Primary Use Case | Key Differentiator |
-|----------|--------|-----------------|-------------------|
+| --- | --- | --- | --- |
 | FCP | OpenAI | Tool/function calling | Typed outputs, argument validation |
 | TDF | Stanford | Task planning | Formal task structuring with constraints |
 | AgentOS | Enterprise | Long-running agents | OS-like process model with persistent state |
@@ -311,32 +374,29 @@ Lifecycle completion ← Result aggregation ← Status synchronization ← Task 
 | AGP | Generic | Enterprise API bridging | Gateway translation + security enforcement |
 | ACP | IBM | Enterprise workflow mgmt | Standardized cross-platform communication contracts |
 
-
 ---
 
-<a id="document-002"></a>
 ## Source: `consolidated\LangChain-Ollama-Investment-Agent.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # LangChain-Powered Investment Research Agent with Ollama & Qwen3
 
-> **Source:** [How I Built a LangChain Investment Research Agent](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) — Shahrukh Akhter, Medium
-> **Last Updated:** July 2026
+> **Source:** [How I Built a LangChain Investment Research Agent](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) — Shahrukh Akhter, Medium **Last Updated:** July 2026
 
 ---
 
 ## Table of Contents
 
-1. [What Is This System?](#1-what-is-this-system)
-2. [Core Architecture](#2-core-architecture)
-3. [Key Components and Tech Stack](#3-key-components-and-tech-stack)
-4. [How It Works — 7-Stage Pipeline](#4-how-it-works--7-stage-pipeline)
-5. [ReAct Agent — Technical Deep Dive](#5-react-agent--technical-deep-dive)
-6. [Classic vs Local-LLM Comparison](#6-classic-vs-local-llm-comparison)
-7. [Hallucination Prevention Strategy](#7-hallucination-prevention-strategy)
-8. [Security and Governance](#8-security-and-governance)
-9. [Getting Started](#9-getting-started)
+ 1. [What Is This System?](#1-what-is-this-system)
+ 2. [Core Architecture](#2-core-architecture)
+ 3. [Key Components and Tech Stack](#3-key-components-and-tech-stack)
+ 4. [How It Works — 7-Stage Pipeline](#4-how-it-works--7-stage-pipeline)
+ 5. [ReAct Agent — Technical Deep Dive](#5-react-agent--technical-deep-dive)
+ 6. [Classic vs Local-LLM Comparison](#6-classic-vs-local-llm-comparison)
+ 7. [Hallucination Prevention Strategy](#7-hallucination-prevention-strategy)
+ 8. [Security and Governance](#8-security-and-governance)
+ 9. [Getting Started](#9-getting-started)
 10. [Interview Q&A Cheatsheet](#10-interview-qa-cheatsheet)
 
 ---
@@ -350,7 +410,7 @@ A **locally-hosted, zero-cost investment research agent** that generates structu
 ### Key Value Propositions
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Zero LLM API cost** | All inference runs locally via Ollama — no per-token billing |
 | **Full data privacy** | Portfolio data never leaves your machine — no third-party LLM transmission |
 | **Transparent reasoning** | ReAct loop makes every inference step auditable and debuggable |
@@ -421,7 +481,7 @@ flowchart TD
 ### Why Qwen3 14B?
 
 | Attribute | Detail |
-|---|---|
+| --- | --- |
 | **Thinking mode** | Qwen3 has a built-in extended-thinking toggle (`thinking: true`) for deep multi-step reasoning |
 | **Financial vocabulary** | Pre-trained on financial text including earnings reports and analyst notes |
 | **Context window** | 32K tokens — sufficient to hold all tool outputs in a single synthesis pass |
@@ -433,7 +493,7 @@ flowchart TD
 ## 3. Key Components and Tech Stack
 
 | Component | Library / Service | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Agent Framework** | LangChain `langchain-core` + `langchain-ollama` | Orchestration, tool-calling, ReAct loop |
 | **Local LLM Server** | Ollama | OpenAI-compatible REST API at `localhost:11434` |
 | **Language Model** | Qwen3 14B (`qwen3:14b`) | Multi-step financial reasoning and thesis synthesis |
@@ -488,11 +548,11 @@ flowchart LR
 
 ### Stage 1 — Financial Data Retrieval
 
-**Tool:** `yfinance`  
+**Tool:** `yfinance`\
 **Principle:** Retrieve *deterministic* metrics — no LLM-generated numbers at this stage.
 
 | Metric | yfinance Field | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | Revenue growth (3Y CAGR) | `financials.loc["Total Revenue"]` | Growth trajectory |
 | Free Cash Flow | `cashflow.loc["Free Cash Flow"]` | Capital generation quality |
 | Operating Margin | `financials` derived | Profitability efficiency |
@@ -511,11 +571,11 @@ flowchart LR
 
 ### Stage 3 — News and Sentiment Integration
 
-**Tool:** Tavily Search  
+**Tool:** Tavily Search\
 Query pattern: `"{TICKER} {company_name} earnings product regulatory 2024 2025"`
 
 | News Category | Captured Signal |
-|---|---|
+| --- | --- |
 | Earnings releases | Revenue beats/misses, guidance revisions |
 | Product launches | New revenue lines, addressable market expansion |
 | Competitive news | Market share shifts, pricing pressure |
@@ -540,7 +600,7 @@ See [Section 5](#5-react-agent--technical-deep-dive) for full deep dive.
 Instead of a single price target (false precision), three probability-weighted scenarios:
 
 | Scenario | Growth Assumption | Margin Assumption | Probability |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Bull Case** | Accelerated growth (+20–30% vs base) | Margin expansion (+200–400 bps) | 25% |
 | **Base Case** | Normalized growth (historical CAGR) | Stable margins | 50% |
 | **Bear Case** | Growth deceleration (−30–50% vs base) | Margin compression | 25% |
@@ -657,7 +717,7 @@ print(result["output"])
 ### ReAct vs Chain vs Simple LLM
 
 | Dimension | Simple LLM call | LangChain Chain | ReAct Agent |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Data source** | Model memory only | Fixed pipeline | Dynamic tool selection |
 | **Reasoning steps** | Single pass | Predetermined | Iterative, adaptive |
 | **Hallucination risk** | Very high (no grounding) | Medium (fixed grounding) | Low (data-first) |
@@ -697,7 +757,7 @@ flowchart LR
 ```
 
 | Dimension | Commercial AI Tools (Bloomberg GPT, Perplexity Finance) | This Local Agent |
-|---|---|---|
+| --- | --- | --- |
 | **Cost** | $0.01–$0.10 per query; subscription fees | $0 (local inference) |
 | **Data privacy** | Portfolio sent to vendor LLM | All data stays on-premise |
 | **Reasoning transparency** | Black-box output | Full ReAct trace logged |
@@ -711,7 +771,7 @@ flowchart LR
 | **Hardware needed** | None | 16 GB RAM for 14B at Q4 |
 | **SEC filing support** | Partial (vendor) | Extensible via RAG + LlamaIndex |
 
-**Use Local Agent when:** Privacy matters, cost at scale is a concern, you want full control over the valuation model.  
+**Use Local Agent when:** Privacy matters, cost at scale is a concern, you want full control over the valuation model.\
 **Use Commercial tools when:** You need maximum accuracy on short-term price prediction, have no GPU, or need Bloomberg Terminal integration.
 
 ---
@@ -784,7 +844,7 @@ MANDATORY RULES:
 ### Data Privacy
 
 | Control | Implementation |
-|---|---|
+| --- | --- |
 | **On-premise inference** | Ollama runs at `localhost:11434` — no outbound LLM traffic |
 | **API key isolation** | Tavily + FRED keys in `.env` — never hardcoded, never logged |
 | **No persistent storage** | Agent memory is in-process only — no DB, no cloud sync |
@@ -793,7 +853,7 @@ MANDATORY RULES:
 ### Responsible AI Controls
 
 | Risk | Mitigation |
-|---|---|
+| --- | --- |
 | **Financial advice misuse** | Explicit disclaimer in output: "Analytical framework, not investment advice" |
 | **Stale data** | All API calls made at query time — no caching beyond conversation |
 | **Overconfidence** | Three-scenario output with explicit probability weights prevents single-answer bias |
@@ -970,7 +1030,7 @@ supervisor         = create_react_agent(llm, [financial_analyst, news_researcher
 ### Learning Resources
 
 | Type | Resource |
-|---|---|
+| --- | --- |
 | **Docs** | [LangChain Agents](https://python.langchain.com/docs/concepts/agents/) |
 | **Docs** | [Ollama Model Library](https://ollama.com/library/qwen3) |
 | **Docs** | [yfinance Reference](https://ranaroussi.github.io/yfinance/) |
@@ -984,61 +1044,64 @@ supervisor         = create_react_agent(llm, [financial_analyst, news_researcher
 ## 10. Interview Q&A Cheatsheet
 
 **Q: What is the ReAct pattern and why is it used for financial analysis?**
+
 > ReAct (Reason + Act) is an LLM prompting pattern that interleaves explicit reasoning steps with tool calls. Each iteration produces a Thought (what to do next), an Action (tool call), and an Observation (tool result), which are fed back into the LLM. For financial analysis, this is critical because it forces the model to *retrieve before reasoning*, preventing hallucination of financial metrics and making every conclusion traceable to a concrete data source.
 
 **Q: Why use Ollama + Qwen3 instead of OpenAI GPT-4 for this use case?**
+
 > Three reasons: (1) **Cost** — local inference has zero per-token cost; at scale (hundreds of tickers) GPT-4 would cost thousands of dollars monthly. (2) **Privacy** — portfolio positions and financial queries never leave the machine, which is critical in fund management contexts. (3) **Control** — the analyst can tune the model's system prompt, context window, and temperature without vendor restrictions. Qwen3 14B specifically offers extended thinking mode, making it strong at multi-step financial reasoning.
 
 **Q: How does this system prevent the LLM from hallucinating financial numbers?**
+
 > Three-layer defense: (1) All quantitative data is retrieved via APIs (yfinance, FRED) before the LLM sees it — the LLM reads retrieved numbers, it doesn't generate them. (2) All arithmetic (CAGR, DCF, ratio calculations) is delegated to Python code, not the LLM. (3) The system prompt explicitly instructs the model "never state a metric you did not receive from a tool call," and the ReAct loop logs every data source, making outputs auditable.
 
 **Q: Why does the system produce Bull/Base/Bear scenarios instead of a single price target?**
+
 > A single price target implies false precision — stock prices depend on outcomes that are genuinely probabilistic. The three-scenario DCF approach (Bull 25%, Base 50%, Bear 25% probability weights) produces a valuation band that reflects uncertainty honestly. Analysts can weight the scenarios differently based on their macro view, and the system shows sensitivity to growth and margin assumptions, which is more useful for risk management than a single number.
 
 **Q: What is yfinance and what are its limitations for this use case?**
+
 > yfinance is an open-source Python wrapper around Yahoo Finance's unofficial API. It provides historical price data, income statements, balance sheets, and cash flow statements. Limitations: (1) Data can lag official filings by hours to days; (2) Some international tickers have incomplete data; (3) The API is unofficial and can break without notice; (4) Intraday granularity is limited. For production use, replace with Bloomberg API, Refinitiv, or FactSet for guaranteed data quality and SLA coverage.
 
 **Q: How would you extend this system to analyze 10-K SEC filings?**
+
 > Add a RAG (Retrieval-Augmented Generation) layer using LlamaIndex or LangChain's document loaders. Pipeline: (1) Download 10-K PDFs from SEC EDGAR API (`https://efts.sec.gov/LATEST/search-index?q={ticker}&dateRange=custom`); (2) Chunk with a `RecursiveCharacterTextSplitter`; (3) Embed with a local model (e.g., `nomic-embed-text` via Ollama); (4) Store in ChromaDB or FAISS; (5) Add a `retrieval_tool` to the agent that queries this vector store. The LLM can then ask "What does the 10-K say about China revenue exposure?" and get exact quoted passages.
 
 **Q: What is the difference between LangChain Chains and LangChain Agents?**
+
 > A **Chain** is a fixed, predetermined sequence of LLM calls and tool invocations — the developer defines exactly what runs in what order. An **Agent** uses the LLM itself to *decide* which tools to call, in what order, and when to stop, based on the current state of the conversation. Chains are predictable and fast; agents are adaptive and can handle novel situations. For investment research — where you don't know ahead of time whether a company needs more news search or more DCF sensitivity analysis — an agent is the right choice.
 
 **Q: How would you scale this to a production fund management system?**
+
 > Five changes for production: (1) Replace Ollama with a self-hosted vLLM cluster for concurrent requests; (2) Add a message queue (Celery + Redis) to batch ticker analyses asynchronously; (3) Replace yfinance with a licensed data vendor (Bloomberg Terminal API); (4) Persist agent outputs to a structured DB (PostgreSQL) for audit and backtesting; (5) Add a human-in-the-loop review step where a licensed analyst approves outputs before they reach portfolio managers — required by most financial regulations.
 
 ---
 
 *Sources: [Shahrukh Akhter — Medium, June 2026](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) | Enriched with LangChain agent architecture, ReAct pattern, DCF methodology, and financial AI domain knowledge | Last Updated: July 2026*
 
-
 ---
 
-<a id="document-003"></a>
 ## Source: `consolidated\Redis-for-AI-Agents.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Redis for AI Agents
 
-> **Source:** [YouTube — Redis for AI Agents](https://www.youtube.com/watch?v=qhsVMiBjxM0)
-> **Channel/Event:** Redis
-> **Topic:** Redis, AI Agents, Vector Search, Semantic Caching, Agent Memory, RAG, LangGraph, Context Engine
-> **Key Claim:** Redis sub-millisecond in-memory architecture is the purpose-built foundation for production AI agents at scale
+> **Source:** [YouTube — Redis for AI Agents](https://www.youtube.com/watch?v=qhsVMiBjxM0)**Channel/Event:** Redis **Topic:** Redis, AI Agents, Vector Search, Semantic Caching, Agent Memory, RAG, LangGraph, Context Engine **Key Claim:** Redis sub-millisecond in-memory architecture is the purpose-built foundation for production AI agents at scale
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -1058,7 +1121,7 @@ AI agents fail in production for predictable infrastructure reasons: data is fra
 ### Classic Approach Pain Points
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | No persistent memory | Agent forgets context between sessions; users repeat themselves |
 | Repeated LLM calls for similar queries | Cost spirals; "How do I reset my password?" hits the LLM 10,000× |
 | Fragmented data across Snowflake, Oracle, Postgres | Agent cannot access live business data reliably |
@@ -1073,21 +1136,27 @@ AI agents fail in production for predictable infrastructure reasons: data is fra
 ## 3. Core Concepts
 
 ### AI Agent
+
 An individual actor that completes a specific task using a GenAI model. It can decide which steps to take, call external tools, and evaluate intermediary results before returning output — not just respond to a single prompt.
 
 ### Agentic System
+
 Multiple agents or components working together, orchestrated by frameworks like LangGraph, AutoGen, or CrewAI. Decomposes complex tasks into component pieces for better control and output quality.
 
 ### RAG (Retrieval Augmented Generation)
+
 Technique where unstructured/structured data is converted to vector embeddings capturing semantic meaning, stored in a vector database, then retrieved to ground and augment LLM responses with factual context.
 
 ### Semantic Caching
+
 Storing LLM responses keyed by semantic similarity rather than exact string match. When a new query is semantically close to a cached query, the stored response is returned — bypassing the LLM entirely. Can reduce LLM API costs by up to 90%.
 
 ### Context Engineering
+
 The discipline of designing exactly what an LLM receives at inference time — including four core operations: retrieval, compression, formatting, and freshness. Redis provides the infrastructure for all four operations.
 
 ### Two-Tier Agent Memory
+
 - **Short-term (session) memory**: Stores task-duration info (user inputs, tool call results) for fast retrieval within a session
 - **Long-term (persistent) memory**: Survives across sessions — retains user preferences, past queries, evolving objectives
 
@@ -1186,7 +1255,7 @@ flowchart LR
 ## 5. Key Components
 
 | Component | Service / Tool | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Redis Iris** | Context Engine (managed) | Unified real-time context platform for AI agents |
 | **LangCache** | Context Engine — Semantic Cache | Reduce LLM API costs; reuse cached responses for semantically similar prompts |
 | **Agent Memory** | Context Engine — Memory | Two-tier persistent memory (session + long-term) via REST API and Python SDK |
@@ -1198,18 +1267,21 @@ flowchart LR
 | **Pub/Sub & Streams** | Core Redis Feature | Event-driven messaging and real-time data pipelines between agent components |
 
 ### LangCache — Semantic Caching Detail
+
 - Stores LLM responses indexed by vector embedding of the query
-- On new query: compute embedding → search cache → if similarity > threshold, return cached response
+- On new query: compute embedding → search cache → if similarity &gt; threshold, return cached response
 - Threshold tunable per use case (stricter for factual queries, looser for support FAQs)
 - Can cut LLM API costs by up to 90% for repetitive workloads
 
 ### Agent Memory — Two-Tier Detail
+
 - **Session memory**: fast Redis Hash/JSON storage; expires at session end; holds tool call results, intermediate steps
 - **Long-term memory**: persisted with configurable TTL or indefinitely; holds preferences, historical summaries, user profile
 - Accessible via REST API (any language) or Python SDK
 - Supports configurable memory strategies: discrete, summary, preferences, custom
 
 ### Context Retriever — Governed Access Detail
+
 - Business data defined as typed tools once; reused across all agents
 - Prevents hallucination by giving agents structured, verified access to live data
 - Tools defined with schema → agents call them reliably without ad-hoc SQL or API calls
@@ -1266,7 +1338,7 @@ sequenceDiagram
 ## 7. Comparison Table
 
 | Dimension | Traditional App / Chatbot | Redis-Powered AI Agent |
-|---|---|---|
+| --- | --- | --- |
 | Memory across sessions | None — stateless | Persistent two-tier memory (session + long-term) |
 | LLM cost per repeated query | Full LLM call every time | Semantic cache hit — $0 LLM cost |
 | Access to business data | Manual API integrations; often stale | Context Retriever with CDC-synced live data |
@@ -1450,7 +1522,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### Vector Index Parameters (HNSW)
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `TYPE` | string | `FLOAT32` | Vector data type: `FLOAT32` or `FLOAT64` |
 | `DIM` | int | required | Embedding dimension (e.g., 1536 for OpenAI ada-002, 3072 for text-embedding-3-large) |
 | `DISTANCE_METRIC` | string | `COSINE` | `COSINE`, `L2`, or `IP` (inner product) |
@@ -1462,7 +1534,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### Vector Index Parameters (FLAT — for small datasets)
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `TYPE` | string | `FLOAT32` | Vector data type |
 | `DIM` | int | required | Embedding dimension |
 | `DISTANCE_METRIC` | string | `COSINE` | Distance metric |
@@ -1471,7 +1543,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### LangCache Threshold Guide
 
 | Use Case | Recommended Threshold | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | Customer support FAQs | 0.90 | High repetition; loose match acceptable |
 | Factual Q&A | 0.97 | Strict — wrong cached answer is worse than LLM call |
 | Product descriptions | 0.92 | Moderate; similar products get similar answers |
@@ -1482,6 +1554,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ## 10. Best Practices
 
 ### Memory Design
+
 - ✅ Use session memory for within-task state (tool results, intermediate reasoning)
 - ✅ Use long-term memory for user profile, preferences, historical summaries
 - ✅ Set TTL on session memory to auto-expire (e.g., 1–24 hours)
@@ -1489,20 +1562,23 @@ redis-cli FT._LIST  # → shows available search indexes
 - ❌ Don't use a single memory namespace across all users — always scope to user/session ID
 
 ### Vector Search
-- ✅ Use HNSW for production (>10k vectors) — much faster query than FLAT
+
+- ✅ Use HNSW for production (&gt;10k vectors) — much faster query than FLAT
 - ✅ Add metadata filters alongside vector search to narrow results (e.g., `@category:{finance}`)
 - ✅ Pre-allocate `INITIAL_CAP` to dataset size to avoid index rebuilds
 - ❌ Don't store raw text and embeddings in separate databases — co-locate in Redis for single-hop retrieval
 - ❌ Don't use COSINE distance for inner-product-optimized models (e.g., OpenAI text-embedding-3 models work best with `IP`)
 
 ### Semantic Caching
+
 - ✅ Cache at the semantic layer, not the exact string layer
 - ✅ Tune similarity threshold per use case — stricter for factual, looser for general
-- ✅ Monitor cache hit rate in production — target >40% for support/FAQ workloads
+- ✅ Monitor cache hit rate in production — target &gt;40% for support/FAQ workloads
 - ❌ Don't cache personalized or time-sensitive responses (e.g., "what's my account balance?")
 - ❌ Don't set cache TTL too long for fast-changing domains (e.g., pricing, news)
 
 ### Latency
+
 - ✅ Design for sub-millisecond from the start — latency compounds in multi-agent pipelines
 - ✅ Use Redis co-located with compute (same VPC/region) — eliminates cross-region round trips
 - ✅ Pipeline Redis commands in batches where possible
@@ -1538,7 +1614,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Redis for AI Agents (Video) | [YouTube](https://www.youtube.com/watch?v=qhsVMiBjxM0) | Video |
 | Redis AI Agents Infrastructure Guide | [redis.io/guides/ai-agents-infrastructure](https://redis.io/guides/ai-agents-infrastructure/) | Guide |
 | Redis for AI and Search Docs | [redis.io/docs/latest/develop/ai](https://redis.io/docs/latest/develop/ai/) | Official Docs |
@@ -1556,40 +1632,33 @@ redis-cli FT._LIST  # → shows available search indexes
 
 *Last Updated: July 2026 | Source: Redis — Redis for AI Agents*
 
-
 ---
 
-<a id="document-004"></a>
 ## Source: `consolidated_backup_20260705_012106\Agentic-AI-Complete-Course.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Complete Agentic AI — Agents, RAG, Embeddings, Architectures, Frameworks, VectorDB & Memory
-> **Consolidated From:** Agentic-AI-Complete-Course.md, Agentic-AI-Complete-Course-2.md
-> **Topics Covered:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Agent Memory, ReAct, Multi-Agent Orchestration
-> **Consolidation Date:** 2026-07-04
-> **Original Documents:** 2 → **Content Preserved:** 100% (Course-2 was byte-identical to Course)
+
+> **Consolidated From:** Agentic-AI-Complete-Course.md, Agentic-AI-Complete-Course-2.md **Topics Covered:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Agent Memory, ReAct, Multi-Agent Orchestration **Consolidation Date:** 2026-07-04 **Original Documents:** 2 → **Content Preserved:** 100% (Course-2 was byte-identical to Course)
 
 ---
 
-> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)
-> **Channel/Event:** Free YouTube Course
-> **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures
-> **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
+> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)**Channel/Event:** Free YouTube Course **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -1607,7 +1676,7 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ### Why Plain LLMs Are Not Enough
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | Knowledge cutoff — LLM trained data is static | Hallucinations on recent or private data |
 | No tool use — LLM can't query databases or APIs | Cannot act on the real world |
 | Stateless — no memory across sessions | Users must re-explain context every turn |
@@ -1621,24 +1690,31 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ## 3. Core Concepts
 
 ### AI Agent
+
 An autonomous system built on an LLM that perceives inputs, reasons about what to do next, takes actions via tools, observes results, and loops until the goal is achieved. The LLM acts as the "brain" while tools, memory, and planning scaffolding form the rest of the system.
 
 ### RAG (Retrieval-Augmented Generation)
+
 A pattern that grounds LLM responses in external knowledge by retrieving relevant documents at query time and injecting them into the prompt context. Solves hallucination and knowledge-cutoff problems without retraining the model.
 
 ### Embeddings
+
 Dense numerical vector representations of text that capture semantic meaning. Similar texts produce similar vectors. Used for semantic search: embed a query, find nearest vectors in a database, retrieve their source documents.
 
 ### Vector Database
+
 A specialized database that stores and indexes embedding vectors, enabling fast Approximate Nearest Neighbor (ANN) search at scale. Core infrastructure for RAG and agent long-term memory.
 
 ### Agent Memory
+
 The mechanism by which agents retain information across steps or sessions:
+
 - **Short-term (in-context):** Conversation history within the current context window
 - **Working memory:** Intermediate reasoning and scratchpad within a single agent run
 - **Long-term (external):** VectorDB-backed semantic memory persisted across sessions
 
 ### Agentic Framework
+
 Libraries that provide scaffolding for building agents: tool routing, chain orchestration, multi-agent communication, state management, and observability. Examples: LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex.
 
 ---
@@ -1709,7 +1785,7 @@ flowchart TD
 ## 5. Key Components
 
 | Component | Technology Options | Role |
-|---|---|---|
+| --- | --- | --- |
 | **LLM Brain** | GPT-4o, Claude 3.5, Gemini 1.5, Llama 3 | Reasoning, planning, generating responses |
 | **Embedding Model** | text-embedding-3-large, ada-002, BGE, E5 | Convert text to dense vectors for search |
 | **Vector Database** | FAISS, Chroma, Pinecone, Weaviate, Milvus, Qdrant | Store & search embeddings at scale |
@@ -1722,7 +1798,7 @@ flowchart TD
 ### Embedding Models
 
 | Model | Provider | Dimensions | Best For |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `text-embedding-3-large` | OpenAI | 3072 | Highest accuracy, production RAG |
 | `text-embedding-3-small` | OpenAI | 1536 | Cost-efficient, good accuracy |
 | `text-embedding-ada-002` | OpenAI | 1536 | Legacy, widely used |
@@ -1732,7 +1808,7 @@ flowchart TD
 ### Vector Databases
 
 | DB | Deployment | Strengths |
-|---|---|---|
+| --- | --- | --- |
 | **FAISS** | Local / in-memory | Fastest for prototyping, Meta-developed |
 | **ChromaDB** | Local / server | Easy setup, Python-native, persistent |
 | **Pinecone** | Managed cloud | Serverless, production-grade, managed index |
@@ -1743,7 +1819,7 @@ flowchart TD
 ### Agent Frameworks
 
 | Framework | Paradigm | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **LangChain** | Chain/LCEL + Agents | General-purpose, huge ecosystem |
 | **LangGraph** | Graph-based stateful | Multi-agent workflows, loops, human-in-loop |
 | **CrewAI** | Role-based crews | Structured teams of specialized agents |
@@ -1808,6 +1884,7 @@ sequenceDiagram
 ```
 
 **ReAct Loop Steps:**
+
 1. **Thought** — LLM reasons about what information or action is needed
 2. **Action** — LLM selects a tool and generates arguments
 3. **Observation** — Tool executes and returns result to the LLM
@@ -1844,7 +1921,7 @@ flowchart TD
 ## 7. Comparison Table
 
 | Dimension | Traditional LLM Call | Agentic AI System |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge** | Static training data, cutoff date | Dynamic — retrieves real-time external docs |
 | **Actions** | Text output only | Executes tools: search, code, APIs, DB |
 | **Steps** | Single prompt → single response | Multi-step loops with self-correction |
@@ -1857,7 +1934,7 @@ flowchart TD
 ### RAG vs Fine-Tuning
 
 | Dimension | RAG | Fine-Tuning |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge update** | Instant — update vector store | Slow — retrain model |
 | **Cost** | Low inference cost | High training cost |
 | **Hallucination** | Grounded in retrieved docs | Still hallucinates outside training scope |
@@ -2082,7 +2159,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Chunking Parameters
 
 | Parameter | Type | Typical Value | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `chunk_size` | int | 500–1500 | Max characters per chunk |
 | `chunk_overlap` | int | 50–200 | Overlap between consecutive chunks to preserve context |
 | `separators` | list | `["\n\n", "\n", " "]` | Priority order for split points |
@@ -2090,7 +2167,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Retriever Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `k` | int | 4 | Number of top documents to retrieve |
 | `score_threshold` | float | 0.7 | Minimum similarity score to include a result |
 | `search_type` | str | `"similarity"` | `"similarity"`, `"mmr"`, `"similarity_score_threshold"` |
@@ -2099,7 +2176,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Agent Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `max_iterations` | int | 10 | Max ReAct loop iterations before stopping |
 | `max_execution_time` | float | None | Timeout in seconds for agent execution |
 | `early_stopping_method` | str | `"force"` | `"force"` or `"generate"` — how to stop at limit |
@@ -2124,7 +2201,7 @@ pip install langsmith          # LangChain tracing + eval
 - ✅ Set `max_iterations` — unbounded agents will loop forever on ambiguous tasks
 - ✅ Use `verbose=True` during development to see the full Thought/Action/Observation trace
 - ✅ Add a human-in-the-loop checkpoint before irreversible actions (send email, delete record)
-- ❌ Don't give agents too many tools (>10) — LLM struggles to choose correctly
+- ❌ Don't give agents too many tools (&gt;10) — LLM struggles to choose correctly
 - ❌ Don't let agents call external APIs without input validation — prompt injection is a real risk
 
 ### Embeddings & VectorDB
@@ -2184,7 +2261,7 @@ pip install langsmith          # LangChain tracing + eval
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Complete Agentic AI Course | [YouTube](https://www.youtube.com/watch?v=Pn95eOlw5qk) | Video Course |
 | LangChain Documentation | [docs.langchain.com](https://docs.langchain.com) | Official Docs |
 | LangGraph Docs | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/) | Official Docs |
@@ -2204,46 +2281,38 @@ pip install langsmith          # LangChain tracing + eval
 ## Source Attribution
 
 | Section | Primary Source | Additional Sources |
-|---|---|---|
+| --- | --- | --- |
 | All sections (Overview → Learning Resources) | Agentic-AI-Complete-Course.md | Agentic-AI-Complete-Course-2.md (byte-identical duplicate) |
 
-*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0*
-*Original files: Agentic-AI-Complete-Course.md, Agentic-AI-Complete-Course-2.md | Zero data loss guaranteed*
-
+*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0Original files: Agentic-AI-Complete-Course.md, Agentic-AI-Complete-Course-2.md | Zero data loss guaranteed*
 
 ---
 
-<a id="document-005"></a>
 ## Source: `consolidated_backup_20260705_012106\azure-agent-orchestration.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Azure Agent Orchestration — AutoGen, Semantic Kernel & Microsoft Agent Framework
-> **Consolidated From:** Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md, Semantic-Kernel-AI-Agent-Development.md, Microsoft-Agent-Framework-Complete-Guide.md
-> **Topics Covered:** Multi-agent orchestration, Azure AI Agent Service, AutoGen, Semantic Kernel, plugins/tool-calling, thread management, Microsoft Agent Framework, migration paths, enterprise adoption
-> **Consolidation Date:** 2026-07-04
-> **Original Documents:** 3 → **Content Preserved:** 100%
+
+> **Consolidated From:** Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md, Semantic-Kernel-AI-Agent-Development.md, Microsoft-Agent-Framework-Complete-Guide.md **Topics Covered:** Multi-agent orchestration, Azure AI Agent Service, AutoGen, Semantic Kernel, plugins/tool-calling, thread management, Microsoft Agent Framework, migration paths, enterprise adoption **Consolidation Date:** 2026-07-04 **Original Documents:** 3 → **Content Preserved:** 100%
 
 ---
 
-> **Source:** [Microsoft Tech Community — Educator Developer Blog](https://techcommunity.microsoft.com/blog/educatordeveloperblog/using-azure-ai-agent-service-with-autogen--semantic-kernel-to-build-a-multi-agen/4363121)
-> **Published:** January 7, 2025 (Updated)
-> **Topic:** Azure AI Agent Service, AutoGen, Semantic Kernel, Multi-Agent Orchestration
-> **Key Claim:** Enterprises can orchestrate multiple Azure AI Agents using AutoGen or Semantic Kernel to automate complex multi-step workflows end-to-end.
+> **Source:** [Microsoft Tech Community — Educator Developer Blog](https://techcommunity.microsoft.com/blog/educatordeveloperblog/using-azure-ai-agent-service-with-autogen--semantic-kernel-to-build-a-multi-agen/4363121)**Published:** January 7, 2025 (Updated) **Topic:** Azure AI Agent Service, AutoGen, Semantic Kernel, Multi-Agent Orchestration **Key Claim:** Enterprises can orchestrate multiple Azure AI Agents using AutoGen or Semantic Kernel to automate complex multi-step workflows end-to-end.
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [What is Azure AI Agent Service?](#2-what-is-azure-ai-agent-service)
-3. [Azure AI Agent Service vs Azure OpenAI Assistants API](#3-azure-ai-agent-service-vs-azure-openai-assistants-api)
-4. [Azure AI Foundry — The Platform](#4-azure-ai-foundry--the-platform)
-5. [Getting Started — SDK Setup](#5-getting-started--sdk-setup)
-6. [Use Case: Blog Writing Multi-Agent System](#6-use-case-blog-writing-multi-agent-system)
-7. [Single Agent Definitions](#7-single-agent-definitions)
-8. [Multi-Agent Orchestration with AutoGen](#8-multi-agent-orchestration-with-autogen)
-9. [Multi-Agent Orchestration with Semantic Kernel](#9-multi-agent-orchestration-with-semantic-kernel)
+ 1. [Overview](#1-overview)
+ 2. [What is Azure AI Agent Service?](#2-what-is-azure-ai-agent-service)
+ 3. [Azure AI Agent Service vs Azure OpenAI Assistants API](#3-azure-ai-agent-service-vs-azure-openai-assistants-api)
+ 4. [Azure AI Foundry — The Platform](#4-azure-ai-foundry--the-platform)
+ 5. [Getting Started — SDK Setup](#5-getting-started--sdk-setup)
+ 6. [Use Case: Blog Writing Multi-Agent System](#6-use-case-blog-writing-multi-agent-system)
+ 7. [Single Agent Definitions](#7-single-agent-definitions)
+ 8. [Multi-Agent Orchestration with AutoGen](#8-multi-agent-orchestration-with-autogen)
+ 9. [Multi-Agent Orchestration with Semantic Kernel](#9-multi-agent-orchestration-with-semantic-kernel)
 10. [AutoGen vs Semantic Kernel — Comparison](#10-autogen-vs-semantic-kernel--comparison)
 11. [Agent Tools Deep Dive](#11-agent-tools-deep-dive)
 12. [Architecture Diagrams](#12-architecture-diagrams)
@@ -2279,7 +2348,7 @@ Azure AI Agent Service is a **fully managed, serverless agent runtime** hosted w
 ### Core Concepts
 
 | Concept | Description |
-|---|---|
+| --- | --- |
 | **Agent** | A configured AI entity with a model, instructions, and tools attached |
 | **Thread** | A persistent conversation session that stores message history server-side |
 | **Message** | A single turn in a thread (user message or assistant response) |
@@ -2307,7 +2376,7 @@ Azure AI Agent Service is a **fully managed, serverless agent runtime** hosted w
 Both services use the same conceptual model (Agents, Threads, Runs, Tools), but they differ in critical enterprise dimensions:
 
 | Dimension | Azure OpenAI Assistants API | Azure AI Agent Service |
-|---|---|---|
+| --- | --- | --- |
 | **LLM Models** | OpenAI models only (GPT-4o, GPT-4 Turbo) | GPT-4o + Llama 3.1-70B, Mistral-large, Cohere R+ |
 | **Data Storage** | Stored in OpenAI's infrastructure | Stored in your Azure Storage Account |
 | **Enterprise Connectors** | Limited (code interpreter, file search) | Bing, SharePoint, Microsoft Fabric, Azure AI Search |
@@ -2368,7 +2437,7 @@ flowchart TD
 ### Supported Models in Azure AI Foundry Model Catalog
 
 | Model | Provider | Use Case |
-|---|---|---|
+| --- | --- | --- |
 | GPT-4o | OpenAI | General purpose, multimodal |
 | GPT-4 Turbo | OpenAI | Long context, complex reasoning |
 | Llama 3.1-70B-Instruct | Meta | Open source, cost-effective |
@@ -2400,6 +2469,7 @@ https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.github
 ```
 
 This template provisions:
+
 - Azure AI Hub
 - Azure AI Project
 - Azure Storage Account (for thread/file storage)
@@ -2434,8 +2504,7 @@ client = AIProjectClient.from_connection_string(
 
 ### Connection String
 
-Find your project connection string in Azure AI Foundry portal:
-`Settings → Project details → Connection string`
+Find your project connection string in Azure AI Foundry portal: `Settings → Project details → Connection string`
 
 Format: `<region>.api.azureml.ms;<subscription-id>;<resource-group>;<project-name>`
 
@@ -2472,6 +2541,7 @@ flowchart LR
 ### Why This Pattern?
 
 Each agent has a **single responsibility** (SRP applied to AI agents):
+
 - **Content Collection**: Specializes in web search/retrieval — doesn't write, just gathers
 - **Writer**: Specializes in synthesis/composition — doesn't search or save, just writes
 - **Save**: Specializes in persistence — doesn't write content, just handles I/O
@@ -2489,6 +2559,7 @@ This separation makes each agent easier to test, replace, and scale independentl
 **Tool used:** [Grounding with Bing](https://learn.microsoft.com/en-us/azure/ai-services/agents/how-to/tools/bing-grounding) — a built-in Azure AI Agent Service tool that connects the agent to real-time Bing search results.
 
 **How Grounding with Bing works:**
+
 1. Agent receives a topic/outline
 2. Agent service sends search query to Bing Search API (managed by Azure)
 3. Bing returns ranked web results with citations
@@ -2496,12 +2567,14 @@ This separation makes each agent easier to test, replace, and scale independentl
 5. Response includes source citations for verification
 
 **Why Grounding with Bing vs raw Bing API?**
+
 - No API key management — connection managed by Azure AI Agent Service
 - Citations automatically included in response
 - Search results are grounded to the model's response (reduces hallucination)
 - Respects Bing's SafeSearch and content policies
 
 **Sample notebooks:**
+
 - Python: `github.com/kinfey/MultiAIAgent/blob/main/03.AzureAIAgentWithAutoGen01.ipynb`
 - C#: `github.com/kinfey/MultiAIAgent/blob/main/08.AzureAIAgentWithSK01.ipynb`
 
@@ -2535,6 +2608,7 @@ content_agent = client.agents.create_agent(
 **Tool used:** LLM capabilities only — no external tools needed. The Writer Agent's value is in its **instruction tuning** and **prompt engineering**.
 
 **Key design decisions for the Writer Agent:**
+
 - Receives structured research as input (from Content Collection Agent output)
 - Has strong writing-style instructions (tone, structure, length)
 - Outputs Markdown-formatted content for easy storage and rendering
@@ -2566,6 +2640,7 @@ writer_agent = client.agents.create_agent(
 **Tool used:** [Code Interpreter](https://learn.microsoft.com/en-us/azure/ai-services/agents/how-to/tools/code-interpreter) — the agent executes Python code in a sandboxed environment to write files.
 
 **How Code Interpreter works:**
+
 1. Agent generates Python code to perform the file operation
 2. Code runs in a secure, sandboxed container managed by Azure
 3. Output files are stored as agent artifacts (accessible via the Files API)
@@ -2574,6 +2649,7 @@ writer_agent = client.agents.create_agent(
 **Important:** Code Interpreter files are stored within the agent's session context. The client application must explicitly download them using the Files API to persist them outside the agent service.
 
 **Sample notebooks:**
+
 - Python: `github.com/kinfey/MultiAIAgent/blob/main/01.AzureAIAgentCode.ipynb`
 - C#: `github.com/kinfey/MultiAIAgent/blob/main/05.AzureAIAgentCodedotNET.ipynb`
 
@@ -2606,6 +2682,7 @@ save_agent = client.agents.create_agent(
 [AutoGen](https://microsoft.github.io/autogen/dev/) is Microsoft's open-source framework for building **multi-agent conversational systems**. It enables multiple agents to collaborate through structured conversations, with a human-in-the-loop optional at any step.
 
 AutoGen core concepts:
+
 - **ConversableAgent**: Base class — any agent that can send/receive messages
 - **AssistantAgent**: An AI-powered agent (backed by LLM)
 - **UserProxyAgent**: Represents a human or executes code on their behalf
@@ -2615,6 +2692,7 @@ AutoGen core concepts:
 ### How AutoGen Wraps Azure AI Agent Service
 
 AutoGen integrates with Azure AI Agent Service through **AzureAIAgent** — a specialized AutoGen agent class that wraps an Azure AI Agent Service agent. This allows:
+
 1. Each Azure AI Agent Service agent (with its tools) to become an AutoGen agent
 2. AutoGen's GroupChat to orchestrate the conversation between them
 3. Tool execution happening within Azure AI Agent Service (managed, secure)
@@ -2711,7 +2789,7 @@ asyncio.run(run_blog_pipeline("Azure AI Agent Service Multi-Agent Architecture")
 ### AutoGen Turn-Taking Strategies
 
 | Strategy | Class | When to Use |
-|---|---|---|
+| --- | --- | --- |
 | **Round Robin** | `RoundRobinGroupChat` | Sequential pipelines (A → B → C) |
 | **Selector** | `SelectorGroupChat` | LLM decides next speaker dynamically |
 | **Swarm** | `Swarm` | Each agent hands off to the next explicitly |
@@ -2728,6 +2806,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/04.AzureAIAgentW
 ### What is Semantic Kernel?
 
 [Semantic Kernel](https://github.com/microsoft/semantic-kernel) is Microsoft's open-source SDK for integrating LLMs into applications. It provides:
+
 - **Kernel**: The central orchestrator that manages plugins, services, and memory
 - **Plugin**: A collection of functions the AI can invoke (like tools, but organized)
 - **KernelFunction**: A single callable function (Python function or prompt template)
@@ -2737,6 +2816,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/04.AzureAIAgentW
 ### How Semantic Kernel Wraps Azure AI Agent Service
 
 Semantic Kernel uses **AzureAIAgent** (SK version) to wrap Azure AI Agent Service agents as SK agents. Orchestration is done via:
+
 - **KernelFunction / Plugin**: Azure AI Agent invocation exposed as an SK function
 - **AgentGroupChat**: SK's built-in group chat that manages agent turns
 - **SelectionStrategy**: Determines which agent speaks next (sequential, LLM-based, custom)
@@ -2842,7 +2922,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/09.AzureAIAgentW
 ## 10. AutoGen vs Semantic Kernel — Comparison
 
 | Dimension | AutoGen | Semantic Kernel |
-|---|---|---|
+| --- | --- | --- |
 | **Primary Focus** | Multi-agent conversations & coordination | LLM orchestration + plugin ecosystem |
 | **Learning Curve** | Moderate — agent-centric mental model | Steeper — kernel, plugins, planners, memory |
 | **Multi-Agent API** | `GroupChat`, `RoundRobin`, `Swarm`, `Magentic-One` | `AgentGroupChat` + selection/termination strategies |
@@ -2893,6 +2973,7 @@ sequenceDiagram
 ```
 
 **Setup:**
+
 1. Create a Bing Search resource in Azure
 2. Add the Bing connection in Azure AI Foundry (Settings → Connections)
 3. Reference the connection name when creating the agent
@@ -3254,7 +3335,7 @@ await foreach (var message in messages) {
 ## 16. Learning Resources
 
 | Resource | URL | Type |
-|---|---|---|
+| --- | --- | --- |
 | Azure AI Agent Service Quickstart | https://learn.microsoft.com/en-us/azure/ai-services/agents/quickstart | Official Docs |
 | Azure AI Agent Service Overview | https://learn.microsoft.com/en-us/azure/ai-services/agents/ | Official Docs |
 | Microsoft AutoGen Documentation | https://microsoft.github.io/autogen/dev/ | Official Docs |
@@ -3277,34 +3358,33 @@ await foreach (var message in messages) {
 
 > Unique additions: plugin/tool-calling depth and thread-management.
 
-
-> **Source:** [YouTube – Learn Live: Develop an AI agent with Semantic Kernel](https://www.youtube.com/watch?v=ySsiPmYXUTY&t=261s)  
-> **Platform:** Microsoft Learn Live / Microsoft Reactor  
-> **Topic:** Building AI Agents using Azure AI Foundry + Semantic Kernel SDK  
-> **Languages Covered:** Python, C#, Java
+> **Source:** [YouTube – Learn Live: Develop an AI agent with Semantic Kernel](https://www.youtube.com/watch?v=ySsiPmYXUTY&t=261s)\
+****Platform:** Microsoft Learn Live / Microsoft Reactor\
+****Topic:** Building AI Agents using Azure AI Foundry + Semantic Kernel SDK\
+****Languages Covered:** Python, C#, Java
 
 ---
 
 ## 📋 Table of Contents
 
-1. [Overview](#overview)
-2. [What Is Semantic Kernel?](#what-is-semantic-kernel)
-3. [Core Architecture](#core-architecture)
-4. [Key Components](#key-components)
-   - [The Kernel](#1-the-kernel)
-   - [AI Service Connectors](#2-ai-service-connectors)
-   - [Plugins & Functions](#3-plugins--functions)
-   - [Memory & Vector Storage](#4-memory--vector-storage)
-   - [Prompt Templates](#5-prompt-templates)
-5. [Azure AI Agent Service](#azure-ai-agent-service)
-6. [Building Your First AI Agent](#building-your-first-ai-agent)
-   - [Environment Setup](#environment-setup)
-   - [Creating the Kernel](#creating-the-kernel)
-   - [Creating an Agent](#creating-an-agent)
-   - [Managing Threads & Conversations](#managing-threads--conversations)
-7. [Plugins & Tool Calling](#plugins--tool-calling)
-8. [Multi-Agent Collaboration](#multi-agent-collaboration)
-9. [Key Concepts Summary Table](#key-concepts-summary-table)
+ 1. [Overview](#overview)
+ 2. [What Is Semantic Kernel?](#what-is-semantic-kernel)
+ 3. [Core Architecture](#core-architecture)
+ 4. [Key Components](#key-components)
+    - [The Kernel](#1-the-kernel)
+    - [AI Service Connectors](#2-ai-service-connectors)
+    - [Plugins & Functions](#3-plugins--functions)
+    - [Memory & Vector Storage](#4-memory--vector-storage)
+    - [Prompt Templates](#5-prompt-templates)
+ 5. [Azure AI Agent Service](#azure-ai-agent-service)
+ 6. [Building Your First AI Agent](#building-your-first-ai-agent)
+    - [Environment Setup](#environment-setup)
+    - [Creating the Kernel](#creating-the-kernel)
+    - [Creating an Agent](#creating-an-agent)
+    - [Managing Threads & Conversations](#managing-threads--conversations)
+ 7. [Plugins & Tool Calling](#plugins--tool-calling)
+ 8. [Multi-Agent Collaboration](#multi-agent-collaboration)
+ 9. [Key Concepts Summary Table](#key-concepts-summary-table)
 10. [Architecture Flow Diagram](#architecture-flow-diagram)
 11. [Code Examples](#code-examples)
 12. [Best Practices](#best-practices)
@@ -3317,6 +3397,7 @@ await foreach (var message in messages) {
 This session is part of the **Microsoft Learn Live** series and covers how to build intelligent AI agents using the **Semantic Kernel SDK** integrated with **Azure AI Foundry** (formerly Azure AI Studio).
 
 The session walks through:
+
 - What Semantic Kernel is and why it matters for AI agent development
 - Core building blocks: Kernel, Plugins, Memory, Connectors
 - How to use **Azure AI Agent Service** to create and manage agents
@@ -3333,7 +3414,7 @@ The session walks through:
 ### Why Semantic Kernel?
 
 | Problem | How Semantic Kernel Solves It |
-|---|---|
+| --- | --- |
 | Tight coupling to one AI provider | Model-agnostic connector system – swap OpenAI for Mistral without rewriting code |
 | No structure for LLM tool use | First-class function/plugin system with automatic function calling |
 | No memory or context management | Built-in memory connectors for RAG and persistent context |
@@ -3418,7 +3499,7 @@ var kernel = Kernel.CreateBuilder()
 Connectors provide a **unified interface** to various AI providers. You swap providers without changing your agent logic.
 
 | Connector | Description |
-|---|---|
+| --- | --- |
 | `AzureOpenAIChatCompletion` | Azure-hosted GPT-4o, GPT-4, etc. |
 | `OpenAIChatCompletion` | Direct OpenAI models |
 | `AzureAIInferenceChatCompletion` | Models via Azure AI Foundry inference |
@@ -3434,7 +3515,7 @@ Connectors provide a **unified interface** to various AI providers. You swap pro
 There are two types of functions:
 
 | Type | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | **Native Functions** | Regular code methods decorated as SK functions | Fetch weather, call a database, send email |
 | **Semantic Functions** | Prompt templates that call an LLM | Summarize text, translate language, classify content |
 
@@ -3458,6 +3539,7 @@ sequenceDiagram
 ```
 
 #### Defining a Native Function (Python)
+
 ```python
 from semantic_kernel.functions import kernel_function
 
@@ -3472,6 +3554,7 @@ class WeatherPlugin:
 ```
 
 #### Defining a Native Function (C#)
+
 ```csharp
 public class WeatherPlugin
 {
@@ -3518,7 +3601,7 @@ flowchart LR
 #### Supported Vector Stores
 
 | Store | Use Case |
-|---|---|
+| --- | --- |
 | **Azure AI Search** | Enterprise-scale semantic + keyword hybrid search |
 | **Qdrant** | High-performance open-source vector DB |
 | **Pinecone** | Managed cloud vector DB |
@@ -3585,16 +3668,19 @@ The `AzureAIAgent` class in Semantic Kernel **wraps** the Azure AI Agent Service
 ### Environment Setup
 
 #### Prerequisites
+
 - Azure subscription with AI Foundry project created
 - Python 3.10+ or .NET 8+
 - Azure CLI authenticated (`az login`)
 
 #### Python Setup
+
 ```bash
 pip install semantic-kernel azure-identity
 ```
 
 #### C# Setup
+
 ```bash
 dotnet add package Microsoft.SemanticKernel
 dotnet add package Microsoft.SemanticKernel.Agents.AzureAI
@@ -3602,6 +3688,7 @@ dotnet add package Azure.Identity
 ```
 
 #### Configuration (`.env` or `appsettings.json`)
+
 ```env
 AZURE_AI_FOUNDRY_ENDPOINT=https://<your-project>.services.ai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-4o
@@ -3777,7 +3864,7 @@ sequenceDiagram
 ### Built-in Azure Tools Available
 
 | Tool | Capability |
-|---|---|
+| --- | --- |
 | **Bing Grounding** | Real-time web search within agent responses |
 | **Azure AI Search** | Enterprise document retrieval |
 | **Code Interpreter** | Execute Python code, generate charts |
@@ -3790,7 +3877,7 @@ sequenceDiagram
 
 ### AgentGroupChat
 
-**`AgentGroupChat`** enables multiple specialized agents to work together to solve a problem – each agent brings a different capability or perspective.
+`AgentGroupChat` enables multiple specialized agents to work together to solve a problem – each agent brings a different capability or perspective.
 
 ```mermaid
 flowchart TD
@@ -3828,7 +3915,7 @@ flowchart TD
 ### Example Use Cases for Multi-Agent Systems
 
 | Pattern | Agents Involved | Use Case |
-|---|---|---|
+| --- | --- | --- |
 | **Writer + Critic** | ContentAgent + ReviewAgent | Generate and review marketing copy |
 | **Planner + Executor** | PlanAgent + CodeAgent | Plan and implement software features |
 | **Researcher + Synthesizer** | SearchAgent + SummaryAgent | Research topics and produce reports |
@@ -3867,7 +3954,7 @@ async for message in group_chat.invoke(
 ## Key Concepts Summary Table
 
 | Concept | Description | Analogy |
-|---|---|---|
+| --- | --- | --- |
 | **Kernel** | Central orchestrator managing all components | Like a DI container / application host |
 | **Plugin** | A named collection of functions | Like a NuGet package / Python module |
 | **Function** | An individual capability the AI can invoke | Like a REST API endpoint |
@@ -4060,6 +4147,7 @@ finally
 ## Best Practices
 
 ### Agent Design
+
 - ✅ Give agents **clear, specific instructions** – ambiguous instructions lead to unpredictable behavior
 - ✅ Use **descriptive function names and descriptions** so the LLM can select the right tool
 - ✅ **Limit agent scope** – specialized agents outperform generalist ones
@@ -4067,19 +4155,22 @@ finally
 - ❌ Don't put all capabilities in a single agent – use multi-agent patterns instead
 
 ### Plugin Development
+
 - ✅ Keep function descriptions **concise but informative** (the LLM reads them)
 - ✅ Functions should have **clear return types** – avoid unstructured text where possible
 - ✅ **Validate inputs** inside functions – the LLM may call with unexpected arguments
 - ✅ Make functions **idempotent** where possible for reliability
 
 ### Production Readiness
-- ✅ Use **`DefaultAzureCredential`** for authentication – never hardcode API keys
+
+- ✅ Use `DefaultAzureCredential` for authentication – never hardcode API keys
 - ✅ Enable **telemetry** with Application Insights for agent observability
 - ✅ Implement **retry logic** – LLM calls can fail transiently
 - ✅ Set **max token limits** to control cost
 - ✅ Use **structured logging** to trace agent decisions
 
 ### Cost Optimization
+
 - ✅ Use `gpt-4o-mini` for simple classification/extraction tasks
 - ✅ Reserve `gpt-4o` for complex reasoning
 - ✅ Cache frequently used plugin results
@@ -4090,7 +4181,7 @@ finally
 ## Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Semantic Kernel Overview | [learn.microsoft.com/semantic-kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) | Official Docs |
 | Azure AI Agent Service Docs | [learn.microsoft.com/azure/ai-services/agents](https://learn.microsoft.com/en-us/azure/ai-services/agents/overview) | Official Docs |
 | Semantic Kernel GitHub | [github.com/microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | Code Samples |
@@ -4128,24 +4219,21 @@ finally
 
 > Unique additions: migration-paths and enterprise-adoption guidance.
 
-
-> **Sources:** [Microsoft Foundry Blog — Introducing Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/)
-> **Authors:** Takuto Higuchi, Shawn Henry, Elijah Straight
-> **Last Updated:** June 2026
+> **Sources:** [Microsoft Foundry Blog — Introducing Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/)**Authors:** Takuto Higuchi, Shawn Henry, Elijah Straight **Last Updated:** June 2026
 
 ---
 
 ## Table of Contents
 
-1. [What is Microsoft Agent Framework?](#1-what-is-microsoft-agent-framework)
-2. [Core Architecture — Four Pillars](#2-core-architecture--four-pillars)
-3. [Key Components and Services](#3-key-components-and-services)
-4. [How It Works — Technical Deep Dive](#4-how-it-works--technical-deep-dive)
-5. [Orchestration Patterns](#5-orchestration-patterns)
-6. [Classic vs New — SK & AutoGen vs Agent Framework](#6-classic-vs-new--sk--autogen-vs-agent-framework)
-7. [Migration Paths](#7-migration-paths)
-8. [Security and Governance](#8-security-and-governance)
-9. [Getting Started](#9-getting-started)
+ 1. [What is Microsoft Agent Framework?](#1-what-is-microsoft-agent-framework)
+ 2. [Core Architecture — Four Pillars](#2-core-architecture--four-pillars)
+ 3. [Key Components and Services](#3-key-components-and-services)
+ 4. [How It Works — Technical Deep Dive](#4-how-it-works--technical-deep-dive)
+ 5. [Orchestration Patterns](#5-orchestration-patterns)
+ 6. [Classic vs New — SK & AutoGen vs Agent Framework](#6-classic-vs-new--sk--autogen-vs-agent-framework)
+ 7. [Migration Paths](#7-migration-paths)
+ 8. [Security and Governance](#8-security-and-governance)
+ 9. [Getting Started](#9-getting-started)
 10. [Enterprise Adoption](#10-enterprise-adoption)
 11. [Interview Q&A Cheatsheet](#11-interview-qa-cheatsheet)
 
@@ -4156,6 +4244,7 @@ finally
 Microsoft Agent Framework is a **unified open-source SDK and runtime** that consolidates capabilities from Semantic Kernel and AutoGen into a single, production-ready platform for building multi-agent AI systems. Announced in October 2025 by the Azure AI Foundry team, it bridges the gap between AI research prototyping and enterprise production deployment.
 
 The framework addresses three core pain points that previously blocked production adoption:
+
 - **API fragmentation** — incompatible interfaces across open-source agent frameworks
 - **Dev-to-cloud gap** — local prototypes did not map cleanly to cloud deployments
 - **Missing enterprise features** — observability, compliance, durability, and security were afterthoughts
@@ -4165,7 +4254,7 @@ Agent Framework is not a replacement for Semantic Kernel or AutoGen — both pro
 ### Key Value Propositions
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Unified SDK** | Combines SK enterprise connectors + AutoGen multi-agent research patterns |
 | **Protocol-first** | Native MCP, A2A, and OpenAPI support out of the box |
 | **Cloud-agnostic** | Deploy to containers, on-premises, Azure, AWS, or multi-cloud |
@@ -4253,18 +4342,21 @@ Supports five orchestration topologies, allowing developers to choose the right 
 ### Pillar 3: Extensible by Design
 
 **Built-in Connectors:**
+
 | Category | Services |
-|---|---|
+| --- | --- |
 | Microsoft | Azure AI Foundry, Microsoft Graph, Microsoft Fabric, SharePoint, Azure Logic Apps |
 | Third-party | Oracle, Amazon Bedrock, MongoDB, Elastic |
 | SaaS | Thousands via Azure Logic Apps connectors |
 
 **Memory Backends (Pluggable):**
+
 - **Vector stores:** Redis, Pinecone, Qdrant, Weaviate, Elasticsearch
 - **Relational:** PostgreSQL with pgvector extension
 - **Custom:** Implement `IMemoryStore` interface for any backend
 
 **Declarative Agent Specs:**
+
 ```yaml
 name: ResearchAgent
 description: Searches and summarizes technical documents
@@ -4292,7 +4384,7 @@ instructions: |
 ## 3. Key Components and Services
 
 | Component | Layer | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Agent** | Core | Stateful unit with tools, memory, instructions, and an LLM backbone |
 | **Tool** | Core | Callable function — built-in (web search, code interpreter) or custom via MCP/OpenAPI |
 | **Workflow** | Orchestration | Graph-based multi-agent topology with typed edges and checkpointing |
@@ -4450,7 +4542,7 @@ flowchart TD
 ```
 
 | Pattern | When to Use | Latency | Complexity |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Sequential** | Dependent pipeline steps; audit trails | Highest | Low |
 | **Concurrent** | Independent parallel subtasks | Lowest | Medium |
 | **Group Chat** | Debate, peer review, consensus building | Medium | Medium |
@@ -4462,7 +4554,7 @@ flowchart TD
 ## 6. Classic vs New — SK & AutoGen vs Agent Framework
 
 | Dimension | Semantic Kernel (Classic) | AutoGen (Classic) | Agent Framework (New) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Primary Focus** | Enterprise SDK with connectors and plugins | Research-grade multi-agent orchestration | Unified: SK stability + AutoGen innovation |
 | **Interoperability** | Plugins, MCP (partial), OpenAPI | Limited tool integration, no A2A | Native MCP + A2A + OpenAPI, cloud-agnostic |
 | **Memory** | Multiple vector store connectors | In-memory buffer + optional external | Pluggable across all stores, persistent + adaptive |
@@ -4478,16 +4570,19 @@ flowchart TD
 | **Primary Investment** | Maintained, not primary | Maintained, not primary | Primary Microsoft investment focal point |
 
 **Use Agent Framework when:**
+
 - Building multi-agent systems targeting production Azure or multi-cloud
 - You need human-in-the-loop approvals, durable long-running agents, or CI/CD pipelines for agents
 - You want protocol-standard interoperability (MCP/A2A) with external ecosystems
 - Starting a new project — the unified SDK is the recommended path
 
 **Use Semantic Kernel directly when:**
+
 - You have deep existing SK codebase investment with heavy kernel/plugin patterns
 - Your use case is primarily .NET and uses SK-specific orchestration that isn't yet in Agent Framework
 
 **Use AutoGen directly when:**
+
 - Research-grade multi-agent experiments where production deployment is not the goal
 - You rely on specific AutoGen research features (debate patterns, emergent orchestration) not yet ported
 
@@ -4523,6 +4618,7 @@ result = await agent.run("query")
 ```
 
 **Migration checklist (SK → Agent Framework):**
+
 - `Kernel` → `Agent` (stateful, with built-in memory)
 - `KernelPlugin` → `Tool` (auto-schema via `@ai_function`)
 - `@kernel_function` → `@ai_function` decorator
@@ -4559,6 +4655,7 @@ result = await workflow.run("Analyze this data")
 ```
 
 **Migration checklist (AutoGen → Agent Framework):**
+
 - `AssistantAgent` → `ChatAgent` (multi-turn by default)
 - `FunctionTool` → `@ai_function` decorator with automatic schema inference
 - `GroupChat` / `GraphFlow` → `Workflow` abstraction with typed graph edges
@@ -4626,11 +4723,13 @@ flowchart TD
 ```
 
 ### Authentication & Identity
+
 - **Entra ID:** OAuth 2.0 / OIDC authentication for all agent endpoints and tool access
 - **Managed Identity:** Agents authenticate to Azure services without storing credentials — no secrets in config
 - **RBAC:** Fine-grained roles per agent definition, per tool, per memory store — principle of least privilege
 
 ### Network Security
+
 - **VNet Integration:** Deploy agents into private virtual networks with private endpoints for all Azure service calls
 - **No public exposure:** Agent-to-agent A2A messaging routes through private network fabric
 - **TLS 1.3:** All in-transit communication encrypted; no plaintext protocol support
@@ -4638,19 +4737,21 @@ flowchart TD
 ### AI Safety Controls
 
 | Control | Description |
-|---|---|
+| --- | --- |
 | **Azure AI Content Safety** | Scans both user inputs and agent outputs for harmful content, jailbreaks, and policy violations |
 | **Groundedness Check** | Validates agent responses against retrieved context to detect hallucinations before delivery |
 | **Prompt Shield** | Detects and blocks prompt injection attacks in user-provided tool inputs |
 | **Human-in-the-Loop** | Declarative approval gates — agent pauses, surfaces decision, waits for human confirmation |
 
 ### Data Security
+
 - **Customer-Managed Keys (CMK):** Memory stores and checkpoint storage support CMK via Azure Key Vault
 - **Audit logging:** Every tool call, agent decision, and A2A message is logged with full context for audit trails
 - **Data residency:** Deploy to specific Azure regions to satisfy data sovereignty requirements
 - **No training data leakage:** Agent memory and conversation history never used for model training
 
 ### Compliance
+
 - **OpenTelemetry traces:** Every agent reasoning step emits structured spans — supports full decision audit trail for regulated industries
 - **Azure Policy:** Enforce agent deployment guardrails (allowed regions, required tags, network restrictions) via policy-as-code
 - **CI/CD gate enforcement:** Automated compliance checks run in GitHub Actions / Azure DevOps before agent definitions deploy to production
@@ -4810,7 +4911,7 @@ af deploy --target aca --resource-group my-rg --env production
 ### Learning Resources
 
 | Type | Resource |
-|---|---|
+| --- | --- |
 | **SDK Docs** | aka.ms/AgentFramework/Docs |
 | **SDK Repo** | aka.ms/AgentFramework |
 | **Video** | AI Show — Microsoft Agent Framework deep dive |
@@ -4826,7 +4927,7 @@ af deploy --target aca --resource-group my-rg --env production
 Early production deployments as of October 2025:
 
 | Organization | Use Case | Agent Pattern |
-|---|---|---|
+| --- | --- | --- |
 | **KPMG** | Clara AI — automated audit testing and documentation | Sequential + HITL approval |
 | **Commerzbank** | Avatar-driven customer support | Handoff orchestration |
 | **BMW** | Real-time vehicle telemetry analysis at scale | Concurrent fan-out |
@@ -4843,27 +4944,35 @@ Early production deployments as of October 2025:
 ## 11. Interview Q&A Cheatsheet
 
 **Q: What is Microsoft Agent Framework and how does it differ from Semantic Kernel and AutoGen?**
+
 > Microsoft Agent Framework is a unified open-source SDK and runtime that consolidates Semantic Kernel's enterprise connector ecosystem with AutoGen's multi-agent orchestration research. The key differentiators are: (1) cloud-agnostic runtime — same binary runs locally and in production, (2) native MCP and A2A protocol support for cross-framework interoperability, (3) built-in production features like durable checkpointing, human-in-the-loop approvals, and CI/CD integration that were manual implementations in both predecessors. Both SK and AutoGen remain supported, but Agent Framework is now Microsoft's primary investment target.
 
 **Q: Explain the five orchestration patterns supported by Agent Framework.**
+
 > The five patterns are: (1) **Sequential** — agents execute in a fixed chain where each output feeds the next, ideal for audit-traced pipelines; (2) **Concurrent** — task is fanned out to multiple agents in parallel with an aggregator, minimizing latency for independent subtasks; (3) **Group Chat** — an LLM moderator facilitates multi-turn debate between specialist agents, useful for peer review or consensus; (4) **Handoff** — a triage agent routes the task to the appropriate specialist based on topic or capability; (5) **Dynamic Task Ledger** — an orchestrator generates and tracks a work queue dynamically, spawning tasks as they emerge — best for open-ended complex goals where scope is unknown upfront.
 
 **Q: How does Agent Framework achieve zero dev-to-production gap?**
+
 > The runtime binary is identical in local development and cloud deployment — the same container image runs on a developer's machine via Docker and in Azure Container Apps or any Kubernetes cluster. Observability also spans both environments: locally, OpenTelemetry traces emit to console or .NET Aspire dashboard; in production, the same traces flow to Azure Monitor or any OTel-compatible backend. Declarative YAML/JSON agent definitions are version-controlled files deployed via standard CI/CD pipelines, so there is no environment-specific rewrite or configuration drift.
 
 **Q: What protocols does Agent Framework use for agent interoperability, and why does this matter?**
+
 > Agent Framework natively implements MCP (Model Context Protocol) for dynamic tool discovery and invocation, and A2A (Agent-to-Agent) for cross-runtime agent messaging. MCP matters because agents can discover and call tools without hardcoded bindings — any MCP server (local or remote) becomes available automatically. A2A matters because it enables agents built on different frameworks or runtimes to collaborate via a standard structured message format, breaking vendor lock-in at the agent orchestration layer. OpenAPI-first integration means any REST API becomes an agent tool by importing its spec — zero wrapper code required.
 
 **Q: How does Agent Framework handle long-running agent durability?**
+
 > The framework includes a built-in checkpointing system that serializes agent state — including task ledger state, conversation history, tool call results, and memory references — to a durable storage backend (Azure Blob, Redis, or any pluggable store) at defined milestone points. If a long-running agent fails mid-execution due to an error, timeout, or infrastructure issue, it resumes from the last checkpoint rather than replaying from the beginning. Human-in-the-loop approval gates also leverage this mechanism — the agent checkpoints before a high-stakes decision, waits for human approval, and resumes only after confirmation.
 
 **Q: Describe the security model for enterprise Agent Framework deployments.**
+
 > The security model operates at four layers: (1) **Identity** — Entra ID for authentication, Managed Identity to eliminate credential storage, Azure RBAC per agent/tool/memory-store at the principal-of-least-privilege level; (2) **Network** — VNet integration with private endpoints routes all Azure service calls through private network fabric, no public internet exposure for agent-to-agent or agent-to-tool communication; (3) **AI Safety** — Azure AI Content Safety scans inputs and outputs, Groundedness Check detects hallucinations, Prompt Shield blocks injection attacks, and human-in-the-loop gates enforce human oversight for high-stakes decisions; (4) **Data** — Customer-Managed Keys for memory stores and checkpoint storage, full audit logging of every tool call and agent decision, and region-pinned deployment for data sovereignty compliance.
 
 **Q: How do you migrate from AutoGen's GroupChat to Agent Framework's Workflow?**
+
 > The conceptual mapping is: `AssistantAgent` → `ChatAgent` (which is multi-turn by default), `FunctionTool` → `@ai_function` decorator (which auto-infers JSON schema from Python type hints), `GroupChat` → `Workflow` with typed graph edges between agents, and multiple AutoGen message classes → unified `ChatMessage` type. The Workflow API adds capabilities AutoGen lacked: typed edges with conditions, checkpointing at each edge transition, and human-in-the-loop gates as first-class primitives. The event-driven paradigm of AutoGen's event bus becomes explicit, inspectable graph topology in Workflow.
 
 **Q: What observability does Agent Framework provide and how does it support regulated industries?**
+
 > Agent Framework auto-instruments every agent call, tool invocation, memory read/write, and A2A message with OpenTelemetry traces and spans — no manual instrumentation required. These traces emit to Azure Monitor, Grafana, Jaeger, or any OTel-compatible backend. For regulated industries, this provides a full, structured decision audit trail: every reasoning step is a traceable span with inputs, outputs, latency, and model metadata. Combined with Azure Policy enforcement (guardrails on allowed regions, required tags, network restrictions) and policy-as-code in CI/CD pipelines, the framework satisfies audit requirements for financial services (KPMG, Commerzbank), automotive (BMW), and enterprise IT (TCS, TeamViewer).
 
 ---
@@ -4875,48 +4984,43 @@ Early production deployments as of October 2025:
 ## Source Attribution
 
 | Section | Primary Source | Additional Sources |
-|---|---|---|
+| --- | --- | --- |
 | Multi-agent orchestration, AutoGen + SK | Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md | Semantic-Kernel-AI-Agent-Development.md, Microsoft-Agent-Framework-Complete-Guide.md |
 | Plugin/tool-calling depth, thread management | Semantic-Kernel-AI-Agent-Development.md | — |
 | Migration paths, enterprise adoption | Microsoft-Agent-Framework-Complete-Guide.md | — |
 
-*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0*
-*Original files: Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md, Semantic-Kernel-AI-Agent-Development.md, Microsoft-Agent-Framework-Complete-Guide.md | Zero data loss guaranteed*
-
+*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0Original files: Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md, Semantic-Kernel-AI-Agent-Development.md, Microsoft-Agent-Framework-Complete-Guide.md | Zero data loss guaranteed*
 
 ---
 
-<a id="document-006"></a>
 ## Source: `consolidated_backup_20260705_012106\azure-ai-foundry-agents.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Azure AI Foundry Agents — Hands-On Complete Guide
-> **Consolidated From:** Azure-AI-Foundry-Agents-Hands-On.md, Microsoft-Foundry-Agent-Guide.md, Azure-AI-Foundry-Getting-Started.md
-> **Topics Covered:** Azure AI Foundry agents, portal navigation, gift-tracker walkthrough, onboarding basics, agent creation, tools, deployment, hands-on labs
-> **Consolidation Date:** 2026-07-04
-> **Original Documents:** 3 → **Content Preserved:** 100%
+
+> **Consolidated From:** Azure-AI-Foundry-Agents-Hands-On.md, Microsoft-Foundry-Agent-Guide.md, Azure-AI-Foundry-Getting-Started.md **Topics Covered:** Azure AI Foundry agents, portal navigation, gift-tracker walkthrough, onboarding basics, agent creation, tools, deployment, hands-on labs **Consolidation Date:** 2026-07-04 **Original Documents:** 3 → **Content Preserved:** 100%
 
 ---
 
-> **Source:** [YouTube — Build AI Agents Using Azure AI Foundry | Azure AI Foundry Hands-On Tutorial | K21Academy](https://www.youtube.com/watch?v=iFKFfOQVxF8)  
-> **Channel:** K21Academy  
-> **Topic:** Azure AI Foundry Agent Service — concepts, architecture, and hands-on code  
-> **Related Certification:** AI-103: Design and Implement a Microsoft Azure AI Solution
+> **Source:** [YouTube — Build AI Agents Using Azure AI Foundry | Azure AI Foundry Hands-On Tutorial | K21Academy](https://www.youtube.com/watch?v=iFKFfOQVxF8)\
+****Channel:** K21Academy\
+****Topic:** Azure AI Foundry Agent Service — concepts, architecture, and hands-on code\
+****Related Certification:** AI-103: Design and Implement a Microsoft Azure AI Solution
 
 ---
 
 ## Table of Contents
 
-1. [What Is an AI Agent?](#1-what-is-an-ai-agent)
-2. [What Is Microsoft Foundry Agent Service?](#2-what-is-microsoft-foundry-agent-service)
-3. [Agent Types](#3-agent-types)
-4. [Core Components of an Agent](#4-core-components-of-an-agent)
-5. [Agent Service at a Glance](#5-agent-service-at-a-glance)
-6. [Tools Available to Agents](#6-tools-available-to-agents)
-7. [Agent Development Lifecycle](#7-agent-development-lifecycle)
-8. [Hands-On: Create an Agent via Portal](#8-hands-on-create-an-agent-via-portal)
-9. [Hands-On: Create an Agent via Python SDK](#9-hands-on-create-an-agent-via-python-sdk)
+ 1. [What Is an AI Agent?](#1-what-is-an-ai-agent)
+ 2. [What Is Microsoft Foundry Agent Service?](#2-what-is-microsoft-foundry-agent-service)
+ 3. [Agent Types](#3-agent-types)
+ 4. [Core Components of an Agent](#4-core-components-of-an-agent)
+ 5. [Agent Service at a Glance](#5-agent-service-at-a-glance)
+ 6. [Tools Available to Agents](#6-tools-available-to-agents)
+ 7. [Agent Development Lifecycle](#7-agent-development-lifecycle)
+ 8. [Hands-On: Create an Agent via Portal](#8-hands-on-create-an-agent-via-portal)
+ 9. [Hands-On: Create an Agent via Python SDK](#9-hands-on-create-an-agent-via-python-sdk)
 10. [Hands-On: Create an Agent via C# SDK](#10-hands-on-create-an-agent-via-c-sdk)
 11. [Hands-On: Create an Agent via TypeScript SDK](#11-hands-on-create-an-agent-via-typescript-sdk)
 12. [Hands-On: Create an Agent via REST API](#12-hands-on-create-an-agent-via-rest-api)
@@ -4934,6 +5038,7 @@ Early production deployments as of October 2025:
 An **AI agent** is an AI application that uses a model from the Foundry model catalog to **reason about user requests and take autonomous actions** to fulfill them.
 
 Unlike a simple chatbot that only generates text, an agent can:
+
 - **Call tools** (web search, code execution, file access)
 - **Access external data** (SharePoint, Blob Storage, databases)
 - **Make decisions across multiple steps** to complete a task
@@ -4966,33 +5071,37 @@ flowchart LR
 ### Key Value Proposition
 
 | You Choose | What You Get |
-|---|---|
+| --- | --- |
 | **Prompt agents** | No code to maintain, no compute to pay for — Foundry runs it for you |
 | **Hosted agents** | Bring your own code/container; Foundry adds managed endpoint, scaling, identity, observability |
 | **Responses API only** | Call from existing code — get Foundry models and tools without migrating |
 
-> **Portal:** [ai.azure.com](https://ai.azure.com)  
-> **Endpoint format:** `https://<AIFoundryResourceName>.services.ai.azure.com/api/projects/<ProjectName>`
+> **Portal:** [ai.azure.com](https://ai.azure.com)\
+****Endpoint format:** `https://<AIFoundryResourceName>.services.ai.azure.com/api/projects/<ProjectName>`
 
 ---
 
 ## 3. Agent Types
 
 ### Prompt Agents
+
 Defined entirely through **configuration** — instructions, model selection, and tools. No application code to maintain.
 
 - Author in **Foundry portal** (portal-first) or via **SDK/REST** (code-first)
 - Foundry handles runtime, scaling, monitoring
 - Best for: fast start, internal tools, production agents without custom orchestration
 
-### Hosted Agents _(Preview)_
+### Hosted Agents *(Preview)*
+
 **Code-based agents** packaged as a container or zip of source code, run by Foundry with:
+
 - Managed endpoint + autoscaling
 - Dedicated Microsoft Entra identity per agent
 - Session-level state persistence
 - End-to-end observability
 
 Supported frameworks:
+
 - Agent Framework
 - LangGraph
 - OpenAI Agents SDK
@@ -5005,7 +5114,7 @@ Best for: agents that call into custom code; custom orchestration logic; multi-a
 ### Comparison
 
 | Dimension | Prompt Agents | Hosted Agents (Preview) |
-|---|---|---|
+| --- | --- | --- |
 | **Authoring** | Portal, SDK, or REST | Agent Framework, LangGraph, OpenAI SDK, custom code |
 | **Runtime code** | None — fully managed | Yes — your agent logic |
 | **Compute** | None — Foundry-managed | Container compute, Foundry-managed |
@@ -5021,7 +5130,7 @@ Best for: agents that call into custom code; custom orchestration logic; multi-a
 Every agent in Foundry Agent Service consists of:
 
 | Component | Description |
-|---|---|
+| --- | --- |
 | **Model** | A model from the Foundry catalog (GPT-4o, Llama, DeepSeek, etc.) providing reasoning |
 | **Instructions** | Natural language goals, constraints, behavior definition (the system prompt) |
 | **Tools** | Capabilities the agent can invoke — search, code interpreter, file access, custom APIs |
@@ -5034,7 +5143,7 @@ Every agent in Foundry Agent Service consists of:
 ## 5. Agent Service at a Glance
 
 | Component | What It Does |
-|---|---|
+| --- | --- |
 | **Responses API** | Single entry point for every agent type. Gives any framework access to Foundry models + platform tools |
 | **Agent Runtime** | Hosts and scales prompt agents and hosted agents. Manages conversations, tool calls, and lifecycle |
 | **Tools** | Built-in: web search, file search, memory, code interpreter, MCP servers, custom functions |
@@ -5077,7 +5186,7 @@ flowchart TD
 ### Tool Descriptions
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | **Web Search** | Search the internet for real-time information |
 | **File Search** | Search uploaded documents and files (PDFs, DOCX, etc.) |
 | **Code Interpreter** | Write and execute Python code, generate charts, do math |
@@ -5090,11 +5199,12 @@ flowchart TD
 ### MCP (Model Context Protocol) Support
 
 Foundry supports **remote MCP servers** directly from the **Add Tools** catalog in the portal. Supported authentication:
+
 - Key-based access
 - Microsoft Entra (managed identity or project identity)
 - OAuth identity passthrough (On-Behalf-Of)
 
-### Toolbox _(Preview)_
+### Toolbox *(Preview)*
 
 **Toolbox** lets you define a curated set of tools once, manage them centrally, and expose them through a single MCP-compatible endpoint. Supports versioning — create, test, and promote new versions without breaking existing agents.
 
@@ -5122,7 +5232,7 @@ flowchart LR
 ```
 
 | Stage | What Happens |
-|---|---|
+| --- | --- |
 | **Create** | Define a prompt agent in portal or SDK; or write a hosted agent calling the Responses API |
 | **Test** | Chat with your agent in the agents playground or run locally |
 | **Trace** | Inspect every model call, tool invocation, and decision with agent tracing |
@@ -5136,6 +5246,7 @@ flowchart LR
 ## 8. Hands-On: Create an Agent via Portal
 
 ### Prerequisites
+
 - Azure subscription ([create free](https://azure.microsoft.com/pricing/purchase-options/azure-account))
 - **Foundry Account Owner** role at subscription scope (to create projects)
 - **Foundry User** role at project scope (to create agents)
@@ -5143,12 +5254,17 @@ flowchart LR
 ### Steps
 
 1. Navigate to [ai.azure.com](https://ai.azure.com)
+
 2. Click **Create an agent** on the home page
+
 3. Enter a project name → optionally configure **Advanced options**
+
 4. Click **Create** and wait for resources to provision:
+
    - A Foundry account + project are created
    - `gpt-4o` model is auto-deployed
    - A default agent is created
+
 5. You land in the **Agent Playground** — give your agent instructions:
 
    ```
@@ -5157,7 +5273,7 @@ flowchart LR
 
 6. Start chatting with your agent immediately
 
-> **Tip:** To find models, go to **Models + Endpoints** in the left navigation. The endpoint string is under **Libraries > Foundry** in the project overview.
+> **Tip:** To find models, go to **Models + Endpoints** in the left navigation. The endpoint string is under **Libraries &gt; Foundry** in the project overview.
 
 ---
 
@@ -5540,6 +5656,7 @@ flowchart TD
 ### Identity
 
 Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
+
 - Scoped access to resources and APIs without sharing credentials
 - Authentication to external MCP servers
 - OAuth On-Behalf-Of (OBO) passthrough when configured
@@ -5552,7 +5669,7 @@ Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
 ### RBAC Roles
 
 | Role | Scope | Capabilities |
-|---|---|---|
+| --- | --- | --- |
 | **Foundry Account Owner** | Subscription | Create accounts and projects |
 | **Foundry Owner** | Project | Full control of project resources |
 | **Foundry User** | Project | Create and invoke agents (`agents/*/read`, `agents/*/action`, `agents/*/delete`) |
@@ -5563,6 +5680,7 @@ Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
 ### Content Safety
 
 Integrated **content filters** help:
+
 - Mitigate prompt injection risks (including cross-prompt injection attacks / XPIA)
 - Prevent unsafe outputs
 - Enforce responsible AI policies
@@ -5609,7 +5727,7 @@ flowchart TD
 ### Publishing Channels
 
 | Channel | Protocol |
-|---|---|
+| --- | --- |
 | **Microsoft 365 Copilot & Teams** | OpenResponses + Activity Protocols |
 | **Custom Apps** | Invocations protocol |
 | **Agent-to-Agent (A2A)** | A2A Protocol (Preview) |
@@ -5618,6 +5736,7 @@ flowchart TD
 ### Bring Your Own Resources
 
 You can use your own Azure resources for compliance:
+
 - Azure Blob Storage (files)
 - Azure AI Search (knowledge)
 - Azure Cosmos DB (conversation state)
@@ -5651,7 +5770,7 @@ You can use your own Azure resources for compliance:
 ## 18. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Foundry Agent Service Overview | [learn.microsoft.com/azure/ai-foundry/agents/overview](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview) | Official Docs |
 | Quickstart — Create an Agent | [learn.microsoft.com/azure/ai-foundry/agents/quickstart](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/quickstart) | Tutorial |
 | Develop AI Agents on Azure (Learning Path) | [learn.microsoft.com/training/paths/develop-ai-agents-azure](https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/) | Microsoft Learn |
@@ -5672,29 +5791,28 @@ You can use your own Azure resources for compliance:
 
 > Unique additions: portal-navigation and gift-tracker walkthrough.
 
-
-> **Source:** [YouTube — Build a Gift Tracker Agent in Microsoft Foundry (20 min)](https://www.youtube.com/watch?v=zKqyLB8qHeM)  
-> **Presenter:** Frankie — Microsoft Azure MVP  
-> **Extracted & Structured:** End-to-end walkthrough of the Microsoft Foundry portal, agent creation, file search, web search, memory, code interpreter, and deployment.
+> **Source:** [YouTube — Build a Gift Tracker Agent in Microsoft Foundry (20 min)](https://www.youtube.com/watch?v=zKqyLB8qHeM)\
+****Presenter:** Frankie — Microsoft Azure MVP\
+****Extracted & Structured:** End-to-end walkthrough of the Microsoft Foundry portal, agent creation, file search, web search, memory, code interpreter, and deployment.
 
 ---
 
 ## Table of Contents
 
-1. [What Is Microsoft Foundry Portal?](#1-what-is-microsoft-foundry-portal)
-2. [Foundry Portal Navigation Overview](#2-foundry-portal-navigation-overview)
-3. [Creating a New Project from Scratch](#3-creating-a-new-project-from-scratch)
-4. [The Gift Tracker Agent — Concept](#4-the-gift-tracker-agent--concept)
-5. [Agent Tools Overview](#5-agent-tools-overview)
-6. [Building the Agent — Step by Step](#6-building-the-agent--step-by-step)
-   - [Step 1 — System Prompt (Instructions)](#step-1--system-prompt-instructions)
-   - [Step 2 — File Search (Knowledge)](#step-2--file-search-knowledge)
-   - [Step 3 — Web Search Tool](#step-3--web-search-tool)
-   - [Step 4 — Code Interpreter](#step-4--code-interpreter)
-   - [Step 5 — Memory Store](#step-5--memory-store)
-7. [Testing the Agent](#7-testing-the-agent)
-8. [Operate Tab — Monitoring](#8-operate-tab--monitoring)
-9. [Docs Tab & Built-in AI Chatbot](#9-docs-tab--built-in-ai-chatbot)
+ 1. [What Is Microsoft Foundry Portal?](#1-what-is-microsoft-foundry-portal)
+ 2. [Foundry Portal Navigation Overview](#2-foundry-portal-navigation-overview)
+ 3. [Creating a New Project from Scratch](#3-creating-a-new-project-from-scratch)
+ 4. [The Gift Tracker Agent — Concept](#4-the-gift-tracker-agent--concept)
+ 5. [Agent Tools Overview](#5-agent-tools-overview)
+ 6. [Building the Agent — Step by Step](#6-building-the-agent--step-by-step)
+    - [Step 1 — System Prompt (Instructions)](#step-1--system-prompt-instructions)
+    - [Step 2 — File Search (Knowledge)](#step-2--file-search-knowledge)
+    - [Step 3 — Web Search Tool](#step-3--web-search-tool)
+    - [Step 4 — Code Interpreter](#step-4--code-interpreter)
+    - [Step 5 — Memory Store](#step-5--memory-store)
+ 7. [Testing the Agent](#7-testing-the-agent)
+ 8. [Operate Tab — Monitoring](#8-operate-tab--monitoring)
+ 9. [Docs Tab & Built-in AI Chatbot](#9-docs-tab--built-in-ai-chatbot)
 10. [Deployment Options](#10-deployment-options)
 11. [Architecture Diagram](#11-architecture-diagram)
 12. [Interview Quick Reference](#12-interview-quick-reference)
@@ -5720,6 +5838,7 @@ flowchart LR
 ```
 
 ### Key Characteristics
+
 - **Single hub** — discover models, build agents, monitor performance
 - **Project-based** — each project scopes its models, agents, and resources
 - **Backed by Azure** — all resources live in a linked Azure Resource Group
@@ -5760,7 +5879,7 @@ graph TB
 ```
 
 | Tab | Purpose |
-|---|---|
+| --- | --- |
 | **Build** | Create and configure agents, add tools, set instructions |
 | **Operate** | Monitor running agents, register existing agents, view metrics |
 | **Docs** | Access Microsoft Foundry documentation + ask the built-in AI chatbot |
@@ -5770,6 +5889,7 @@ graph TB
 ## 3. Creating a New Project from Scratch
 
 ### Prerequisites
+
 - An Azure subscription
 - A resource group (e.g., `rg-ais-eus2-demo-gift-tracker`)
 
@@ -5793,7 +5913,7 @@ flowchart LR
 When you create a new project, Microsoft Foundry **automatically deploys**:
 
 | Resource | Purpose |
-|---|---|
+| --- | --- |
 | **GPT-4.1** | Default LLM for your agents |
 | **text-embedding-3-small** | Embedding model for vector search / file search |
 | **Azure AI Search** (Microsoft-managed) | Powers file search tool for agents |
@@ -5863,7 +5983,7 @@ flowchart TD
 ```
 
 | Tool | What It Does | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **File Search** | RAG over documents you upload (JSON, PDF, DOCX, TXT) | Private knowledge base |
 | **Web Search** | Real-time Bing web search | Current events, live data, product research |
 | **Code Interpreter** | Executes Python in a sandbox | Math, data analysis, charting, computation |
@@ -5890,6 +6010,7 @@ flowchart LR
 ```
 
 **Example System Prompt for the Gift Tracker Agent:**
+
 ```
 You are a specialized Gift Tracker assistant. Your purpose is to help users:
 - Track gifts given to family members across all occasions (birthdays, Christmas, etc.)
@@ -5931,7 +6052,9 @@ flowchart LR
 ```
 
 #### Files Used in the Demo
+
 The demo uploads **JSON files** containing:
+
 - **Family member profiles** (name, age, interests, dislikes)
 - **Past gift history** (what was given on which occasion, year, cost)
 - **Upcoming events** (birthday dates, holiday schedules)
@@ -5939,9 +6062,9 @@ The demo uploads **JSON files** containing:
 #### When to Use File Search vs Azure AI Search
 
 | Situation | Use File Search | Use Azure AI Search |
-|---|---|---|
+| --- | --- | --- |
 | Quick demo / prototype | ✅ | ❌ |
-| Small document set (< few hundred files) | ✅ | ❌ |
+| Small document set (&lt; few hundred files) | ✅ | ❌ |
 | SQL Database, Cosmos DB, or Blob Storage source | ❌ | ✅ |
 | Large enterprise knowledge base | ❌ | ✅ |
 | Need custom indexing, filters, or hybrid search | ❌ | ✅ |
@@ -5970,6 +6093,7 @@ sequenceDiagram
 ```
 
 **Behaviour observed in demo:**
+
 - Agent automatically retrieved the profile from file search first
 - Then used Adam's interests/dislikes as search query context for Bing
 - Results included **real-time pricing** from web
@@ -6000,6 +6124,7 @@ flowchart LR
 **Key capability:** Code Interpreter ensures **mathematical accuracy** — rather than having the LLM estimate totals in its response, it actually executes Python code and returns the verified result.
 
 **Demo example query:**
+
 ```
 "Do math on all of the gifts that were given to Adam last year and add them all up 
 using code interpreter. Include both birthday and Christmas gifts."
@@ -6046,7 +6171,7 @@ flowchart TB
 ### Test Queries Used in Demo
 
 | Query | Tool Invoked | Result |
-|---|---|---|
+| --- | --- | --- |
 | `"What can you do?"` | None | Describes its capabilities |
 | `"Give me gift ideas for Adam for his birthday"` | File Search + Memory | Pulled Adam's profile from files, searched memory for past discussions |
 | `"Search online for 2 more ideas based on Adam's preferences"` | Web Search + File Search | Combined profile data with live Bing results |
@@ -6108,7 +6233,7 @@ flowchart LR
 ### Key Features
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Agent Dashboard** | See all running agents, their status, and usage metrics |
 | **Per-Project View** | Filter metrics to a single project or view all projects |
 | **Register Agent** | Add an existing externally-hosted agent to the Foundry dashboard |
@@ -6168,7 +6293,7 @@ flowchart TB
 ```
 
 | Deployment Path | How | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **M365 Copilot** | Foundry → Publish → M365 Copilot | Enterprise users already on Microsoft 365 |
 | **Microsoft Teams** | Foundry → Publish → Teams | Internal team tool |
 | **API Endpoint** | Use the auto-generated endpoint code | Custom web/mobile app |
@@ -6234,30 +6359,36 @@ flowchart TB
 ### Core Concepts from This Video
 
 **Q: What is Microsoft Foundry and how does it differ from Azure AI Studio?**
+
 > Microsoft Foundry (ai.azure.com) is the evolution of Azure AI Studio — the unified enterprise portal for building, testing, and monitoring Azure AI agents. It organises work into **projects**, each backed by an Azure Resource Group, and auto-provisions models like GPT-4.1 and `text-embedding-3-small` on project creation.
 
 **Q: What is the difference between File Search and Azure AI Search for agents?**
+
 > **File Search** is a simplified, Microsoft-managed RAG tool ideal for quickly uploading documents (PDF, JSON, DOCX) to give an agent a knowledge base. It uses a **Microsoft-managed Azure AI Search** resource behind the scenes. **Azure AI Search** (self-provisioned) should be used when your data lives in Blob Storage, SQL, or Cosmos DB; when you need large-scale indexing; or when you need custom hybrid search configurations.
 
 **Q: How does Memory work in Azure AI Agents?**
+
 > Memory stores **summaries of past conversations** in a vector store. When a new conversation starts, the agent semantically searches these summaries for relevant context. This enables **cross-session continuity** — the agent can remember which family member you discussed in a previous session without you repeating yourself.
 
 **Q: What is Code Interpreter used for?**
+
 > Code Interpreter runs a **Python sandbox** inside the agent's reasoning loop. It is used for any task requiring deterministic computation — budget calculations, data analysis, showing mathematical work step-by-step. This avoids LLM hallucination on math since the code is actually executed.
 
 **Q: What are the four main tools available to an Azure AI Agent?**
 
 | Tool | What It Does |
-|---|---|
+| --- | --- |
 | **File Search** | RAG over uploaded documents via managed Azure AI Search |
 | **Web Search** | Real-time Bing search for current information |
 | **Code Interpreter** | Python execution sandbox for accurate computation |
 | **Memory** | Cross-session vector-based recall of past conversations |
 
 **Q: How do you deploy an Azure AI Agent built in Foundry?**
+
 > From the Foundry Build tab, you can: (1) **Publish to M365 Copilot** as a Copilot agent, (2) **Publish to Microsoft Teams** as a bot, (3) **Copy the API endpoint** code (Python/JS/C#) for integration into any custom backend, or (4) **Register an external agent** in the Operate tab for unified monitoring.
 
 **Q: What is the Operate tab for?**
+
 > The Operate tab is the **monitoring dashboard** for your deployed agents. You can view performance metrics (request count, latency, tool usage), filter by project, and register externally-hosted agents so they appear in the same Foundry dashboard.
 
 ### Decision Guide — Which Tool to Add?
@@ -6302,26 +6433,21 @@ flowchart TD
 
 > Unique additions: onboarding basics / getting-started fundamentals.
 
-
-> **Source:** [YouTube — How do I get started in Azure AI Foundry?](https://www.youtube.com/watch?v=yZgC1KhfSxo)
-> **Instagram Post:** [azuredevelopers — @azuredevelopers](https://www.instagram.com/p/DTYHeZmlmuN/)
-> **Channel/Series:** Azure Developers · One Dev Question
-> **Topic:** Azure AI Foundry, Microsoft Foundry SDK, AI Agents, Model Deployment, Getting Started
-> **Key Claim:** "From picking your first model to building agents you can actually talk to, the path is shorter than you think."
+> **Source:** [YouTube — How do I get started in Azure AI Foundry?](https://www.youtube.com/watch?v=yZgC1KhfSxo)**Instagram Post:** [azuredevelopers — @azuredevelopers](https://www.instagram.com/p/DTYHeZmlmuN/)**Channel/Series:** Azure Developers · One Dev Question **Topic:** Azure AI Foundry, Microsoft Foundry SDK, AI Agents, Model Deployment, Getting Started **Key Claim:** "From picking your first model to building agents you can actually talk to, the path is shorter than you think."
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -6341,7 +6467,7 @@ Before Foundry, building an AI application on Azure required stitching together 
 ### Classic Approach Pain Points
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | Multiple disconnected SDKs per service | High boilerplate; brittle integration code |
 | No unified agent concept | Developers reinvented stateful conversation loops manually |
 | Separate auth per resource | Credential management sprawl across the app |
@@ -6355,21 +6481,27 @@ Before Foundry, building an AI application on Azure required stitching together 
 ## 3. Core Concepts
 
 ### Microsoft Foundry (Azure AI Foundry)
+
 The umbrella platform at `https://ai.azure.com`. Wraps models, agents, data, evaluations, and deployment under one roof. A project-centric mental model: every resource lives inside a **Project**.
 
 ### Project
+
 The top-level organizational unit. Contains your deployed models, agents, files, and data connections. Exposes a single **Project Endpoint** (`https://<resource>.ai.azure.com/api/projects/<project>`). Think of it as a namespaced workspace.
 
 ### Agent
+
 A named, versioned entity that encapsulates a model + system instructions. Once created, it enforces consistent behavior across all conversations without repeating the system prompt on every call.
 
 ### Conversation
+
 A server-side session object that stores turn history. Passing the `conversation.id` across calls gives the agent memory of prior exchanges — no client-side history tracking needed.
 
 ### Instant Models (Preview)
+
 Pre-deployed model instances (e.g., in West US 3) that skip the deployment step entirely. Ideal for prototyping. Available as a drop-in replacement for self-deployed models in code.
 
 ### Azure AI Projects SDK v2
+
 The `azure-ai-projects >= 2.0.0` library. **Breaking change from v1** — uses the new Foundry projects API. v1 (`azure-ai-projects == 1.0.0`) targets the classic portal and is incompatible.
 
 ---
@@ -6429,7 +6561,7 @@ flowchart TD
 ## 5. Key Components
 
 | Component | Service / Tool | Role |
-|---|---|---|
+| --- | --- | --- |
 | Foundry Portal | `ai.azure.com` | Browser-based IDE for model exploration, agent creation, playground |
 | AIProjectClient | `azure-ai-projects >= 2.0.0` | Single client connecting to the project endpoint |
 | Responses API | OpenAI-compatible | Send prompts, get model completions (stateless or via conversation ID) |
@@ -6517,7 +6649,7 @@ sequenceDiagram
 ## 7. Comparison Table
 
 | Dimension | Classic Azure OpenAI / AI Projects v1 | Microsoft Foundry SDK v2 |
-|---|---|---|
+| --- | --- | --- |
 | Entry point | Separate clients per service | Single `AIProjectClient` |
 | Agent concept | None (manual system-prompt injection) | First-class versioned `Agent` resource |
 | Conversation history | Client must manage full message array | Server-side `Conversation` object |
@@ -6626,7 +6758,7 @@ az account get-access-token --scope https://ai.azure.com/.default
 ## 9. Configuration Reference
 
 | Variable | Where to Get | Required | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `PROJECT_ENDPOINT` | Foundry Portal → Project Overview → Libraries → Foundry | Yes | Format: `https://<resource>.ai.azure.com/api/projects/<project>` |
 | `MODEL_DEPLOYMENT_NAME` | Foundry Portal → Models + Endpoints | Yes | Name of your deployed model (e.g., `gpt-5-mini`) |
 | `AGENT_NAME` | User-defined at `create_version()` time | Yes | Human-readable name; used to reference agent in API calls |
@@ -6696,7 +6828,7 @@ az account get-access-token --scope https://ai.azure.com/.default
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Microsoft Foundry Quickstart (SDK) | [learn.microsoft.com/azure/foundry/quickstarts/get-started-code](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code) | Official Docs |
 | Microsoft Foundry Documentation Hub | [learn.microsoft.com/azure/foundry](https://learn.microsoft.com/en-us/azure/foundry/) | Official Docs |
 | Agent Service Quickstart | [learn.microsoft.com/azure/ai-foundry/agents/quickstart](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/quickstart) | Official Docs |
@@ -6715,51 +6847,46 @@ az account get-access-token --scope https://ai.azure.com/.default
 ## Source Attribution
 
 | Section | Primary Source | Additional Sources |
-|---|---|---|
+| --- | --- | --- |
 | Core hands-on agent labs | Azure-AI-Foundry-Agents-Hands-On.md | Microsoft-Foundry-Agent-Guide.md, Azure-AI-Foundry-Getting-Started.md |
 | Portal navigation, gift-tracker walkthrough | Microsoft-Foundry-Agent-Guide.md | — |
 | Onboarding basics | Azure-AI-Foundry-Getting-Started.md | — |
 
-*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0*
-*Original files: Azure-AI-Foundry-Agents-Hands-On.md, Microsoft-Foundry-Agent-Guide.md, Azure-AI-Foundry-Getting-Started.md | Zero data loss guaranteed*
-
+*Consolidated: July 2026 | DocDedupAnalyzer Agent v1.0Original files: Azure-AI-Foundry-Agents-Hands-On.md, Microsoft-Foundry-Agent-Guide.md, Azure-AI-Foundry-Getting-Started.md | Zero data loss guaranteed*
 
 ---
 
-<a id="document-007"></a>
 ## Source: `consolidated_txt\Description-NewConcepts.txt`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 System Design
-1. What is the difference between redundancy and replication?
 
+1. What is the difference between redundancy and replication?
 
 AI and ML topics
 
--------------------------------------------------------
+---
 
 Learn more on IAAS (Infrastructure as a service)
+
 - Deep proficiency in HashiCorp Terraform and DevOps/GitOps models.
 - Solid understanding of cloud networking (subnets, routing, firewalls, load balancing).
 - Experience building enterprise-scale IaaS and PaaS solutions.
 
--------------------------------------------------------
+---
 
-
-
--------------------------------------------------------
+---
 
 TOGAF (Learn about that) - This framework is very important for enterprise architecture
 
 Enterprise Architecture (EA) frameworks provide standardized blueprints for aligning an organization's business goals with its IT infrastructure. They minimize system complexity and guide organizations through digital transformations by structuring how people, processes, and technology interact.The most prominent EA frameworks are categorized by how they are applied:1. Comprehensive FrameworksThese are vendor-neutral and broadly applicable across any industry or domain.TOGAF (The Open Group Architecture Framework): The industry-standard framework. It centers on the Architecture Development Method (ADM), a step-by-step, iterative cycle used to plan, design, implement, and govern enterprise architectures. Learn more via The Open Group.Zachman Framework: More of a classification matrix than a step-by-step process. It categorizes the enterprise based on what (data), how (function), where (network), who (people), when (time), and why (motivation).2. Industry-Specific FrameworksThese frameworks are pre-tailored to handle the unique compliance, data, and stakeholder requirements of specific sectors.DoDAF (Department of Defense Architecture Framework): Tailored specifically for defense, military, and national security agencies.FEAF (Federal Enterprise Architecture Framework): Designed to standardize and organize IT systems across the U.S. Federal Government.3. Domain FrameworksThese focus on specific functional disciplines within an organization rather than the entire enterprise.SABSA (Sherwood Applied Business Security Architecture): A specialized framework designed entirely around enterprise risk management and information security architecture.If you'd like, let me know:Your industryWhether you need a step-by-step methodology or just a classification modelWhat your primary business goals areI can help you evaluate which framework fits your organization best.
 
-
------------------- QUESTIONS FOR AI ENGINEERS ------------------------- 08/07/2025
+\------------------ QUESTIONS FOR AI ENGINEERS ------------------------- 08/07/2025
 
 1. Which LLM will you choose and why.
 2. Refer a use case.
-3. What is MCP server. Explain. 
+3. What is MCP server. Explain.
 4. How to use MCP server. Best practices. Design patterns.
 5. What are temperature and top, and other parts of the GenUI query.
 6. What are User Query and System Query in GenUI prompts.
@@ -6767,133 +6894,83 @@ Enterprise Architecture (EA) frameworks provide standardized blueprints for alig
 8. How to create agents. How to use agents to create a workflow.
 9. What is RAG search. Utlities of RAG
 
-AI concepts - LLM, transformer, underlying algorithm, from base to LLM, Rag all concepts
-Tools, skills, hooks, agents , mcp, plugins
+AI concepts - LLM, transformer, underlying algorithm, from base to LLM, Rag all concepts Tools, skills, hooks, agents , mcp, plugins
 
-Langgraph, Langchain, crewAi, 
-
+Langgraph, Langchain, crewAi,
 
 Multi agent system
 
-
-RAG
-MS Copilot
-
+RAG MS Copilot
 
 Python tutorial
-
 
 Agentic AI Evaluation Framework
 
 RICEFWID????
 
-AI Agent 4 Part loop framework, structured graphs for Agentic AI, gaurdrail
-A2A protocol, framework, agent card
-AGI 
+AI Agent 4 Part loop framework, structured graphs for Agentic AI, gaurdrail A2A protocol, framework, agent card AGI
 
 9 AI Concepts Explained (Simple & Clear)
-1. Transformers (LLM Foundation)
-Analogy: A smart sorting machine that weighs and orders words.
-In simple terms: LLMs (like GPT) don’t read left-to-right like humans. They use “Transformers” with “Attention mechanisms.” Attention lets the model look at all words in a sentence at once and decide which words are most important to understand the context of any single word.
-Example: In “The bank of the river,” Attention helps the model know “bank” means the side of a river, not a financial institution.
-2. RAG (Retrieval-Augmented Generation)
-Analogy: Using Google before answering.
-In simple terms: Instead of relying only on its training data (which might be old), the LLM first searches a private database (vector store) for relevant documents and then uses that info to generate an answer.
-Diagram: Search → Retrieve → Generate
-3. RLHF (Reinforcement Learning from Human Feedback)
-Analogy: Training a dog with treats.
-In simple terms: It’s a fine-tuning process to make LLMs safer and more helpful.
-Stage 1: Supervised Fine-Tuning (SFT) - Teach it basic responses.
-Stage 2: Reward Model - Train a model to rank which answers are "good" or "bad."
-Stage 3: PPO (Proximal Policy Optimization) - Use the reward model to guide the LLM to produce better answers.
-4. Diffusion Models (Image Generation)
-Analogy: Sculpting from noise.
-In simple terms: Models like DALL-E or Stable Diffusion start with random noise and gradually "denoise" it step-by-step to create an image, guided by a text prompt.
-Process: Noise → Denoise (many steps) → Image
-5. LoRA (Low-Rank Adaptation)
-Analogy: Adding stickers to a book.
-In simple terms: Instead of retraining the whole giant LLM (too expensive!), LoRA freezes the original model and injects small, trainable "adapter" layers (matrices). This allows for fast, cheap fine-tuning.
-Math: ΔW = B × A (where B and A are small matrices).
-6. A2A (Agent to Agent) Protocol
-Analogy: A team of workers with standardized ID badges.
-In simple terms: A way for different AI agents to find, identify, and communicate with each other.
-Key Concept: “Agent Card” - A JSON file containing metadata (name, version, inputs, outputs) so agents can understand each other.
-7. AutoGen vs. Semantic Kernel
-Orchestration frameworks for multi-agent systems.
-AutoGen: More flexible, chat-focused. Great for diverse, custom agents collaborating (GroupChat).
-Semantic Kernel: More structured, plugin/tool-focused. Better for enterprise workflows calling existing code.
-8. RICEFWID Framework
-Purpose: Evaluating and designing autonomous AI agents.
-Stands for: Resources, Intent, Capabilities, Experience, Features, Workflows, Inputs, Data, Skills
-Helps you analyze: "Does this agent have what it needs to do this job?"
-9. AI Agent 4-Part Loop
-Core loop for any autonomous agent:
-Perception: Observe the environment (read files, user input).
-Reasoning: Think about what to do (plan, analyze).
-Action: Do something (write code, call API).
-Memory: Store results and learn (update context).
-(This is a general pattern; specific frameworks like LangGraph implement it.)
 
+1. Transformers (LLM Foundation) Analogy: A smart sorting machine that weighs and orders words. In simple terms: LLMs (like GPT) don’t read left-to-right like humans. They use “Transformers” with “Attention mechanisms.” Attention lets the model look at all words in a sentence at once and decide which words are most important to understand the context of any single word. Example: In “The bank of the river,” Attention helps the model know “bank” means the side of a river, not a financial institution.
+2. RAG (Retrieval-Augmented Generation) Analogy: Using Google before answering. In simple terms: Instead of relying only on its training data (which might be old), the LLM first searches a private database (vector store) for relevant documents and then uses that info to generate an answer. Diagram: Search → Retrieve → Generate
+3. RLHF (Reinforcement Learning from Human Feedback) Analogy: Training a dog with treats. In simple terms: It’s a fine-tuning process to make LLMs safer and more helpful. Stage 1: Supervised Fine-Tuning (SFT) - Teach it basic responses. Stage 2: Reward Model - Train a model to rank which answers are "good" or "bad." Stage 3: PPO (Proximal Policy Optimization) - Use the reward model to guide the LLM to produce better answers.
+4. Diffusion Models (Image Generation) Analogy: Sculpting from noise. In simple terms: Models like DALL-E or Stable Diffusion start with random noise and gradually "denoise" it step-by-step to create an image, guided by a text prompt. Process: Noise → Denoise (many steps) → Image
+5. LoRA (Low-Rank Adaptation) Analogy: Adding stickers to a book. In simple terms: Instead of retraining the whole giant LLM (too expensive!), LoRA freezes the original model and injects small, trainable "adapter" layers (matrices). This allows for fast, cheap fine-tuning. Math: ΔW = B × A (where B and A are small matrices).
+6. A2A (Agent to Agent) Protocol Analogy: A team of workers with standardized ID badges. In simple terms: A way for different AI agents to find, identify, and communicate with each other. Key Concept: “Agent Card” - A JSON file containing metadata (name, version, inputs, outputs) so agents can understand each other.
+7. AutoGen vs. Semantic Kernel Orchestration frameworks for multi-agent systems. AutoGen: More flexible, chat-focused. Great for diverse, custom agents collaborating (GroupChat). Semantic Kernel: More structured, plugin/tool-focused. Better for enterprise workflows calling existing code.
+8. RICEFWID Framework Purpose: Evaluating and designing autonomous AI agents. Stands for: Resources, Intent, Capabilities, Experience, Features, Workflows, Inputs, Data, Skills Helps you analyze: "Does this agent have what it needs to do this job?"
+9. AI Agent 4-Part Loop Core loop for any autonomous agent: Perception: Observe the environment (read files, user input). Reasoning: Think about what to do (plan, analyze). Action: Do something (write code, call API). Memory: Store results and learn (update context). (This is a general pattern; specific frameworks like LangGraph implement it.)
 
-AI Error regression model -> MAE vs MSE vs RMSE
-
+AI Error regression model -&gt; MAE vs MSE vs RMSE
 
 Regression error metrics help us understand how far off our model’s predictions are from the actual values. Here’s a clear breakdown of MAE, MSE, and RMSE — when to use them, and the key differences.
 
+---
 
------------
+AI - Harness Engg, Design, Build, Testing and DevOps -
 
-AI - Harness Engg, Design, Build, Testing and DevOps - 
-
-------
+---
 
 Agentic AI Deployment Pattern / Strategy
 
------------
-
+---
 
 7 Best Practices for Deploying Agents in Production
 
-
 Agentic AI Evaluation Framework - Deep Eval, Google ADK
 
---------------
+---
 
-Deploying Actual Multi Agent Systems in Production - 
-Crew AI
-AutoGen
-LangGraph
+Deploying Actual Multi Agent Systems in Production - Crew AI AutoGen LangGraph
 
---------------
+---
 
 Claude Loops:
+
 - Temperature
 - Top P
 
 Claude Agentic Harness - https://platform.claude.com/docs/concepts-and-architecture
 
------------------
+---
 
 Microsoft Co-pilot Studio
+
 - Full details
 - How to use
 
 Azure AI service for conversational AI and agentic AI. Text to Speech and Speech to Text
 
-Zero Shot to Few Shot to    
+Zero Shot to Few Shot to
 
-•	•  Multi-step workflows with LLMs → common in RAG + automation pipelines 
-tool calling
+• • Multi-step workflows with LLMs → common in RAG + automation pipelines tool calling
 
-Multi-step workflows with Large Language Models (LLMs) break complex tasks into a sequence of steps rather than relying on a single prompt. By combining AI with tools, data, and human feedback, these workflows significantly improve the reliability, reasoning power, and autonomy of AI applications.Why Multi-Step Workflows MatterStandard prompting ("zero-shot") often leads to hallucinations or incomplete reasoning. Multi-step workflows address this by providing:Decomposition: Breaking hard problems into smaller, manageable subtasks.Tool Usage: Enabling the LLM to search the web, run code, or read databases.Reflection & Refactoring: Allowing one model to generate an answer, a second to critique it, and a third to refine it.Common Design PatternsWorkflows range from simple and predictable to highly autonomous multi-agent networks.1. Prompt ChainingThe output of one LLM call is passed as the input to the next. This allows the AI to refine data progressively (e.g., extracting entities from a document -> summarizing the entities -> translating the summary).2. RoutingUsing an LLM as a classifier to determine which tool or specialized LLM to call next. For example, a customer service query might be routed to a "billing agent" or a "technical support agent".3. Orchestrator-WorkersA central "orchestrator" LLM analyzes a main goal, decomposes it into subtasks, delegates those subtasks to independent "worker" LLMs or tools, and then synthesizes all the results into a final output.4. Human in the Loop (Evaluator-Optimizer)The LLM generates an outcome, but a human (or automated test suite) checks the output, provides feedback, and allows the LLM to try again based on that input.Frameworks and ToolsBuilding these workflows requires frameworks that manage state, memory, and tool integration:LangGraph: Highly favored for building cyclical, stateful, multi-agent workflows.CrewAI: A popular framework for creating role-playing agent teams that collaborate on a shared task.LangChain: Great for standard prompt chaining and data preprocessing pipelines.MCP (Model Context Protocol): A standard allowing agents to safely and directly connect to local files, servers, and data repositories.
-
-
+Multi-step workflows with Large Language Models (LLMs) break complex tasks into a sequence of steps rather than relying on a single prompt. By combining AI with tools, data, and human feedback, these workflows significantly improve the reliability, reasoning power, and autonomy of AI applications.Why Multi-Step Workflows MatterStandard prompting ("zero-shot") often leads to hallucinations or incomplete reasoning. Multi-step workflows address this by providing:Decomposition: Breaking hard problems into smaller, manageable subtasks.Tool Usage: Enabling the LLM to search the web, run code, or read databases.Reflection & Refactoring: Allowing one model to generate an answer, a second to critique it, and a third to refine it.Common Design PatternsWorkflows range from simple and predictable to highly autonomous multi-agent networks.1. Prompt ChainingThe output of one LLM call is passed as the input to the next. This allows the AI to refine data progressively (e.g., extracting entities from a document -&gt; summarizing the entities -&gt; translating the summary).2. RoutingUsing an LLM as a classifier to determine which tool or specialized LLM to call next. For example, a customer service query might be routed to a "billing agent" or a "technical support agent".3. Orchestrator-WorkersA central "orchestrator" LLM analyzes a main goal, decomposes it into subtasks, delegates those subtasks to independent "worker" LLMs or tools, and then synthesizes all the results into a final output.4. Human in the Loop (Evaluator-Optimizer)The LLM generates an outcome, but a human (or automated test suite) checks the output, provides feedback, and allows the LLM to try again based on that input.Frameworks and ToolsBuilding these workflows requires frameworks that manage state, memory, and tool integration:LangGraph: Highly favored for building cyclical, stateful, multi-agent workflows.CrewAI: A popular framework for creating role-playing agent teams that collaborate on a shared task.LangChain: Great for standard prompt chaining and data preprocessing pipelines.MCP (Model Context Protocol): A standard allowing agents to safely and directly connect to local files, servers, and data repositories.
 
 Scalable architecture
 
-
 exploration of LLMOps concepts (model integration, prompt iteration, evaluation feedback loops, and deployment considerations) as part of enterprise AI readiness initiatives.
-
 
 FAST APIS (PYTHON)
 
@@ -6901,58 +6978,27 @@ Python Turorials.
 
 Pandas
 
-
-
-
-Existing	Improved
-AI Agents	AI Engineering
-Multi-Agent Systems	Multi-Agent Orchestration
-Agentic AI	Autonomous Agents
-AI Solution Architecture	Enterprise AI Architecture
-Workflow Automation	Intelligent Workflow Orchestration
-MCP	MCP-based Tool Integration
-AI Adoption	Enterprise AI Modernization
-AI Workflows	LLM Applications
-—	Tool Calling
-—	Function Calling
-—	Prompt Engineering
-—	Structured Outputs
-—	Context-aware Reasoning
-—	Agent Planning
-—	Agent Memory Concepts
-—	Human-in-the-loop
-—	Responsible AI
-
+Existing Improved AI Agents AI Engineering Multi-Agent Systems Multi-Agent Orchestration Agentic AI Autonomous Agents AI Solution Architecture Enterprise AI Architecture Workflow Automation Intelligent Workflow Orchestration MCP MCP-based Tool Integration AI Adoption Enterprise AI Modernization AI Workflows LLM Applications — Tool Calling — Function Calling — Prompt Engineering — Structured Outputs — Context-aware Reasoning — Agent Planning — Agent Memory Concepts — Human-in-the-loop — Responsible AI
 
 API-First vs. Traditional Code-FirstFeatureAPI-First StrategyTraditional Code-First StrategyStarting PointFormal API contract and data structureCore application codebase and database architectureTeam WorkflowParallel (frontend, backend, and QA work simultaneously)Sequential (frontend waits for backend endpoints to be coded)ReusabilityHighly reusable across web, mobile, IoT, and third-party appsLow; features are often tightly coupled to a specific user interfaceSystem RisksReduced technical debt and fewer integration bugsHigher risk of fragmented interfaces and brittle systems
 
 AI engineering architectural patterns
 
-•	Designed enterprise AI solution architectures leveraging Azure AI Foundry, Azure OpenAI, Azure AI services, Model Context Protocol (MCP), AI Agents, and Multi-Agent System concepts to automate complex business workflows, improve decision-making, and accelerate enterprise AI adoption. 
-•	Evaluated and prototyped Agentic AI architectures incorporating tool calling, function calling, MCP-based tool integration, agent planning, multi-agent orchestration, context-aware reasoning, and autonomous task execution for enterprise workflow automation and integration scenarios. 
-•	Defined architectural patterns for AI engineering, including LLM application integration, prompt engineering strategies, structured outputs, retrieval-augmented workflows (RAG), agent memory concepts, workflow orchestration, human-in-the-loop interactions, and responsible AI design to support scalable enterprise AI adoption. 
+• Designed enterprise AI solution architectures leveraging Azure AI Foundry, Azure OpenAI, Azure AI services, Model Context Protocol (MCP), AI Agents, and Multi-Agent System concepts to automate complex business workflows, improve decision-making, and accelerate enterprise AI adoption. • Evaluated and prototyped Agentic AI architectures incorporating tool calling, function calling, MCP-based tool integration, agent planning, multi-agent orchestration, context-aware reasoning, and autonomous task execution for enterprise workflow automation and integration scenarios. • Defined architectural patterns for AI engineering, including LLM application integration, prompt engineering strategies, structured outputs, retrieval-augmented workflows (RAG), agent memory concepts, workflow orchestration, human-in-the-loop interactions, and responsible AI design to support scalable enterprise AI adoption.
 
+• Implemented enterprise-grade security using OAuth 2.0, API Management policies, Managed Identity, Key Vault integration, secure API authentication, and governance controls aligned with enterprise compliance requirements. • Configured Azure AI services, Azure OpenAI, and AI Foundry for scalable AI deployments, including prompt engineering, agent orchestration, and integration with existing enterprise systems using secure, enterprise-ready patterns.
 
-•	Implemented enterprise-grade security using OAuth 2.0, API Management policies, Managed Identity, Key Vault integration, secure API authentication, and governance controls aligned with enterprise compliance requirements. 
-•	Configured Azure AI services, Azure OpenAI, and AI Foundry for scalable AI deployments, including prompt engineering, agent orchestration, and integration with existing enterprise systems using secure, enterprise-ready patterns. 
+• Designed enterprise AI solution architectures leveraging Azure AI Foundry, Azure OpenAI, Azure AI services, Model Context Protocol (MCP), AI Agents, and Multi-Agent System concepts to automate complex business workflows, improve decision-making, and accelerate enterprise AI adoption. • Evaluated and prototyped Agentic AI architectures incorporating tool calling, function calling, MCP-based tool integration, agent planning, multi-agent orchestration, context-aware reasoning, and autonomous task execution for enterprise workflow automation and integration scenarios. • Worked on AI engineering and enterprise architecture implementation for LLM-based applications, including prompt engineering, structured outputs, Retrieval-Augmented Generation (RAG), agent memory, context management, workflow orchestration, human-in-the-loop interactions, AI guardrails, and Responsible AI principles to enable scalable, secure, and production-ready enterprise AI solutions.
 
-•	Designed enterprise AI solution architectures leveraging Azure AI Foundry, Azure OpenAI, Azure AI services, Model Context Protocol (MCP), AI Agents, and Multi-Agent System concepts to automate complex business workflows, improve decision-making, and accelerate enterprise AI adoption. 
-•	Evaluated and prototyped Agentic AI architectures incorporating tool calling, function calling, MCP-based tool integration, agent planning, multi-agent orchestration, context-aware reasoning, and autonomous task execution for enterprise workflow automation and integration scenarios. 
-•	Worked on AI engineering and enterprise architecture implementation for LLM-based applications, including prompt engineering, structured outputs, Retrieval-Augmented Generation (RAG), agent memory, context management, workflow orchestration, human-in-the-loop interactions, AI guardrails, and Responsible AI principles to enable scalable, secure, and production-ready enterprise AI solutions.
-
-
-Symantic Kernel
-Context Rot
+Symantic Kernel Context Rot
 
 Tools vs skills vs hooks vs agents vs mcp
-
 
 Azure AI Search
 
 ML Ops , LLM Ops
 
-Toons (like JSON) - Other token utilization Strategy
-GaurdRail - Different Strategies
+Toons (like JSON) - Other token utilization Strategy GaurdRail - Different Strategies
 
 AI Deployment pipelines
 
@@ -6962,41 +7008,35 @@ Claude Concepts and terms
 
 MLOps, LLM Ops
 
-Toons
-Sharding
+Toons Sharding
 
 AI Agent Loops
 
-
 AGI - Artificial General Intelligence
-
-
 
 ---
 
-<a id="document-008"></a>
 ## Source: `deduplication_original\LangChain-Ollama-Investment-Agent.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # LangChain-Powered Investment Research Agent with Ollama & Qwen3
 
-> **Source:** [How I Built a LangChain Investment Research Agent](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) — Shahrukh Akhter, Medium
-> **Last Updated:** July 2026
+> **Source:** [How I Built a LangChain Investment Research Agent](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) — Shahrukh Akhter, Medium **Last Updated:** July 2026
 
 ---
 
 ## Table of Contents
 
-1. [What Is This System?](#1-what-is-this-system)
-2. [Core Architecture](#2-core-architecture)
-3. [Key Components and Tech Stack](#3-key-components-and-tech-stack)
-4. [How It Works — 7-Stage Pipeline](#4-how-it-works--7-stage-pipeline)
-5. [ReAct Agent — Technical Deep Dive](#5-react-agent--technical-deep-dive)
-6. [Classic vs Local-LLM Comparison](#6-classic-vs-local-llm-comparison)
-7. [Hallucination Prevention Strategy](#7-hallucination-prevention-strategy)
-8. [Security and Governance](#8-security-and-governance)
-9. [Getting Started](#9-getting-started)
+ 1. [What Is This System?](#1-what-is-this-system)
+ 2. [Core Architecture](#2-core-architecture)
+ 3. [Key Components and Tech Stack](#3-key-components-and-tech-stack)
+ 4. [How It Works — 7-Stage Pipeline](#4-how-it-works--7-stage-pipeline)
+ 5. [ReAct Agent — Technical Deep Dive](#5-react-agent--technical-deep-dive)
+ 6. [Classic vs Local-LLM Comparison](#6-classic-vs-local-llm-comparison)
+ 7. [Hallucination Prevention Strategy](#7-hallucination-prevention-strategy)
+ 8. [Security and Governance](#8-security-and-governance)
+ 9. [Getting Started](#9-getting-started)
 10. [Interview Q&A Cheatsheet](#10-interview-qa-cheatsheet)
 
 ---
@@ -7010,7 +7050,7 @@ A **locally-hosted, zero-cost investment research agent** that generates structu
 ### Key Value Propositions
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Zero LLM API cost** | All inference runs locally via Ollama — no per-token billing |
 | **Full data privacy** | Portfolio data never leaves your machine — no third-party LLM transmission |
 | **Transparent reasoning** | ReAct loop makes every inference step auditable and debuggable |
@@ -7081,7 +7121,7 @@ flowchart TD
 ### Why Qwen3 14B?
 
 | Attribute | Detail |
-|---|---|
+| --- | --- |
 | **Thinking mode** | Qwen3 has a built-in extended-thinking toggle (`thinking: true`) for deep multi-step reasoning |
 | **Financial vocabulary** | Pre-trained on financial text including earnings reports and analyst notes |
 | **Context window** | 32K tokens — sufficient to hold all tool outputs in a single synthesis pass |
@@ -7093,7 +7133,7 @@ flowchart TD
 ## 3. Key Components and Tech Stack
 
 | Component | Library / Service | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Agent Framework** | LangChain `langchain-core` + `langchain-ollama` | Orchestration, tool-calling, ReAct loop |
 | **Local LLM Server** | Ollama | OpenAI-compatible REST API at `localhost:11434` |
 | **Language Model** | Qwen3 14B (`qwen3:14b`) | Multi-step financial reasoning and thesis synthesis |
@@ -7148,11 +7188,11 @@ flowchart LR
 
 ### Stage 1 — Financial Data Retrieval
 
-**Tool:** `yfinance`  
+**Tool:** `yfinance`\
 **Principle:** Retrieve *deterministic* metrics — no LLM-generated numbers at this stage.
 
 | Metric | yfinance Field | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | Revenue growth (3Y CAGR) | `financials.loc["Total Revenue"]` | Growth trajectory |
 | Free Cash Flow | `cashflow.loc["Free Cash Flow"]` | Capital generation quality |
 | Operating Margin | `financials` derived | Profitability efficiency |
@@ -7171,11 +7211,11 @@ flowchart LR
 
 ### Stage 3 — News and Sentiment Integration
 
-**Tool:** Tavily Search  
+**Tool:** Tavily Search\
 Query pattern: `"{TICKER} {company_name} earnings product regulatory 2024 2025"`
 
 | News Category | Captured Signal |
-|---|---|
+| --- | --- |
 | Earnings releases | Revenue beats/misses, guidance revisions |
 | Product launches | New revenue lines, addressable market expansion |
 | Competitive news | Market share shifts, pricing pressure |
@@ -7200,7 +7240,7 @@ See [Section 5](#5-react-agent--technical-deep-dive) for full deep dive.
 Instead of a single price target (false precision), three probability-weighted scenarios:
 
 | Scenario | Growth Assumption | Margin Assumption | Probability |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Bull Case** | Accelerated growth (+20–30% vs base) | Margin expansion (+200–400 bps) | 25% |
 | **Base Case** | Normalized growth (historical CAGR) | Stable margins | 50% |
 | **Bear Case** | Growth deceleration (−30–50% vs base) | Margin compression | 25% |
@@ -7317,7 +7357,7 @@ print(result["output"])
 ### ReAct vs Chain vs Simple LLM
 
 | Dimension | Simple LLM call | LangChain Chain | ReAct Agent |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Data source** | Model memory only | Fixed pipeline | Dynamic tool selection |
 | **Reasoning steps** | Single pass | Predetermined | Iterative, adaptive |
 | **Hallucination risk** | Very high (no grounding) | Medium (fixed grounding) | Low (data-first) |
@@ -7357,7 +7397,7 @@ flowchart LR
 ```
 
 | Dimension | Commercial AI Tools (Bloomberg GPT, Perplexity Finance) | This Local Agent |
-|---|---|---|
+| --- | --- | --- |
 | **Cost** | $0.01–$0.10 per query; subscription fees | $0 (local inference) |
 | **Data privacy** | Portfolio sent to vendor LLM | All data stays on-premise |
 | **Reasoning transparency** | Black-box output | Full ReAct trace logged |
@@ -7371,7 +7411,7 @@ flowchart LR
 | **Hardware needed** | None | 16 GB RAM for 14B at Q4 |
 | **SEC filing support** | Partial (vendor) | Extensible via RAG + LlamaIndex |
 
-**Use Local Agent when:** Privacy matters, cost at scale is a concern, you want full control over the valuation model.  
+**Use Local Agent when:** Privacy matters, cost at scale is a concern, you want full control over the valuation model.\
 **Use Commercial tools when:** You need maximum accuracy on short-term price prediction, have no GPU, or need Bloomberg Terminal integration.
 
 ---
@@ -7444,7 +7484,7 @@ MANDATORY RULES:
 ### Data Privacy
 
 | Control | Implementation |
-|---|---|
+| --- | --- |
 | **On-premise inference** | Ollama runs at `localhost:11434` — no outbound LLM traffic |
 | **API key isolation** | Tavily + FRED keys in `.env` — never hardcoded, never logged |
 | **No persistent storage** | Agent memory is in-process only — no DB, no cloud sync |
@@ -7453,7 +7493,7 @@ MANDATORY RULES:
 ### Responsible AI Controls
 
 | Risk | Mitigation |
-|---|---|
+| --- | --- |
 | **Financial advice misuse** | Explicit disclaimer in output: "Analytical framework, not investment advice" |
 | **Stale data** | All API calls made at query time — no caching beyond conversation |
 | **Overconfidence** | Three-scenario output with explicit probability weights prevents single-answer bias |
@@ -7630,7 +7670,7 @@ supervisor         = create_react_agent(llm, [financial_analyst, news_researcher
 ### Learning Resources
 
 | Type | Resource |
-|---|---|
+| --- | --- |
 | **Docs** | [LangChain Agents](https://python.langchain.com/docs/concepts/agents/) |
 | **Docs** | [Ollama Model Library](https://ollama.com/library/qwen3) |
 | **Docs** | [yfinance Reference](https://ranaroussi.github.io/yfinance/) |
@@ -7644,61 +7684,64 @@ supervisor         = create_react_agent(llm, [financial_analyst, news_researcher
 ## 10. Interview Q&A Cheatsheet
 
 **Q: What is the ReAct pattern and why is it used for financial analysis?**
+
 > ReAct (Reason + Act) is an LLM prompting pattern that interleaves explicit reasoning steps with tool calls. Each iteration produces a Thought (what to do next), an Action (tool call), and an Observation (tool result), which are fed back into the LLM. For financial analysis, this is critical because it forces the model to *retrieve before reasoning*, preventing hallucination of financial metrics and making every conclusion traceable to a concrete data source.
 
 **Q: Why use Ollama + Qwen3 instead of OpenAI GPT-4 for this use case?**
+
 > Three reasons: (1) **Cost** — local inference has zero per-token cost; at scale (hundreds of tickers) GPT-4 would cost thousands of dollars monthly. (2) **Privacy** — portfolio positions and financial queries never leave the machine, which is critical in fund management contexts. (3) **Control** — the analyst can tune the model's system prompt, context window, and temperature without vendor restrictions. Qwen3 14B specifically offers extended thinking mode, making it strong at multi-step financial reasoning.
 
 **Q: How does this system prevent the LLM from hallucinating financial numbers?**
+
 > Three-layer defense: (1) All quantitative data is retrieved via APIs (yfinance, FRED) before the LLM sees it — the LLM reads retrieved numbers, it doesn't generate them. (2) All arithmetic (CAGR, DCF, ratio calculations) is delegated to Python code, not the LLM. (3) The system prompt explicitly instructs the model "never state a metric you did not receive from a tool call," and the ReAct loop logs every data source, making outputs auditable.
 
 **Q: Why does the system produce Bull/Base/Bear scenarios instead of a single price target?**
+
 > A single price target implies false precision — stock prices depend on outcomes that are genuinely probabilistic. The three-scenario DCF approach (Bull 25%, Base 50%, Bear 25% probability weights) produces a valuation band that reflects uncertainty honestly. Analysts can weight the scenarios differently based on their macro view, and the system shows sensitivity to growth and margin assumptions, which is more useful for risk management than a single number.
 
 **Q: What is yfinance and what are its limitations for this use case?**
+
 > yfinance is an open-source Python wrapper around Yahoo Finance's unofficial API. It provides historical price data, income statements, balance sheets, and cash flow statements. Limitations: (1) Data can lag official filings by hours to days; (2) Some international tickers have incomplete data; (3) The API is unofficial and can break without notice; (4) Intraday granularity is limited. For production use, replace with Bloomberg API, Refinitiv, or FactSet for guaranteed data quality and SLA coverage.
 
 **Q: How would you extend this system to analyze 10-K SEC filings?**
+
 > Add a RAG (Retrieval-Augmented Generation) layer using LlamaIndex or LangChain's document loaders. Pipeline: (1) Download 10-K PDFs from SEC EDGAR API (`https://efts.sec.gov/LATEST/search-index?q={ticker}&dateRange=custom`); (2) Chunk with a `RecursiveCharacterTextSplitter`; (3) Embed with a local model (e.g., `nomic-embed-text` via Ollama); (4) Store in ChromaDB or FAISS; (5) Add a `retrieval_tool` to the agent that queries this vector store. The LLM can then ask "What does the 10-K say about China revenue exposure?" and get exact quoted passages.
 
 **Q: What is the difference between LangChain Chains and LangChain Agents?**
+
 > A **Chain** is a fixed, predetermined sequence of LLM calls and tool invocations — the developer defines exactly what runs in what order. An **Agent** uses the LLM itself to *decide* which tools to call, in what order, and when to stop, based on the current state of the conversation. Chains are predictable and fast; agents are adaptive and can handle novel situations. For investment research — where you don't know ahead of time whether a company needs more news search or more DCF sensitivity analysis — an agent is the right choice.
 
 **Q: How would you scale this to a production fund management system?**
+
 > Five changes for production: (1) Replace Ollama with a self-hosted vLLM cluster for concurrent requests; (2) Add a message queue (Celery + Redis) to batch ticker analyses asynchronously; (3) Replace yfinance with a licensed data vendor (Bloomberg Terminal API); (4) Persist agent outputs to a structured DB (PostgreSQL) for audit and backtesting; (5) Add a human-in-the-loop review step where a licensed analyst approves outputs before they reach portfolio managers — required by most financial regulations.
 
 ---
 
 *Sources: [Shahrukh Akhter — Medium, June 2026](https://medium.com/@shahrukh.akhter486/how-i-built-a-langchain-powered-investment-research-agent-using-ollama-qwen3-financial-apis-and-1c927e9fa7e3) | Enriched with LangChain agent architecture, ReAct pattern, DCF methodology, and financial AI domain knowledge | Last Updated: July 2026*
 
-
 ---
 
-<a id="document-009"></a>
 ## Source: `deduplication_original\Redis-for-AI-Agents.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Redis for AI Agents
 
-> **Source:** [YouTube — Redis for AI Agents](https://www.youtube.com/watch?v=qhsVMiBjxM0)
-> **Channel/Event:** Redis
-> **Topic:** Redis, AI Agents, Vector Search, Semantic Caching, Agent Memory, RAG, LangGraph, Context Engine
-> **Key Claim:** Redis sub-millisecond in-memory architecture is the purpose-built foundation for production AI agents at scale
+> **Source:** [YouTube — Redis for AI Agents](https://www.youtube.com/watch?v=qhsVMiBjxM0)**Channel/Event:** Redis **Topic:** Redis, AI Agents, Vector Search, Semantic Caching, Agent Memory, RAG, LangGraph, Context Engine **Key Claim:** Redis sub-millisecond in-memory architecture is the purpose-built foundation for production AI agents at scale
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -7718,7 +7761,7 @@ AI agents fail in production for predictable infrastructure reasons: data is fra
 ### Classic Approach Pain Points
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | No persistent memory | Agent forgets context between sessions; users repeat themselves |
 | Repeated LLM calls for similar queries | Cost spirals; "How do I reset my password?" hits the LLM 10,000× |
 | Fragmented data across Snowflake, Oracle, Postgres | Agent cannot access live business data reliably |
@@ -7733,21 +7776,27 @@ AI agents fail in production for predictable infrastructure reasons: data is fra
 ## 3. Core Concepts
 
 ### AI Agent
+
 An individual actor that completes a specific task using a GenAI model. It can decide which steps to take, call external tools, and evaluate intermediary results before returning output — not just respond to a single prompt.
 
 ### Agentic System
+
 Multiple agents or components working together, orchestrated by frameworks like LangGraph, AutoGen, or CrewAI. Decomposes complex tasks into component pieces for better control and output quality.
 
 ### RAG (Retrieval Augmented Generation)
+
 Technique where unstructured/structured data is converted to vector embeddings capturing semantic meaning, stored in a vector database, then retrieved to ground and augment LLM responses with factual context.
 
 ### Semantic Caching
+
 Storing LLM responses keyed by semantic similarity rather than exact string match. When a new query is semantically close to a cached query, the stored response is returned — bypassing the LLM entirely. Can reduce LLM API costs by up to 90%.
 
 ### Context Engineering
+
 The discipline of designing exactly what an LLM receives at inference time — including four core operations: retrieval, compression, formatting, and freshness. Redis provides the infrastructure for all four operations.
 
 ### Two-Tier Agent Memory
+
 - **Short-term (session) memory**: Stores task-duration info (user inputs, tool call results) for fast retrieval within a session
 - **Long-term (persistent) memory**: Survives across sessions — retains user preferences, past queries, evolving objectives
 
@@ -7846,7 +7895,7 @@ flowchart LR
 ## 5. Key Components
 
 | Component | Service / Tool | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Redis Iris** | Context Engine (managed) | Unified real-time context platform for AI agents |
 | **LangCache** | Context Engine — Semantic Cache | Reduce LLM API costs; reuse cached responses for semantically similar prompts |
 | **Agent Memory** | Context Engine — Memory | Two-tier persistent memory (session + long-term) via REST API and Python SDK |
@@ -7858,18 +7907,21 @@ flowchart LR
 | **Pub/Sub & Streams** | Core Redis Feature | Event-driven messaging and real-time data pipelines between agent components |
 
 ### LangCache — Semantic Caching Detail
+
 - Stores LLM responses indexed by vector embedding of the query
-- On new query: compute embedding → search cache → if similarity > threshold, return cached response
+- On new query: compute embedding → search cache → if similarity &gt; threshold, return cached response
 - Threshold tunable per use case (stricter for factual queries, looser for support FAQs)
 - Can cut LLM API costs by up to 90% for repetitive workloads
 
 ### Agent Memory — Two-Tier Detail
+
 - **Session memory**: fast Redis Hash/JSON storage; expires at session end; holds tool call results, intermediate steps
 - **Long-term memory**: persisted with configurable TTL or indefinitely; holds preferences, historical summaries, user profile
 - Accessible via REST API (any language) or Python SDK
 - Supports configurable memory strategies: discrete, summary, preferences, custom
 
 ### Context Retriever — Governed Access Detail
+
 - Business data defined as typed tools once; reused across all agents
 - Prevents hallucination by giving agents structured, verified access to live data
 - Tools defined with schema → agents call them reliably without ad-hoc SQL or API calls
@@ -7926,7 +7978,7 @@ sequenceDiagram
 ## 7. Comparison Table
 
 | Dimension | Traditional App / Chatbot | Redis-Powered AI Agent |
-|---|---|---|
+| --- | --- | --- |
 | Memory across sessions | None — stateless | Persistent two-tier memory (session + long-term) |
 | LLM cost per repeated query | Full LLM call every time | Semantic cache hit — $0 LLM cost |
 | Access to business data | Manual API integrations; often stale | Context Retriever with CDC-synced live data |
@@ -8110,7 +8162,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### Vector Index Parameters (HNSW)
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `TYPE` | string | `FLOAT32` | Vector data type: `FLOAT32` or `FLOAT64` |
 | `DIM` | int | required | Embedding dimension (e.g., 1536 for OpenAI ada-002, 3072 for text-embedding-3-large) |
 | `DISTANCE_METRIC` | string | `COSINE` | `COSINE`, `L2`, or `IP` (inner product) |
@@ -8122,7 +8174,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### Vector Index Parameters (FLAT — for small datasets)
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `TYPE` | string | `FLOAT32` | Vector data type |
 | `DIM` | int | required | Embedding dimension |
 | `DISTANCE_METRIC` | string | `COSINE` | Distance metric |
@@ -8131,7 +8183,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ### LangCache Threshold Guide
 
 | Use Case | Recommended Threshold | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | Customer support FAQs | 0.90 | High repetition; loose match acceptable |
 | Factual Q&A | 0.97 | Strict — wrong cached answer is worse than LLM call |
 | Product descriptions | 0.92 | Moderate; similar products get similar answers |
@@ -8142,6 +8194,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ## 10. Best Practices
 
 ### Memory Design
+
 - ✅ Use session memory for within-task state (tool results, intermediate reasoning)
 - ✅ Use long-term memory for user profile, preferences, historical summaries
 - ✅ Set TTL on session memory to auto-expire (e.g., 1–24 hours)
@@ -8149,20 +8202,23 @@ redis-cli FT._LIST  # → shows available search indexes
 - ❌ Don't use a single memory namespace across all users — always scope to user/session ID
 
 ### Vector Search
-- ✅ Use HNSW for production (>10k vectors) — much faster query than FLAT
+
+- ✅ Use HNSW for production (&gt;10k vectors) — much faster query than FLAT
 - ✅ Add metadata filters alongside vector search to narrow results (e.g., `@category:{finance}`)
 - ✅ Pre-allocate `INITIAL_CAP` to dataset size to avoid index rebuilds
 - ❌ Don't store raw text and embeddings in separate databases — co-locate in Redis for single-hop retrieval
 - ❌ Don't use COSINE distance for inner-product-optimized models (e.g., OpenAI text-embedding-3 models work best with `IP`)
 
 ### Semantic Caching
+
 - ✅ Cache at the semantic layer, not the exact string layer
 - ✅ Tune similarity threshold per use case — stricter for factual, looser for general
-- ✅ Monitor cache hit rate in production — target >40% for support/FAQ workloads
+- ✅ Monitor cache hit rate in production — target &gt;40% for support/FAQ workloads
 - ❌ Don't cache personalized or time-sensitive responses (e.g., "what's my account balance?")
 - ❌ Don't set cache TTL too long for fast-changing domains (e.g., pricing, news)
 
 ### Latency
+
 - ✅ Design for sub-millisecond from the start — latency compounds in multi-agent pipelines
 - ✅ Use Redis co-located with compute (same VPC/region) — eliminates cross-region round trips
 - ✅ Pipeline Redis commands in batches where possible
@@ -8198,7 +8254,7 @@ redis-cli FT._LIST  # → shows available search indexes
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Redis for AI Agents (Video) | [YouTube](https://www.youtube.com/watch?v=qhsVMiBjxM0) | Video |
 | Redis AI Agents Infrastructure Guide | [redis.io/guides/ai-agents-infrastructure](https://redis.io/guides/ai-agents-infrastructure/) | Guide |
 | Redis for AI and Search Docs | [redis.io/docs/latest/develop/ai](https://redis.io/docs/latest/develop/ai/) | Official Docs |
@@ -8216,34 +8272,29 @@ redis-cli FT._LIST  # → shows available search indexes
 
 *Last Updated: July 2026 | Source: Redis — Redis for AI Agents*
 
-
 ---
 
-<a id="document-010"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Agentic-AI-Complete-Course-2.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Complete Agentic AI — Agents, RAG, Embeddings, Architectures, Frameworks, VectorDB & Memory
 
-> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)
-> **Channel/Event:** Free YouTube Course
-> **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures
-> **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
+> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)**Channel/Event:** Free YouTube Course **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -8261,7 +8312,7 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ### Why Plain LLMs Are Not Enough
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | Knowledge cutoff — LLM trained data is static | Hallucinations on recent or private data |
 | No tool use — LLM can't query databases or APIs | Cannot act on the real world |
 | Stateless — no memory across sessions | Users must re-explain context every turn |
@@ -8275,24 +8326,31 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ## 3. Core Concepts
 
 ### AI Agent
+
 An autonomous system built on an LLM that perceives inputs, reasons about what to do next, takes actions via tools, observes results, and loops until the goal is achieved. The LLM acts as the "brain" while tools, memory, and planning scaffolding form the rest of the system.
 
 ### RAG (Retrieval-Augmented Generation)
+
 A pattern that grounds LLM responses in external knowledge by retrieving relevant documents at query time and injecting them into the prompt context. Solves hallucination and knowledge-cutoff problems without retraining the model.
 
 ### Embeddings
+
 Dense numerical vector representations of text that capture semantic meaning. Similar texts produce similar vectors. Used for semantic search: embed a query, find nearest vectors in a database, retrieve their source documents.
 
 ### Vector Database
+
 A specialized database that stores and indexes embedding vectors, enabling fast Approximate Nearest Neighbor (ANN) search at scale. Core infrastructure for RAG and agent long-term memory.
 
 ### Agent Memory
+
 The mechanism by which agents retain information across steps or sessions:
+
 - **Short-term (in-context):** Conversation history within the current context window
 - **Working memory:** Intermediate reasoning and scratchpad within a single agent run
 - **Long-term (external):** VectorDB-backed semantic memory persisted across sessions
 
 ### Agentic Framework
+
 Libraries that provide scaffolding for building agents: tool routing, chain orchestration, multi-agent communication, state management, and observability. Examples: LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex.
 
 ---
@@ -8363,7 +8421,7 @@ flowchart TD
 ## 5. Key Components
 
 | Component | Technology Options | Role |
-|---|---|---|
+| --- | --- | --- |
 | **LLM Brain** | GPT-4o, Claude 3.5, Gemini 1.5, Llama 3 | Reasoning, planning, generating responses |
 | **Embedding Model** | text-embedding-3-large, ada-002, BGE, E5 | Convert text to dense vectors for search |
 | **Vector Database** | FAISS, Chroma, Pinecone, Weaviate, Milvus, Qdrant | Store & search embeddings at scale |
@@ -8376,7 +8434,7 @@ flowchart TD
 ### Embedding Models
 
 | Model | Provider | Dimensions | Best For |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `text-embedding-3-large` | OpenAI | 3072 | Highest accuracy, production RAG |
 | `text-embedding-3-small` | OpenAI | 1536 | Cost-efficient, good accuracy |
 | `text-embedding-ada-002` | OpenAI | 1536 | Legacy, widely used |
@@ -8386,7 +8444,7 @@ flowchart TD
 ### Vector Databases
 
 | DB | Deployment | Strengths |
-|---|---|---|
+| --- | --- | --- |
 | **FAISS** | Local / in-memory | Fastest for prototyping, Meta-developed |
 | **ChromaDB** | Local / server | Easy setup, Python-native, persistent |
 | **Pinecone** | Managed cloud | Serverless, production-grade, managed index |
@@ -8397,7 +8455,7 @@ flowchart TD
 ### Agent Frameworks
 
 | Framework | Paradigm | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **LangChain** | Chain/LCEL + Agents | General-purpose, huge ecosystem |
 | **LangGraph** | Graph-based stateful | Multi-agent workflows, loops, human-in-loop |
 | **CrewAI** | Role-based crews | Structured teams of specialized agents |
@@ -8462,6 +8520,7 @@ sequenceDiagram
 ```
 
 **ReAct Loop Steps:**
+
 1. **Thought** — LLM reasons about what information or action is needed
 2. **Action** — LLM selects a tool and generates arguments
 3. **Observation** — Tool executes and returns result to the LLM
@@ -8498,7 +8557,7 @@ flowchart TD
 ## 7. Comparison Table
 
 | Dimension | Traditional LLM Call | Agentic AI System |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge** | Static training data, cutoff date | Dynamic — retrieves real-time external docs |
 | **Actions** | Text output only | Executes tools: search, code, APIs, DB |
 | **Steps** | Single prompt → single response | Multi-step loops with self-correction |
@@ -8511,7 +8570,7 @@ flowchart TD
 ### RAG vs Fine-Tuning
 
 | Dimension | RAG | Fine-Tuning |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge update** | Instant — update vector store | Slow — retrain model |
 | **Cost** | Low inference cost | High training cost |
 | **Hallucination** | Grounded in retrieved docs | Still hallucinates outside training scope |
@@ -8736,7 +8795,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Chunking Parameters
 
 | Parameter | Type | Typical Value | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `chunk_size` | int | 500–1500 | Max characters per chunk |
 | `chunk_overlap` | int | 50–200 | Overlap between consecutive chunks to preserve context |
 | `separators` | list | `["\n\n", "\n", " "]` | Priority order for split points |
@@ -8744,7 +8803,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Retriever Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `k` | int | 4 | Number of top documents to retrieve |
 | `score_threshold` | float | 0.7 | Minimum similarity score to include a result |
 | `search_type` | str | `"similarity"` | `"similarity"`, `"mmr"`, `"similarity_score_threshold"` |
@@ -8753,7 +8812,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Agent Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `max_iterations` | int | 10 | Max ReAct loop iterations before stopping |
 | `max_execution_time` | float | None | Timeout in seconds for agent execution |
 | `early_stopping_method` | str | `"force"` | `"force"` or `"generate"` — how to stop at limit |
@@ -8778,7 +8837,7 @@ pip install langsmith          # LangChain tracing + eval
 - ✅ Set `max_iterations` — unbounded agents will loop forever on ambiguous tasks
 - ✅ Use `verbose=True` during development to see the full Thought/Action/Observation trace
 - ✅ Add a human-in-the-loop checkpoint before irreversible actions (send email, delete record)
-- ❌ Don't give agents too many tools (>10) — LLM struggles to choose correctly
+- ❌ Don't give agents too many tools (&gt;10) — LLM struggles to choose correctly
 - ❌ Don't let agents call external APIs without input validation — prompt injection is a real risk
 
 ### Embeddings & VectorDB
@@ -8838,7 +8897,7 @@ pip install langsmith          # LangChain tracing + eval
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Complete Agentic AI Course | [YouTube](https://www.youtube.com/watch?v=Pn95eOlw5qk) | Video Course |
 | LangChain Documentation | [docs.langchain.com](https://docs.langchain.com) | Official Docs |
 | LangGraph Docs | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/) | Official Docs |
@@ -8853,34 +8912,29 @@ pip install langsmith          # LangChain tracing + eval
 
 *Last Updated: June 2026 | Source: YouTube — Complete Agentic AI Course (Pn95eOlw5qk)*
 
-
 ---
 
-<a id="document-011"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Agentic-AI-Complete-Course.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Complete Agentic AI — Agents, RAG, Embeddings, Architectures, Frameworks, VectorDB & Memory
 
-> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)
-> **Channel/Event:** Free YouTube Course
-> **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures
-> **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
+> **Source:** [YouTube — Complete Agentic AI Course](https://www.youtube.com/watch?v=Pn95eOlw5qk)**Channel/Event:** Free YouTube Course **Topic:** Agentic AI, RAG, Embeddings, Vector Databases, LangChain, LangGraph, CrewAI, AutoGen, Memory, AI Architectures **Key Claim:** A single course covering the complete Agentic AI stack — from embeddings and VectorDBs to multi-agent orchestration frameworks
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture](#4-architecture)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Configuration Reference](#9-configuration-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture](#4-architecture)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Configuration Reference](#9-configuration-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -8898,7 +8952,7 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ### Why Plain LLMs Are Not Enough
 
 | Problem | Impact |
-|---|---|
+| --- | --- |
 | Knowledge cutoff — LLM trained data is static | Hallucinations on recent or private data |
 | No tool use — LLM can't query databases or APIs | Cannot act on the real world |
 | Stateless — no memory across sessions | Users must re-explain context every turn |
@@ -8912,24 +8966,31 @@ Agentic AI represents the shift from single-shot LLM calls to autonomous systems
 ## 3. Core Concepts
 
 ### AI Agent
+
 An autonomous system built on an LLM that perceives inputs, reasons about what to do next, takes actions via tools, observes results, and loops until the goal is achieved. The LLM acts as the "brain" while tools, memory, and planning scaffolding form the rest of the system.
 
 ### RAG (Retrieval-Augmented Generation)
+
 A pattern that grounds LLM responses in external knowledge by retrieving relevant documents at query time and injecting them into the prompt context. Solves hallucination and knowledge-cutoff problems without retraining the model.
 
 ### Embeddings
+
 Dense numerical vector representations of text that capture semantic meaning. Similar texts produce similar vectors. Used for semantic search: embed a query, find nearest vectors in a database, retrieve their source documents.
 
 ### Vector Database
+
 A specialized database that stores and indexes embedding vectors, enabling fast Approximate Nearest Neighbor (ANN) search at scale. Core infrastructure for RAG and agent long-term memory.
 
 ### Agent Memory
+
 The mechanism by which agents retain information across steps or sessions:
+
 - **Short-term (in-context):** Conversation history within the current context window
 - **Working memory:** Intermediate reasoning and scratchpad within a single agent run
 - **Long-term (external):** VectorDB-backed semantic memory persisted across sessions
 
 ### Agentic Framework
+
 Libraries that provide scaffolding for building agents: tool routing, chain orchestration, multi-agent communication, state management, and observability. Examples: LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex.
 
 ---
@@ -9000,7 +9061,7 @@ flowchart TD
 ## 5. Key Components
 
 | Component | Technology Options | Role |
-|---|---|---|
+| --- | --- | --- |
 | **LLM Brain** | GPT-4o, Claude 3.5, Gemini 1.5, Llama 3 | Reasoning, planning, generating responses |
 | **Embedding Model** | text-embedding-3-large, ada-002, BGE, E5 | Convert text to dense vectors for search |
 | **Vector Database** | FAISS, Chroma, Pinecone, Weaviate, Milvus, Qdrant | Store & search embeddings at scale |
@@ -9013,7 +9074,7 @@ flowchart TD
 ### Embedding Models
 
 | Model | Provider | Dimensions | Best For |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `text-embedding-3-large` | OpenAI | 3072 | Highest accuracy, production RAG |
 | `text-embedding-3-small` | OpenAI | 1536 | Cost-efficient, good accuracy |
 | `text-embedding-ada-002` | OpenAI | 1536 | Legacy, widely used |
@@ -9023,7 +9084,7 @@ flowchart TD
 ### Vector Databases
 
 | DB | Deployment | Strengths |
-|---|---|---|
+| --- | --- | --- |
 | **FAISS** | Local / in-memory | Fastest for prototyping, Meta-developed |
 | **ChromaDB** | Local / server | Easy setup, Python-native, persistent |
 | **Pinecone** | Managed cloud | Serverless, production-grade, managed index |
@@ -9034,7 +9095,7 @@ flowchart TD
 ### Agent Frameworks
 
 | Framework | Paradigm | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **LangChain** | Chain/LCEL + Agents | General-purpose, huge ecosystem |
 | **LangGraph** | Graph-based stateful | Multi-agent workflows, loops, human-in-loop |
 | **CrewAI** | Role-based crews | Structured teams of specialized agents |
@@ -9099,6 +9160,7 @@ sequenceDiagram
 ```
 
 **ReAct Loop Steps:**
+
 1. **Thought** — LLM reasons about what information or action is needed
 2. **Action** — LLM selects a tool and generates arguments
 3. **Observation** — Tool executes and returns result to the LLM
@@ -9135,7 +9197,7 @@ flowchart TD
 ## 7. Comparison Table
 
 | Dimension | Traditional LLM Call | Agentic AI System |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge** | Static training data, cutoff date | Dynamic — retrieves real-time external docs |
 | **Actions** | Text output only | Executes tools: search, code, APIs, DB |
 | **Steps** | Single prompt → single response | Multi-step loops with self-correction |
@@ -9148,7 +9210,7 @@ flowchart TD
 ### RAG vs Fine-Tuning
 
 | Dimension | RAG | Fine-Tuning |
-|---|---|---|
+| --- | --- | --- |
 | **Knowledge update** | Instant — update vector store | Slow — retrain model |
 | **Cost** | Low inference cost | High training cost |
 | **Hallucination** | Grounded in retrieved docs | Still hallucinates outside training scope |
@@ -9373,7 +9435,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Chunking Parameters
 
 | Parameter | Type | Typical Value | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `chunk_size` | int | 500–1500 | Max characters per chunk |
 | `chunk_overlap` | int | 50–200 | Overlap between consecutive chunks to preserve context |
 | `separators` | list | `["\n\n", "\n", " "]` | Priority order for split points |
@@ -9381,7 +9443,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Retriever Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `k` | int | 4 | Number of top documents to retrieve |
 | `score_threshold` | float | 0.7 | Minimum similarity score to include a result |
 | `search_type` | str | `"similarity"` | `"similarity"`, `"mmr"`, `"similarity_score_threshold"` |
@@ -9390,7 +9452,7 @@ pip install langsmith          # LangChain tracing + eval
 ### Agent Parameters
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `max_iterations` | int | 10 | Max ReAct loop iterations before stopping |
 | `max_execution_time` | float | None | Timeout in seconds for agent execution |
 | `early_stopping_method` | str | `"force"` | `"force"` or `"generate"` — how to stop at limit |
@@ -9415,7 +9477,7 @@ pip install langsmith          # LangChain tracing + eval
 - ✅ Set `max_iterations` — unbounded agents will loop forever on ambiguous tasks
 - ✅ Use `verbose=True` during development to see the full Thought/Action/Observation trace
 - ✅ Add a human-in-the-loop checkpoint before irreversible actions (send email, delete record)
-- ❌ Don't give agents too many tools (>10) — LLM struggles to choose correctly
+- ❌ Don't give agents too many tools (&gt;10) — LLM struggles to choose correctly
 - ❌ Don't let agents call external APIs without input validation — prompt injection is a real risk
 
 ### Embeddings & VectorDB
@@ -9475,7 +9537,7 @@ pip install langsmith          # LangChain tracing + eval
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Complete Agentic AI Course | [YouTube](https://www.youtube.com/watch?v=Pn95eOlw5qk) | Video Course |
 | LangChain Documentation | [docs.langchain.com](https://docs.langchain.com) | Official Docs |
 | LangGraph Docs | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/) | Official Docs |
@@ -9490,34 +9552,29 @@ pip install langsmith          # LangChain tracing + eval
 
 *Last Updated: June 2026 | Source: YouTube — Complete Agentic AI Course (Pn95eOlw5qk)*
 
-
 ---
 
-<a id="document-012"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Azure-AI-Agent-Service-AutoGen-Semantic-Kernel-Multi-Agent.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Azure AI Agent Service with AutoGen & Semantic Kernel — Multi-Agent Solution
 
-> **Source:** [Microsoft Tech Community — Educator Developer Blog](https://techcommunity.microsoft.com/blog/educatordeveloperblog/using-azure-ai-agent-service-with-autogen--semantic-kernel-to-build-a-multi-agen/4363121)
-> **Published:** January 7, 2025 (Updated)
-> **Topic:** Azure AI Agent Service, AutoGen, Semantic Kernel, Multi-Agent Orchestration
-> **Key Claim:** Enterprises can orchestrate multiple Azure AI Agents using AutoGen or Semantic Kernel to automate complex multi-step workflows end-to-end.
+> **Source:** [Microsoft Tech Community — Educator Developer Blog](https://techcommunity.microsoft.com/blog/educatordeveloperblog/using-azure-ai-agent-service-with-autogen--semantic-kernel-to-build-a-multi-agen/4363121)**Published:** January 7, 2025 (Updated) **Topic:** Azure AI Agent Service, AutoGen, Semantic Kernel, Multi-Agent Orchestration **Key Claim:** Enterprises can orchestrate multiple Azure AI Agents using AutoGen or Semantic Kernel to automate complex multi-step workflows end-to-end.
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [What is Azure AI Agent Service?](#2-what-is-azure-ai-agent-service)
-3. [Azure AI Agent Service vs Azure OpenAI Assistants API](#3-azure-ai-agent-service-vs-azure-openai-assistants-api)
-4. [Azure AI Foundry — The Platform](#4-azure-ai-foundry--the-platform)
-5. [Getting Started — SDK Setup](#5-getting-started--sdk-setup)
-6. [Use Case: Blog Writing Multi-Agent System](#6-use-case-blog-writing-multi-agent-system)
-7. [Single Agent Definitions](#7-single-agent-definitions)
-8. [Multi-Agent Orchestration with AutoGen](#8-multi-agent-orchestration-with-autogen)
-9. [Multi-Agent Orchestration with Semantic Kernel](#9-multi-agent-orchestration-with-semantic-kernel)
+ 1. [Overview](#1-overview)
+ 2. [What is Azure AI Agent Service?](#2-what-is-azure-ai-agent-service)
+ 3. [Azure AI Agent Service vs Azure OpenAI Assistants API](#3-azure-ai-agent-service-vs-azure-openai-assistants-api)
+ 4. [Azure AI Foundry — The Platform](#4-azure-ai-foundry--the-platform)
+ 5. [Getting Started — SDK Setup](#5-getting-started--sdk-setup)
+ 6. [Use Case: Blog Writing Multi-Agent System](#6-use-case-blog-writing-multi-agent-system)
+ 7. [Single Agent Definitions](#7-single-agent-definitions)
+ 8. [Multi-Agent Orchestration with AutoGen](#8-multi-agent-orchestration-with-autogen)
+ 9. [Multi-Agent Orchestration with Semantic Kernel](#9-multi-agent-orchestration-with-semantic-kernel)
 10. [AutoGen vs Semantic Kernel — Comparison](#10-autogen-vs-semantic-kernel--comparison)
 11. [Agent Tools Deep Dive](#11-agent-tools-deep-dive)
 12. [Architecture Diagrams](#12-architecture-diagrams)
@@ -9553,7 +9610,7 @@ Azure AI Agent Service is a **fully managed, serverless agent runtime** hosted w
 ### Core Concepts
 
 | Concept | Description |
-|---|---|
+| --- | --- |
 | **Agent** | A configured AI entity with a model, instructions, and tools attached |
 | **Thread** | A persistent conversation session that stores message history server-side |
 | **Message** | A single turn in a thread (user message or assistant response) |
@@ -9581,7 +9638,7 @@ Azure AI Agent Service is a **fully managed, serverless agent runtime** hosted w
 Both services use the same conceptual model (Agents, Threads, Runs, Tools), but they differ in critical enterprise dimensions:
 
 | Dimension | Azure OpenAI Assistants API | Azure AI Agent Service |
-|---|---|---|
+| --- | --- | --- |
 | **LLM Models** | OpenAI models only (GPT-4o, GPT-4 Turbo) | GPT-4o + Llama 3.1-70B, Mistral-large, Cohere R+ |
 | **Data Storage** | Stored in OpenAI's infrastructure | Stored in your Azure Storage Account |
 | **Enterprise Connectors** | Limited (code interpreter, file search) | Bing, SharePoint, Microsoft Fabric, Azure AI Search |
@@ -9642,7 +9699,7 @@ flowchart TD
 ### Supported Models in Azure AI Foundry Model Catalog
 
 | Model | Provider | Use Case |
-|---|---|---|
+| --- | --- | --- |
 | GPT-4o | OpenAI | General purpose, multimodal |
 | GPT-4 Turbo | OpenAI | Long context, complex reasoning |
 | Llama 3.1-70B-Instruct | Meta | Open source, cost-effective |
@@ -9674,6 +9731,7 @@ https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.github
 ```
 
 This template provisions:
+
 - Azure AI Hub
 - Azure AI Project
 - Azure Storage Account (for thread/file storage)
@@ -9708,8 +9766,7 @@ client = AIProjectClient.from_connection_string(
 
 ### Connection String
 
-Find your project connection string in Azure AI Foundry portal:
-`Settings → Project details → Connection string`
+Find your project connection string in Azure AI Foundry portal: `Settings → Project details → Connection string`
 
 Format: `<region>.api.azureml.ms;<subscription-id>;<resource-group>;<project-name>`
 
@@ -9746,6 +9803,7 @@ flowchart LR
 ### Why This Pattern?
 
 Each agent has a **single responsibility** (SRP applied to AI agents):
+
 - **Content Collection**: Specializes in web search/retrieval — doesn't write, just gathers
 - **Writer**: Specializes in synthesis/composition — doesn't search or save, just writes
 - **Save**: Specializes in persistence — doesn't write content, just handles I/O
@@ -9763,6 +9821,7 @@ This separation makes each agent easier to test, replace, and scale independentl
 **Tool used:** [Grounding with Bing](https://learn.microsoft.com/en-us/azure/ai-services/agents/how-to/tools/bing-grounding) — a built-in Azure AI Agent Service tool that connects the agent to real-time Bing search results.
 
 **How Grounding with Bing works:**
+
 1. Agent receives a topic/outline
 2. Agent service sends search query to Bing Search API (managed by Azure)
 3. Bing returns ranked web results with citations
@@ -9770,12 +9829,14 @@ This separation makes each agent easier to test, replace, and scale independentl
 5. Response includes source citations for verification
 
 **Why Grounding with Bing vs raw Bing API?**
+
 - No API key management — connection managed by Azure AI Agent Service
 - Citations automatically included in response
 - Search results are grounded to the model's response (reduces hallucination)
 - Respects Bing's SafeSearch and content policies
 
 **Sample notebooks:**
+
 - Python: `github.com/kinfey/MultiAIAgent/blob/main/03.AzureAIAgentWithAutoGen01.ipynb`
 - C#: `github.com/kinfey/MultiAIAgent/blob/main/08.AzureAIAgentWithSK01.ipynb`
 
@@ -9809,6 +9870,7 @@ content_agent = client.agents.create_agent(
 **Tool used:** LLM capabilities only — no external tools needed. The Writer Agent's value is in its **instruction tuning** and **prompt engineering**.
 
 **Key design decisions for the Writer Agent:**
+
 - Receives structured research as input (from Content Collection Agent output)
 - Has strong writing-style instructions (tone, structure, length)
 - Outputs Markdown-formatted content for easy storage and rendering
@@ -9840,6 +9902,7 @@ writer_agent = client.agents.create_agent(
 **Tool used:** [Code Interpreter](https://learn.microsoft.com/en-us/azure/ai-services/agents/how-to/tools/code-interpreter) — the agent executes Python code in a sandboxed environment to write files.
 
 **How Code Interpreter works:**
+
 1. Agent generates Python code to perform the file operation
 2. Code runs in a secure, sandboxed container managed by Azure
 3. Output files are stored as agent artifacts (accessible via the Files API)
@@ -9848,6 +9911,7 @@ writer_agent = client.agents.create_agent(
 **Important:** Code Interpreter files are stored within the agent's session context. The client application must explicitly download them using the Files API to persist them outside the agent service.
 
 **Sample notebooks:**
+
 - Python: `github.com/kinfey/MultiAIAgent/blob/main/01.AzureAIAgentCode.ipynb`
 - C#: `github.com/kinfey/MultiAIAgent/blob/main/05.AzureAIAgentCodedotNET.ipynb`
 
@@ -9880,6 +9944,7 @@ save_agent = client.agents.create_agent(
 [AutoGen](https://microsoft.github.io/autogen/dev/) is Microsoft's open-source framework for building **multi-agent conversational systems**. It enables multiple agents to collaborate through structured conversations, with a human-in-the-loop optional at any step.
 
 AutoGen core concepts:
+
 - **ConversableAgent**: Base class — any agent that can send/receive messages
 - **AssistantAgent**: An AI-powered agent (backed by LLM)
 - **UserProxyAgent**: Represents a human or executes code on their behalf
@@ -9889,6 +9954,7 @@ AutoGen core concepts:
 ### How AutoGen Wraps Azure AI Agent Service
 
 AutoGen integrates with Azure AI Agent Service through **AzureAIAgent** — a specialized AutoGen agent class that wraps an Azure AI Agent Service agent. This allows:
+
 1. Each Azure AI Agent Service agent (with its tools) to become an AutoGen agent
 2. AutoGen's GroupChat to orchestrate the conversation between them
 3. Tool execution happening within Azure AI Agent Service (managed, secure)
@@ -9985,7 +10051,7 @@ asyncio.run(run_blog_pipeline("Azure AI Agent Service Multi-Agent Architecture")
 ### AutoGen Turn-Taking Strategies
 
 | Strategy | Class | When to Use |
-|---|---|---|
+| --- | --- | --- |
 | **Round Robin** | `RoundRobinGroupChat` | Sequential pipelines (A → B → C) |
 | **Selector** | `SelectorGroupChat` | LLM decides next speaker dynamically |
 | **Swarm** | `Swarm` | Each agent hands off to the next explicitly |
@@ -10002,6 +10068,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/04.AzureAIAgentW
 ### What is Semantic Kernel?
 
 [Semantic Kernel](https://github.com/microsoft/semantic-kernel) is Microsoft's open-source SDK for integrating LLMs into applications. It provides:
+
 - **Kernel**: The central orchestrator that manages plugins, services, and memory
 - **Plugin**: A collection of functions the AI can invoke (like tools, but organized)
 - **KernelFunction**: A single callable function (Python function or prompt template)
@@ -10011,6 +10078,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/04.AzureAIAgentW
 ### How Semantic Kernel Wraps Azure AI Agent Service
 
 Semantic Kernel uses **AzureAIAgent** (SK version) to wrap Azure AI Agent Service agents as SK agents. Orchestration is done via:
+
 - **KernelFunction / Plugin**: Azure AI Agent invocation exposed as an SK function
 - **AgentGroupChat**: SK's built-in group chat that manages agent turns
 - **SelectionStrategy**: Determines which agent speaks next (sequential, LLM-based, custom)
@@ -10116,7 +10184,7 @@ Full working example: `github.com/kinfey/MultiAIAgent/blob/main/09.AzureAIAgentW
 ## 10. AutoGen vs Semantic Kernel — Comparison
 
 | Dimension | AutoGen | Semantic Kernel |
-|---|---|---|
+| --- | --- | --- |
 | **Primary Focus** | Multi-agent conversations & coordination | LLM orchestration + plugin ecosystem |
 | **Learning Curve** | Moderate — agent-centric mental model | Steeper — kernel, plugins, planners, memory |
 | **Multi-Agent API** | `GroupChat`, `RoundRobin`, `Swarm`, `Magentic-One` | `AgentGroupChat` + selection/termination strategies |
@@ -10167,6 +10235,7 @@ sequenceDiagram
 ```
 
 **Setup:**
+
 1. Create a Bing Search resource in Azure
 2. Add the Bing connection in Azure AI Foundry (Settings → Connections)
 3. Reference the connection name when creating the agent
@@ -10528,7 +10597,7 @@ await foreach (var message in messages) {
 ## 16. Learning Resources
 
 | Resource | URL | Type |
-|---|---|---|
+| --- | --- | --- |
 | Azure AI Agent Service Quickstart | https://learn.microsoft.com/en-us/azure/ai-services/agents/quickstart | Official Docs |
 | Azure AI Agent Service Overview | https://learn.microsoft.com/en-us/azure/ai-services/agents/ | Official Docs |
 | Microsoft AutoGen Documentation | https://microsoft.github.io/autogen/dev/ | Official Docs |
@@ -10545,34 +10614,32 @@ await foreach (var message in messages) {
 
 *Last Updated: June 2026 | Source: Microsoft Tech Community — Educator Developer Blog*
 
-
 ---
 
-<a id="document-013"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Azure-AI-Foundry-Agents-Hands-On.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Build AI Agents Using Azure AI Foundry — Hands-On Tutorial
 
-> **Source:** [YouTube — Build AI Agents Using Azure AI Foundry | Azure AI Foundry Hands-On Tutorial | K21Academy](https://www.youtube.com/watch?v=iFKFfOQVxF8)  
-> **Channel:** K21Academy  
-> **Topic:** Azure AI Foundry Agent Service — concepts, architecture, and hands-on code  
-> **Related Certification:** AI-103: Design and Implement a Microsoft Azure AI Solution
+> **Source:** [YouTube — Build AI Agents Using Azure AI Foundry | Azure AI Foundry Hands-On Tutorial | K21Academy](https://www.youtube.com/watch?v=iFKFfOQVxF8)\
+****Channel:** K21Academy\
+****Topic:** Azure AI Foundry Agent Service — concepts, architecture, and hands-on code\
+****Related Certification:** AI-103: Design and Implement a Microsoft Azure AI Solution
 
 ---
 
 ## Table of Contents
 
-1. [What Is an AI Agent?](#1-what-is-an-ai-agent)
-2. [What Is Microsoft Foundry Agent Service?](#2-what-is-microsoft-foundry-agent-service)
-3. [Agent Types](#3-agent-types)
-4. [Core Components of an Agent](#4-core-components-of-an-agent)
-5. [Agent Service at a Glance](#5-agent-service-at-a-glance)
-6. [Tools Available to Agents](#6-tools-available-to-agents)
-7. [Agent Development Lifecycle](#7-agent-development-lifecycle)
-8. [Hands-On: Create an Agent via Portal](#8-hands-on-create-an-agent-via-portal)
-9. [Hands-On: Create an Agent via Python SDK](#9-hands-on-create-an-agent-via-python-sdk)
+ 1. [What Is an AI Agent?](#1-what-is-an-ai-agent)
+ 2. [What Is Microsoft Foundry Agent Service?](#2-what-is-microsoft-foundry-agent-service)
+ 3. [Agent Types](#3-agent-types)
+ 4. [Core Components of an Agent](#4-core-components-of-an-agent)
+ 5. [Agent Service at a Glance](#5-agent-service-at-a-glance)
+ 6. [Tools Available to Agents](#6-tools-available-to-agents)
+ 7. [Agent Development Lifecycle](#7-agent-development-lifecycle)
+ 8. [Hands-On: Create an Agent via Portal](#8-hands-on-create-an-agent-via-portal)
+ 9. [Hands-On: Create an Agent via Python SDK](#9-hands-on-create-an-agent-via-python-sdk)
 10. [Hands-On: Create an Agent via C# SDK](#10-hands-on-create-an-agent-via-c-sdk)
 11. [Hands-On: Create an Agent via TypeScript SDK](#11-hands-on-create-an-agent-via-typescript-sdk)
 12. [Hands-On: Create an Agent via REST API](#12-hands-on-create-an-agent-via-rest-api)
@@ -10590,6 +10657,7 @@ await foreach (var message in messages) {
 An **AI agent** is an AI application that uses a model from the Foundry model catalog to **reason about user requests and take autonomous actions** to fulfill them.
 
 Unlike a simple chatbot that only generates text, an agent can:
+
 - **Call tools** (web search, code execution, file access)
 - **Access external data** (SharePoint, Blob Storage, databases)
 - **Make decisions across multiple steps** to complete a task
@@ -10622,33 +10690,37 @@ flowchart LR
 ### Key Value Proposition
 
 | You Choose | What You Get |
-|---|---|
+| --- | --- |
 | **Prompt agents** | No code to maintain, no compute to pay for — Foundry runs it for you |
 | **Hosted agents** | Bring your own code/container; Foundry adds managed endpoint, scaling, identity, observability |
 | **Responses API only** | Call from existing code — get Foundry models and tools without migrating |
 
-> **Portal:** [ai.azure.com](https://ai.azure.com)  
-> **Endpoint format:** `https://<AIFoundryResourceName>.services.ai.azure.com/api/projects/<ProjectName>`
+> **Portal:** [ai.azure.com](https://ai.azure.com)\
+****Endpoint format:** `https://<AIFoundryResourceName>.services.ai.azure.com/api/projects/<ProjectName>`
 
 ---
 
 ## 3. Agent Types
 
 ### Prompt Agents
+
 Defined entirely through **configuration** — instructions, model selection, and tools. No application code to maintain.
 
 - Author in **Foundry portal** (portal-first) or via **SDK/REST** (code-first)
 - Foundry handles runtime, scaling, monitoring
 - Best for: fast start, internal tools, production agents without custom orchestration
 
-### Hosted Agents _(Preview)_
+### Hosted Agents *(Preview)*
+
 **Code-based agents** packaged as a container or zip of source code, run by Foundry with:
+
 - Managed endpoint + autoscaling
 - Dedicated Microsoft Entra identity per agent
 - Session-level state persistence
 - End-to-end observability
 
 Supported frameworks:
+
 - Agent Framework
 - LangGraph
 - OpenAI Agents SDK
@@ -10661,7 +10733,7 @@ Best for: agents that call into custom code; custom orchestration logic; multi-a
 ### Comparison
 
 | Dimension | Prompt Agents | Hosted Agents (Preview) |
-|---|---|---|
+| --- | --- | --- |
 | **Authoring** | Portal, SDK, or REST | Agent Framework, LangGraph, OpenAI SDK, custom code |
 | **Runtime code** | None — fully managed | Yes — your agent logic |
 | **Compute** | None — Foundry-managed | Container compute, Foundry-managed |
@@ -10677,7 +10749,7 @@ Best for: agents that call into custom code; custom orchestration logic; multi-a
 Every agent in Foundry Agent Service consists of:
 
 | Component | Description |
-|---|---|
+| --- | --- |
 | **Model** | A model from the Foundry catalog (GPT-4o, Llama, DeepSeek, etc.) providing reasoning |
 | **Instructions** | Natural language goals, constraints, behavior definition (the system prompt) |
 | **Tools** | Capabilities the agent can invoke — search, code interpreter, file access, custom APIs |
@@ -10690,7 +10762,7 @@ Every agent in Foundry Agent Service consists of:
 ## 5. Agent Service at a Glance
 
 | Component | What It Does |
-|---|---|
+| --- | --- |
 | **Responses API** | Single entry point for every agent type. Gives any framework access to Foundry models + platform tools |
 | **Agent Runtime** | Hosts and scales prompt agents and hosted agents. Manages conversations, tool calls, and lifecycle |
 | **Tools** | Built-in: web search, file search, memory, code interpreter, MCP servers, custom functions |
@@ -10733,7 +10805,7 @@ flowchart TD
 ### Tool Descriptions
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | **Web Search** | Search the internet for real-time information |
 | **File Search** | Search uploaded documents and files (PDFs, DOCX, etc.) |
 | **Code Interpreter** | Write and execute Python code, generate charts, do math |
@@ -10746,11 +10818,12 @@ flowchart TD
 ### MCP (Model Context Protocol) Support
 
 Foundry supports **remote MCP servers** directly from the **Add Tools** catalog in the portal. Supported authentication:
+
 - Key-based access
 - Microsoft Entra (managed identity or project identity)
 - OAuth identity passthrough (On-Behalf-Of)
 
-### Toolbox _(Preview)_
+### Toolbox *(Preview)*
 
 **Toolbox** lets you define a curated set of tools once, manage them centrally, and expose them through a single MCP-compatible endpoint. Supports versioning — create, test, and promote new versions without breaking existing agents.
 
@@ -10778,7 +10851,7 @@ flowchart LR
 ```
 
 | Stage | What Happens |
-|---|---|
+| --- | --- |
 | **Create** | Define a prompt agent in portal or SDK; or write a hosted agent calling the Responses API |
 | **Test** | Chat with your agent in the agents playground or run locally |
 | **Trace** | Inspect every model call, tool invocation, and decision with agent tracing |
@@ -10792,6 +10865,7 @@ flowchart LR
 ## 8. Hands-On: Create an Agent via Portal
 
 ### Prerequisites
+
 - Azure subscription ([create free](https://azure.microsoft.com/pricing/purchase-options/azure-account))
 - **Foundry Account Owner** role at subscription scope (to create projects)
 - **Foundry User** role at project scope (to create agents)
@@ -10799,12 +10873,17 @@ flowchart LR
 ### Steps
 
 1. Navigate to [ai.azure.com](https://ai.azure.com)
+
 2. Click **Create an agent** on the home page
+
 3. Enter a project name → optionally configure **Advanced options**
+
 4. Click **Create** and wait for resources to provision:
+
    - A Foundry account + project are created
    - `gpt-4o` model is auto-deployed
    - A default agent is created
+
 5. You land in the **Agent Playground** — give your agent instructions:
 
    ```
@@ -10813,7 +10892,7 @@ flowchart LR
 
 6. Start chatting with your agent immediately
 
-> **Tip:** To find models, go to **Models + Endpoints** in the left navigation. The endpoint string is under **Libraries > Foundry** in the project overview.
+> **Tip:** To find models, go to **Models + Endpoints** in the left navigation. The endpoint string is under **Libraries &gt; Foundry** in the project overview.
 
 ---
 
@@ -11196,6 +11275,7 @@ flowchart TD
 ### Identity
 
 Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
+
 - Scoped access to resources and APIs without sharing credentials
 - Authentication to external MCP servers
 - OAuth On-Behalf-Of (OBO) passthrough when configured
@@ -11208,7 +11288,7 @@ Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
 ### RBAC Roles
 
 | Role | Scope | Capabilities |
-|---|---|---|
+| --- | --- | --- |
 | **Foundry Account Owner** | Subscription | Create accounts and projects |
 | **Foundry Owner** | Project | Full control of project resources |
 | **Foundry User** | Project | Create and invoke agents (`agents/*/read`, `agents/*/action`, `agents/*/delete`) |
@@ -11219,6 +11299,7 @@ Each hosted agent gets a **dedicated Microsoft Entra identity**, enabling:
 ### Content Safety
 
 Integrated **content filters** help:
+
 - Mitigate prompt injection risks (including cross-prompt injection attacks / XPIA)
 - Prevent unsafe outputs
 - Enforce responsible AI policies
@@ -11265,7 +11346,7 @@ flowchart TD
 ### Publishing Channels
 
 | Channel | Protocol |
-|---|---|
+| --- | --- |
 | **Microsoft 365 Copilot & Teams** | OpenResponses + Activity Protocols |
 | **Custom Apps** | Invocations protocol |
 | **Agent-to-Agent (A2A)** | A2A Protocol (Preview) |
@@ -11274,6 +11355,7 @@ flowchart TD
 ### Bring Your Own Resources
 
 You can use your own Azure resources for compliance:
+
 - Azure Blob Storage (files)
 - Azure AI Search (knowledge)
 - Azure Cosmos DB (conversation state)
@@ -11307,7 +11389,7 @@ You can use your own Azure resources for compliance:
 ## 18. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Foundry Agent Service Overview | [learn.microsoft.com/azure/ai-foundry/agents/overview](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview) | Official Docs |
 | Quickstart — Create an Agent | [learn.microsoft.com/azure/ai-foundry/agents/quickstart](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/quickstart) | Tutorial |
 | Develop AI Agents on Azure (Learning Path) | [learn.microsoft.com/training/paths/develop-ai-agents-azure](https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/) | Microsoft Learn |
@@ -11322,33 +11404,29 @@ You can use your own Azure resources for compliance:
 
 *Last Updated: June 2026 | Source: K21Academy — Build AI Agents Using Azure AI Foundry Hands-On Tutorial*
 
-
 ---
 
-<a id="document-014"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Microsoft-Agent-Framework-Complete-Guide.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Microsoft Agent Framework — Open-Source Engine for Agentic AI
 
-> **Sources:** [Microsoft Foundry Blog — Introducing Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/)
-> **Authors:** Takuto Higuchi, Shawn Henry, Elijah Straight
-> **Last Updated:** June 2026
+> **Sources:** [Microsoft Foundry Blog — Introducing Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/)**Authors:** Takuto Higuchi, Shawn Henry, Elijah Straight **Last Updated:** June 2026
 
 ---
 
 ## Table of Contents
 
-1. [What is Microsoft Agent Framework?](#1-what-is-microsoft-agent-framework)
-2. [Core Architecture — Four Pillars](#2-core-architecture--four-pillars)
-3. [Key Components and Services](#3-key-components-and-services)
-4. [How It Works — Technical Deep Dive](#4-how-it-works--technical-deep-dive)
-5. [Orchestration Patterns](#5-orchestration-patterns)
-6. [Classic vs New — SK & AutoGen vs Agent Framework](#6-classic-vs-new--sk--autogen-vs-agent-framework)
-7. [Migration Paths](#7-migration-paths)
-8. [Security and Governance](#8-security-and-governance)
-9. [Getting Started](#9-getting-started)
+ 1. [What is Microsoft Agent Framework?](#1-what-is-microsoft-agent-framework)
+ 2. [Core Architecture — Four Pillars](#2-core-architecture--four-pillars)
+ 3. [Key Components and Services](#3-key-components-and-services)
+ 4. [How It Works — Technical Deep Dive](#4-how-it-works--technical-deep-dive)
+ 5. [Orchestration Patterns](#5-orchestration-patterns)
+ 6. [Classic vs New — SK & AutoGen vs Agent Framework](#6-classic-vs-new--sk--autogen-vs-agent-framework)
+ 7. [Migration Paths](#7-migration-paths)
+ 8. [Security and Governance](#8-security-and-governance)
+ 9. [Getting Started](#9-getting-started)
 10. [Enterprise Adoption](#10-enterprise-adoption)
 11. [Interview Q&A Cheatsheet](#11-interview-qa-cheatsheet)
 
@@ -11359,6 +11437,7 @@ You can use your own Azure resources for compliance:
 Microsoft Agent Framework is a **unified open-source SDK and runtime** that consolidates capabilities from Semantic Kernel and AutoGen into a single, production-ready platform for building multi-agent AI systems. Announced in October 2025 by the Azure AI Foundry team, it bridges the gap between AI research prototyping and enterprise production deployment.
 
 The framework addresses three core pain points that previously blocked production adoption:
+
 - **API fragmentation** — incompatible interfaces across open-source agent frameworks
 - **Dev-to-cloud gap** — local prototypes did not map cleanly to cloud deployments
 - **Missing enterprise features** — observability, compliance, durability, and security were afterthoughts
@@ -11368,7 +11447,7 @@ Agent Framework is not a replacement for Semantic Kernel or AutoGen — both pro
 ### Key Value Propositions
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Unified SDK** | Combines SK enterprise connectors + AutoGen multi-agent research patterns |
 | **Protocol-first** | Native MCP, A2A, and OpenAPI support out of the box |
 | **Cloud-agnostic** | Deploy to containers, on-premises, Azure, AWS, or multi-cloud |
@@ -11456,18 +11535,21 @@ Supports five orchestration topologies, allowing developers to choose the right 
 ### Pillar 3: Extensible by Design
 
 **Built-in Connectors:**
+
 | Category | Services |
-|---|---|
+| --- | --- |
 | Microsoft | Azure AI Foundry, Microsoft Graph, Microsoft Fabric, SharePoint, Azure Logic Apps |
 | Third-party | Oracle, Amazon Bedrock, MongoDB, Elastic |
 | SaaS | Thousands via Azure Logic Apps connectors |
 
 **Memory Backends (Pluggable):**
+
 - **Vector stores:** Redis, Pinecone, Qdrant, Weaviate, Elasticsearch
 - **Relational:** PostgreSQL with pgvector extension
 - **Custom:** Implement `IMemoryStore` interface for any backend
 
 **Declarative Agent Specs:**
+
 ```yaml
 name: ResearchAgent
 description: Searches and summarizes technical documents
@@ -11495,7 +11577,7 @@ instructions: |
 ## 3. Key Components and Services
 
 | Component | Layer | Role |
-|---|---|---|
+| --- | --- | --- |
 | **Agent** | Core | Stateful unit with tools, memory, instructions, and an LLM backbone |
 | **Tool** | Core | Callable function — built-in (web search, code interpreter) or custom via MCP/OpenAPI |
 | **Workflow** | Orchestration | Graph-based multi-agent topology with typed edges and checkpointing |
@@ -11653,7 +11735,7 @@ flowchart TD
 ```
 
 | Pattern | When to Use | Latency | Complexity |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Sequential** | Dependent pipeline steps; audit trails | Highest | Low |
 | **Concurrent** | Independent parallel subtasks | Lowest | Medium |
 | **Group Chat** | Debate, peer review, consensus building | Medium | Medium |
@@ -11665,7 +11747,7 @@ flowchart TD
 ## 6. Classic vs New — SK & AutoGen vs Agent Framework
 
 | Dimension | Semantic Kernel (Classic) | AutoGen (Classic) | Agent Framework (New) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Primary Focus** | Enterprise SDK with connectors and plugins | Research-grade multi-agent orchestration | Unified: SK stability + AutoGen innovation |
 | **Interoperability** | Plugins, MCP (partial), OpenAPI | Limited tool integration, no A2A | Native MCP + A2A + OpenAPI, cloud-agnostic |
 | **Memory** | Multiple vector store connectors | In-memory buffer + optional external | Pluggable across all stores, persistent + adaptive |
@@ -11681,16 +11763,19 @@ flowchart TD
 | **Primary Investment** | Maintained, not primary | Maintained, not primary | Primary Microsoft investment focal point |
 
 **Use Agent Framework when:**
+
 - Building multi-agent systems targeting production Azure or multi-cloud
 - You need human-in-the-loop approvals, durable long-running agents, or CI/CD pipelines for agents
 - You want protocol-standard interoperability (MCP/A2A) with external ecosystems
 - Starting a new project — the unified SDK is the recommended path
 
 **Use Semantic Kernel directly when:**
+
 - You have deep existing SK codebase investment with heavy kernel/plugin patterns
 - Your use case is primarily .NET and uses SK-specific orchestration that isn't yet in Agent Framework
 
 **Use AutoGen directly when:**
+
 - Research-grade multi-agent experiments where production deployment is not the goal
 - You rely on specific AutoGen research features (debate patterns, emergent orchestration) not yet ported
 
@@ -11726,6 +11811,7 @@ result = await agent.run("query")
 ```
 
 **Migration checklist (SK → Agent Framework):**
+
 - `Kernel` → `Agent` (stateful, with built-in memory)
 - `KernelPlugin` → `Tool` (auto-schema via `@ai_function`)
 - `@kernel_function` → `@ai_function` decorator
@@ -11762,6 +11848,7 @@ result = await workflow.run("Analyze this data")
 ```
 
 **Migration checklist (AutoGen → Agent Framework):**
+
 - `AssistantAgent` → `ChatAgent` (multi-turn by default)
 - `FunctionTool` → `@ai_function` decorator with automatic schema inference
 - `GroupChat` / `GraphFlow` → `Workflow` abstraction with typed graph edges
@@ -11829,11 +11916,13 @@ flowchart TD
 ```
 
 ### Authentication & Identity
+
 - **Entra ID:** OAuth 2.0 / OIDC authentication for all agent endpoints and tool access
 - **Managed Identity:** Agents authenticate to Azure services without storing credentials — no secrets in config
 - **RBAC:** Fine-grained roles per agent definition, per tool, per memory store — principle of least privilege
 
 ### Network Security
+
 - **VNet Integration:** Deploy agents into private virtual networks with private endpoints for all Azure service calls
 - **No public exposure:** Agent-to-agent A2A messaging routes through private network fabric
 - **TLS 1.3:** All in-transit communication encrypted; no plaintext protocol support
@@ -11841,19 +11930,21 @@ flowchart TD
 ### AI Safety Controls
 
 | Control | Description |
-|---|---|
+| --- | --- |
 | **Azure AI Content Safety** | Scans both user inputs and agent outputs for harmful content, jailbreaks, and policy violations |
 | **Groundedness Check** | Validates agent responses against retrieved context to detect hallucinations before delivery |
 | **Prompt Shield** | Detects and blocks prompt injection attacks in user-provided tool inputs |
 | **Human-in-the-Loop** | Declarative approval gates — agent pauses, surfaces decision, waits for human confirmation |
 
 ### Data Security
+
 - **Customer-Managed Keys (CMK):** Memory stores and checkpoint storage support CMK via Azure Key Vault
 - **Audit logging:** Every tool call, agent decision, and A2A message is logged with full context for audit trails
 - **Data residency:** Deploy to specific Azure regions to satisfy data sovereignty requirements
 - **No training data leakage:** Agent memory and conversation history never used for model training
 
 ### Compliance
+
 - **OpenTelemetry traces:** Every agent reasoning step emits structured spans — supports full decision audit trail for regulated industries
 - **Azure Policy:** Enforce agent deployment guardrails (allowed regions, required tags, network restrictions) via policy-as-code
 - **CI/CD gate enforcement:** Automated compliance checks run in GitHub Actions / Azure DevOps before agent definitions deploy to production
@@ -12013,7 +12104,7 @@ af deploy --target aca --resource-group my-rg --env production
 ### Learning Resources
 
 | Type | Resource |
-|---|---|
+| --- | --- |
 | **SDK Docs** | aka.ms/AgentFramework/Docs |
 | **SDK Repo** | aka.ms/AgentFramework |
 | **Video** | AI Show — Microsoft Agent Framework deep dive |
@@ -12029,7 +12120,7 @@ af deploy --target aca --resource-group my-rg --env production
 Early production deployments as of October 2025:
 
 | Organization | Use Case | Agent Pattern |
-|---|---|---|
+| --- | --- | --- |
 | **KPMG** | Clara AI — automated audit testing and documentation | Sequential + HITL approval |
 | **Commerzbank** | Avatar-driven customer support | Handoff orchestration |
 | **BMW** | Real-time vehicle telemetry analysis at scale | Concurrent fan-out |
@@ -12046,65 +12137,71 @@ Early production deployments as of October 2025:
 ## 11. Interview Q&A Cheatsheet
 
 **Q: What is Microsoft Agent Framework and how does it differ from Semantic Kernel and AutoGen?**
+
 > Microsoft Agent Framework is a unified open-source SDK and runtime that consolidates Semantic Kernel's enterprise connector ecosystem with AutoGen's multi-agent orchestration research. The key differentiators are: (1) cloud-agnostic runtime — same binary runs locally and in production, (2) native MCP and A2A protocol support for cross-framework interoperability, (3) built-in production features like durable checkpointing, human-in-the-loop approvals, and CI/CD integration that were manual implementations in both predecessors. Both SK and AutoGen remain supported, but Agent Framework is now Microsoft's primary investment target.
 
 **Q: Explain the five orchestration patterns supported by Agent Framework.**
+
 > The five patterns are: (1) **Sequential** — agents execute in a fixed chain where each output feeds the next, ideal for audit-traced pipelines; (2) **Concurrent** — task is fanned out to multiple agents in parallel with an aggregator, minimizing latency for independent subtasks; (3) **Group Chat** — an LLM moderator facilitates multi-turn debate between specialist agents, useful for peer review or consensus; (4) **Handoff** — a triage agent routes the task to the appropriate specialist based on topic or capability; (5) **Dynamic Task Ledger** — an orchestrator generates and tracks a work queue dynamically, spawning tasks as they emerge — best for open-ended complex goals where scope is unknown upfront.
 
 **Q: How does Agent Framework achieve zero dev-to-production gap?**
+
 > The runtime binary is identical in local development and cloud deployment — the same container image runs on a developer's machine via Docker and in Azure Container Apps or any Kubernetes cluster. Observability also spans both environments: locally, OpenTelemetry traces emit to console or .NET Aspire dashboard; in production, the same traces flow to Azure Monitor or any OTel-compatible backend. Declarative YAML/JSON agent definitions are version-controlled files deployed via standard CI/CD pipelines, so there is no environment-specific rewrite or configuration drift.
 
 **Q: What protocols does Agent Framework use for agent interoperability, and why does this matter?**
+
 > Agent Framework natively implements MCP (Model Context Protocol) for dynamic tool discovery and invocation, and A2A (Agent-to-Agent) for cross-runtime agent messaging. MCP matters because agents can discover and call tools without hardcoded bindings — any MCP server (local or remote) becomes available automatically. A2A matters because it enables agents built on different frameworks or runtimes to collaborate via a standard structured message format, breaking vendor lock-in at the agent orchestration layer. OpenAPI-first integration means any REST API becomes an agent tool by importing its spec — zero wrapper code required.
 
 **Q: How does Agent Framework handle long-running agent durability?**
+
 > The framework includes a built-in checkpointing system that serializes agent state — including task ledger state, conversation history, tool call results, and memory references — to a durable storage backend (Azure Blob, Redis, or any pluggable store) at defined milestone points. If a long-running agent fails mid-execution due to an error, timeout, or infrastructure issue, it resumes from the last checkpoint rather than replaying from the beginning. Human-in-the-loop approval gates also leverage this mechanism — the agent checkpoints before a high-stakes decision, waits for human approval, and resumes only after confirmation.
 
 **Q: Describe the security model for enterprise Agent Framework deployments.**
+
 > The security model operates at four layers: (1) **Identity** — Entra ID for authentication, Managed Identity to eliminate credential storage, Azure RBAC per agent/tool/memory-store at the principal-of-least-privilege level; (2) **Network** — VNet integration with private endpoints routes all Azure service calls through private network fabric, no public internet exposure for agent-to-agent or agent-to-tool communication; (3) **AI Safety** — Azure AI Content Safety scans inputs and outputs, Groundedness Check detects hallucinations, Prompt Shield blocks injection attacks, and human-in-the-loop gates enforce human oversight for high-stakes decisions; (4) **Data** — Customer-Managed Keys for memory stores and checkpoint storage, full audit logging of every tool call and agent decision, and region-pinned deployment for data sovereignty compliance.
 
 **Q: How do you migrate from AutoGen's GroupChat to Agent Framework's Workflow?**
+
 > The conceptual mapping is: `AssistantAgent` → `ChatAgent` (which is multi-turn by default), `FunctionTool` → `@ai_function` decorator (which auto-infers JSON schema from Python type hints), `GroupChat` → `Workflow` with typed graph edges between agents, and multiple AutoGen message classes → unified `ChatMessage` type. The Workflow API adds capabilities AutoGen lacked: typed edges with conditions, checkpointing at each edge transition, and human-in-the-loop gates as first-class primitives. The event-driven paradigm of AutoGen's event bus becomes explicit, inspectable graph topology in Workflow.
 
 **Q: What observability does Agent Framework provide and how does it support regulated industries?**
+
 > Agent Framework auto-instruments every agent call, tool invocation, memory read/write, and A2A message with OpenTelemetry traces and spans — no manual instrumentation required. These traces emit to Azure Monitor, Grafana, Jaeger, or any OTel-compatible backend. For regulated industries, this provides a full, structured decision audit trail: every reasoning step is a traceable span with inputs, outputs, latency, and model metadata. Combined with Azure Policy enforcement (guardrails on allowed regions, required tags, network restrictions) and policy-as-code in CI/CD pipelines, the framework satisfies audit requirements for financial services (KPMG, Commerzbank), automotive (BMW), and enterprise IT (TCS, TeamViewer).
 
 ---
 
 *Sources: [Microsoft Foundry Blog — Introducing Microsoft Agent Framework](https://devblogs.microsoft.com/foundry/introducing-microsoft-agent-framework-the-open-source-engine-for-agentic-ai-apps/) + domain knowledge enrichment | Last Updated: June 2026*
 
-
 ---
 
-<a id="document-015"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Microsoft-Foundry-Agent-Guide.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Building Azure AI Agents in Microsoft Foundry Portal
 
-> **Source:** [YouTube — Build a Gift Tracker Agent in Microsoft Foundry (20 min)](https://www.youtube.com/watch?v=zKqyLB8qHeM)  
-> **Presenter:** Frankie — Microsoft Azure MVP  
-> **Extracted & Structured:** End-to-end walkthrough of the Microsoft Foundry portal, agent creation, file search, web search, memory, code interpreter, and deployment.
+> **Source:** [YouTube — Build a Gift Tracker Agent in Microsoft Foundry (20 min)](https://www.youtube.com/watch?v=zKqyLB8qHeM)\
+****Presenter:** Frankie — Microsoft Azure MVP\
+****Extracted & Structured:** End-to-end walkthrough of the Microsoft Foundry portal, agent creation, file search, web search, memory, code interpreter, and deployment.
 
 ---
 
 ## Table of Contents
 
-1. [What Is Microsoft Foundry Portal?](#1-what-is-microsoft-foundry-portal)
-2. [Foundry Portal Navigation Overview](#2-foundry-portal-navigation-overview)
-3. [Creating a New Project from Scratch](#3-creating-a-new-project-from-scratch)
-4. [The Gift Tracker Agent — Concept](#4-the-gift-tracker-agent--concept)
-5. [Agent Tools Overview](#5-agent-tools-overview)
-6. [Building the Agent — Step by Step](#6-building-the-agent--step-by-step)
-   - [Step 1 — System Prompt (Instructions)](#step-1--system-prompt-instructions)
-   - [Step 2 — File Search (Knowledge)](#step-2--file-search-knowledge)
-   - [Step 3 — Web Search Tool](#step-3--web-search-tool)
-   - [Step 4 — Code Interpreter](#step-4--code-interpreter)
-   - [Step 5 — Memory Store](#step-5--memory-store)
-7. [Testing the Agent](#7-testing-the-agent)
-8. [Operate Tab — Monitoring](#8-operate-tab--monitoring)
-9. [Docs Tab & Built-in AI Chatbot](#9-docs-tab--built-in-ai-chatbot)
+ 1. [What Is Microsoft Foundry Portal?](#1-what-is-microsoft-foundry-portal)
+ 2. [Foundry Portal Navigation Overview](#2-foundry-portal-navigation-overview)
+ 3. [Creating a New Project from Scratch](#3-creating-a-new-project-from-scratch)
+ 4. [The Gift Tracker Agent — Concept](#4-the-gift-tracker-agent--concept)
+ 5. [Agent Tools Overview](#5-agent-tools-overview)
+ 6. [Building the Agent — Step by Step](#6-building-the-agent--step-by-step)
+    - [Step 1 — System Prompt (Instructions)](#step-1--system-prompt-instructions)
+    - [Step 2 — File Search (Knowledge)](#step-2--file-search-knowledge)
+    - [Step 3 — Web Search Tool](#step-3--web-search-tool)
+    - [Step 4 — Code Interpreter](#step-4--code-interpreter)
+    - [Step 5 — Memory Store](#step-5--memory-store)
+ 7. [Testing the Agent](#7-testing-the-agent)
+ 8. [Operate Tab — Monitoring](#8-operate-tab--monitoring)
+ 9. [Docs Tab & Built-in AI Chatbot](#9-docs-tab--built-in-ai-chatbot)
 10. [Deployment Options](#10-deployment-options)
 11. [Architecture Diagram](#11-architecture-diagram)
 12. [Interview Quick Reference](#12-interview-quick-reference)
@@ -12130,6 +12227,7 @@ flowchart LR
 ```
 
 ### Key Characteristics
+
 - **Single hub** — discover models, build agents, monitor performance
 - **Project-based** — each project scopes its models, agents, and resources
 - **Backed by Azure** — all resources live in a linked Azure Resource Group
@@ -12170,7 +12268,7 @@ graph TB
 ```
 
 | Tab | Purpose |
-|---|---|
+| --- | --- |
 | **Build** | Create and configure agents, add tools, set instructions |
 | **Operate** | Monitor running agents, register existing agents, view metrics |
 | **Docs** | Access Microsoft Foundry documentation + ask the built-in AI chatbot |
@@ -12180,6 +12278,7 @@ graph TB
 ## 3. Creating a New Project from Scratch
 
 ### Prerequisites
+
 - An Azure subscription
 - A resource group (e.g., `rg-ais-eus2-demo-gift-tracker`)
 
@@ -12203,7 +12302,7 @@ flowchart LR
 When you create a new project, Microsoft Foundry **automatically deploys**:
 
 | Resource | Purpose |
-|---|---|
+| --- | --- |
 | **GPT-4.1** | Default LLM for your agents |
 | **text-embedding-3-small** | Embedding model for vector search / file search |
 | **Azure AI Search** (Microsoft-managed) | Powers file search tool for agents |
@@ -12273,7 +12372,7 @@ flowchart TD
 ```
 
 | Tool | What It Does | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **File Search** | RAG over documents you upload (JSON, PDF, DOCX, TXT) | Private knowledge base |
 | **Web Search** | Real-time Bing web search | Current events, live data, product research |
 | **Code Interpreter** | Executes Python in a sandbox | Math, data analysis, charting, computation |
@@ -12300,6 +12399,7 @@ flowchart LR
 ```
 
 **Example System Prompt for the Gift Tracker Agent:**
+
 ```
 You are a specialized Gift Tracker assistant. Your purpose is to help users:
 - Track gifts given to family members across all occasions (birthdays, Christmas, etc.)
@@ -12341,7 +12441,9 @@ flowchart LR
 ```
 
 #### Files Used in the Demo
+
 The demo uploads **JSON files** containing:
+
 - **Family member profiles** (name, age, interests, dislikes)
 - **Past gift history** (what was given on which occasion, year, cost)
 - **Upcoming events** (birthday dates, holiday schedules)
@@ -12349,9 +12451,9 @@ The demo uploads **JSON files** containing:
 #### When to Use File Search vs Azure AI Search
 
 | Situation | Use File Search | Use Azure AI Search |
-|---|---|---|
+| --- | --- | --- |
 | Quick demo / prototype | ✅ | ❌ |
-| Small document set (< few hundred files) | ✅ | ❌ |
+| Small document set (&lt; few hundred files) | ✅ | ❌ |
 | SQL Database, Cosmos DB, or Blob Storage source | ❌ | ✅ |
 | Large enterprise knowledge base | ❌ | ✅ |
 | Need custom indexing, filters, or hybrid search | ❌ | ✅ |
@@ -12380,6 +12482,7 @@ sequenceDiagram
 ```
 
 **Behaviour observed in demo:**
+
 - Agent automatically retrieved the profile from file search first
 - Then used Adam's interests/dislikes as search query context for Bing
 - Results included **real-time pricing** from web
@@ -12410,6 +12513,7 @@ flowchart LR
 **Key capability:** Code Interpreter ensures **mathematical accuracy** — rather than having the LLM estimate totals in its response, it actually executes Python code and returns the verified result.
 
 **Demo example query:**
+
 ```
 "Do math on all of the gifts that were given to Adam last year and add them all up 
 using code interpreter. Include both birthday and Christmas gifts."
@@ -12456,7 +12560,7 @@ flowchart TB
 ### Test Queries Used in Demo
 
 | Query | Tool Invoked | Result |
-|---|---|---|
+| --- | --- | --- |
 | `"What can you do?"` | None | Describes its capabilities |
 | `"Give me gift ideas for Adam for his birthday"` | File Search + Memory | Pulled Adam's profile from files, searched memory for past discussions |
 | `"Search online for 2 more ideas based on Adam's preferences"` | Web Search + File Search | Combined profile data with live Bing results |
@@ -12518,7 +12622,7 @@ flowchart LR
 ### Key Features
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Agent Dashboard** | See all running agents, their status, and usage metrics |
 | **Per-Project View** | Filter metrics to a single project or view all projects |
 | **Register Agent** | Add an existing externally-hosted agent to the Foundry dashboard |
@@ -12578,7 +12682,7 @@ flowchart TB
 ```
 
 | Deployment Path | How | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **M365 Copilot** | Foundry → Publish → M365 Copilot | Enterprise users already on Microsoft 365 |
 | **Microsoft Teams** | Foundry → Publish → Teams | Internal team tool |
 | **API Endpoint** | Use the auto-generated endpoint code | Custom web/mobile app |
@@ -12644,30 +12748,36 @@ flowchart TB
 ### Core Concepts from This Video
 
 **Q: What is Microsoft Foundry and how does it differ from Azure AI Studio?**
+
 > Microsoft Foundry (ai.azure.com) is the evolution of Azure AI Studio — the unified enterprise portal for building, testing, and monitoring Azure AI agents. It organises work into **projects**, each backed by an Azure Resource Group, and auto-provisions models like GPT-4.1 and `text-embedding-3-small` on project creation.
 
 **Q: What is the difference between File Search and Azure AI Search for agents?**
+
 > **File Search** is a simplified, Microsoft-managed RAG tool ideal for quickly uploading documents (PDF, JSON, DOCX) to give an agent a knowledge base. It uses a **Microsoft-managed Azure AI Search** resource behind the scenes. **Azure AI Search** (self-provisioned) should be used when your data lives in Blob Storage, SQL, or Cosmos DB; when you need large-scale indexing; or when you need custom hybrid search configurations.
 
 **Q: How does Memory work in Azure AI Agents?**
+
 > Memory stores **summaries of past conversations** in a vector store. When a new conversation starts, the agent semantically searches these summaries for relevant context. This enables **cross-session continuity** — the agent can remember which family member you discussed in a previous session without you repeating yourself.
 
 **Q: What is Code Interpreter used for?**
+
 > Code Interpreter runs a **Python sandbox** inside the agent's reasoning loop. It is used for any task requiring deterministic computation — budget calculations, data analysis, showing mathematical work step-by-step. This avoids LLM hallucination on math since the code is actually executed.
 
 **Q: What are the four main tools available to an Azure AI Agent?**
 
 | Tool | What It Does |
-|---|---|
+| --- | --- |
 | **File Search** | RAG over uploaded documents via managed Azure AI Search |
 | **Web Search** | Real-time Bing search for current information |
 | **Code Interpreter** | Python execution sandbox for accurate computation |
 | **Memory** | Cross-session vector-based recall of past conversations |
 
 **Q: How do you deploy an Azure AI Agent built in Foundry?**
+
 > From the Foundry Build tab, you can: (1) **Publish to M365 Copilot** as a Copilot agent, (2) **Publish to Microsoft Teams** as a bot, (3) **Copy the API endpoint** code (Python/JS/C#) for integration into any custom backend, or (4) **Register an external agent** in the Operate tab for unified monitoring.
 
 **Q: What is the Operate tab for?**
+
 > The Operate tab is the **monitoring dashboard** for your deployed agents. You can view performance metrics (request count, latency, tool usage), filter by project, and register externally-hosted agents so they appear in the same Foundry dashboard.
 
 ### Decision Guide — Which Tool to Add?
@@ -12706,43 +12816,41 @@ flowchart TD
 
 *Last updated: June 2026 | Microsoft Foundry Portal — ai.azure.com*
 
-
 ---
 
-<a id="document-016"></a>
 ## Source: `deduplication_original_backup_20260705_012106\Semantic-Kernel-AI-Agent-Development.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Learn Live: Develop an AI Agent with Semantic Kernel
 
-> **Source:** [YouTube – Learn Live: Develop an AI agent with Semantic Kernel](https://www.youtube.com/watch?v=ySsiPmYXUTY&t=261s)  
-> **Platform:** Microsoft Learn Live / Microsoft Reactor  
-> **Topic:** Building AI Agents using Azure AI Foundry + Semantic Kernel SDK  
-> **Languages Covered:** Python, C#, Java
+> **Source:** [YouTube – Learn Live: Develop an AI agent with Semantic Kernel](https://www.youtube.com/watch?v=ySsiPmYXUTY&t=261s)\
+****Platform:** Microsoft Learn Live / Microsoft Reactor\
+****Topic:** Building AI Agents using Azure AI Foundry + Semantic Kernel SDK\
+****Languages Covered:** Python, C#, Java
 
 ---
 
 ## 📋 Table of Contents
 
-1. [Overview](#overview)
-2. [What Is Semantic Kernel?](#what-is-semantic-kernel)
-3. [Core Architecture](#core-architecture)
-4. [Key Components](#key-components)
-   - [The Kernel](#1-the-kernel)
-   - [AI Service Connectors](#2-ai-service-connectors)
-   - [Plugins & Functions](#3-plugins--functions)
-   - [Memory & Vector Storage](#4-memory--vector-storage)
-   - [Prompt Templates](#5-prompt-templates)
-5. [Azure AI Agent Service](#azure-ai-agent-service)
-6. [Building Your First AI Agent](#building-your-first-ai-agent)
-   - [Environment Setup](#environment-setup)
-   - [Creating the Kernel](#creating-the-kernel)
-   - [Creating an Agent](#creating-an-agent)
-   - [Managing Threads & Conversations](#managing-threads--conversations)
-7. [Plugins & Tool Calling](#plugins--tool-calling)
-8. [Multi-Agent Collaboration](#multi-agent-collaboration)
-9. [Key Concepts Summary Table](#key-concepts-summary-table)
+ 1. [Overview](#overview)
+ 2. [What Is Semantic Kernel?](#what-is-semantic-kernel)
+ 3. [Core Architecture](#core-architecture)
+ 4. [Key Components](#key-components)
+    - [The Kernel](#1-the-kernel)
+    - [AI Service Connectors](#2-ai-service-connectors)
+    - [Plugins & Functions](#3-plugins--functions)
+    - [Memory & Vector Storage](#4-memory--vector-storage)
+    - [Prompt Templates](#5-prompt-templates)
+ 5. [Azure AI Agent Service](#azure-ai-agent-service)
+ 6. [Building Your First AI Agent](#building-your-first-ai-agent)
+    - [Environment Setup](#environment-setup)
+    - [Creating the Kernel](#creating-the-kernel)
+    - [Creating an Agent](#creating-an-agent)
+    - [Managing Threads & Conversations](#managing-threads--conversations)
+ 7. [Plugins & Tool Calling](#plugins--tool-calling)
+ 8. [Multi-Agent Collaboration](#multi-agent-collaboration)
+ 9. [Key Concepts Summary Table](#key-concepts-summary-table)
 10. [Architecture Flow Diagram](#architecture-flow-diagram)
 11. [Code Examples](#code-examples)
 12. [Best Practices](#best-practices)
@@ -12755,6 +12863,7 @@ flowchart TD
 This session is part of the **Microsoft Learn Live** series and covers how to build intelligent AI agents using the **Semantic Kernel SDK** integrated with **Azure AI Foundry** (formerly Azure AI Studio).
 
 The session walks through:
+
 - What Semantic Kernel is and why it matters for AI agent development
 - Core building blocks: Kernel, Plugins, Memory, Connectors
 - How to use **Azure AI Agent Service** to create and manage agents
@@ -12771,7 +12880,7 @@ The session walks through:
 ### Why Semantic Kernel?
 
 | Problem | How Semantic Kernel Solves It |
-|---|---|
+| --- | --- |
 | Tight coupling to one AI provider | Model-agnostic connector system – swap OpenAI for Mistral without rewriting code |
 | No structure for LLM tool use | First-class function/plugin system with automatic function calling |
 | No memory or context management | Built-in memory connectors for RAG and persistent context |
@@ -12856,7 +12965,7 @@ var kernel = Kernel.CreateBuilder()
 Connectors provide a **unified interface** to various AI providers. You swap providers without changing your agent logic.
 
 | Connector | Description |
-|---|---|
+| --- | --- |
 | `AzureOpenAIChatCompletion` | Azure-hosted GPT-4o, GPT-4, etc. |
 | `OpenAIChatCompletion` | Direct OpenAI models |
 | `AzureAIInferenceChatCompletion` | Models via Azure AI Foundry inference |
@@ -12872,7 +12981,7 @@ Connectors provide a **unified interface** to various AI providers. You swap pro
 There are two types of functions:
 
 | Type | Description | Example |
-|---|---|---|
+| --- | --- | --- |
 | **Native Functions** | Regular code methods decorated as SK functions | Fetch weather, call a database, send email |
 | **Semantic Functions** | Prompt templates that call an LLM | Summarize text, translate language, classify content |
 
@@ -12896,6 +13005,7 @@ sequenceDiagram
 ```
 
 #### Defining a Native Function (Python)
+
 ```python
 from semantic_kernel.functions import kernel_function
 
@@ -12910,6 +13020,7 @@ class WeatherPlugin:
 ```
 
 #### Defining a Native Function (C#)
+
 ```csharp
 public class WeatherPlugin
 {
@@ -12956,7 +13067,7 @@ flowchart LR
 #### Supported Vector Stores
 
 | Store | Use Case |
-|---|---|
+| --- | --- |
 | **Azure AI Search** | Enterprise-scale semantic + keyword hybrid search |
 | **Qdrant** | High-performance open-source vector DB |
 | **Pinecone** | Managed cloud vector DB |
@@ -13023,16 +13134,19 @@ The `AzureAIAgent` class in Semantic Kernel **wraps** the Azure AI Agent Service
 ### Environment Setup
 
 #### Prerequisites
+
 - Azure subscription with AI Foundry project created
 - Python 3.10+ or .NET 8+
 - Azure CLI authenticated (`az login`)
 
 #### Python Setup
+
 ```bash
 pip install semantic-kernel azure-identity
 ```
 
 #### C# Setup
+
 ```bash
 dotnet add package Microsoft.SemanticKernel
 dotnet add package Microsoft.SemanticKernel.Agents.AzureAI
@@ -13040,6 +13154,7 @@ dotnet add package Azure.Identity
 ```
 
 #### Configuration (`.env` or `appsettings.json`)
+
 ```env
 AZURE_AI_FOUNDRY_ENDPOINT=https://<your-project>.services.ai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-4o
@@ -13215,7 +13330,7 @@ sequenceDiagram
 ### Built-in Azure Tools Available
 
 | Tool | Capability |
-|---|---|
+| --- | --- |
 | **Bing Grounding** | Real-time web search within agent responses |
 | **Azure AI Search** | Enterprise document retrieval |
 | **Code Interpreter** | Execute Python code, generate charts |
@@ -13228,7 +13343,7 @@ sequenceDiagram
 
 ### AgentGroupChat
 
-**`AgentGroupChat`** enables multiple specialized agents to work together to solve a problem – each agent brings a different capability or perspective.
+`AgentGroupChat` enables multiple specialized agents to work together to solve a problem – each agent brings a different capability or perspective.
 
 ```mermaid
 flowchart TD
@@ -13266,7 +13381,7 @@ flowchart TD
 ### Example Use Cases for Multi-Agent Systems
 
 | Pattern | Agents Involved | Use Case |
-|---|---|---|
+| --- | --- | --- |
 | **Writer + Critic** | ContentAgent + ReviewAgent | Generate and review marketing copy |
 | **Planner + Executor** | PlanAgent + CodeAgent | Plan and implement software features |
 | **Researcher + Synthesizer** | SearchAgent + SummaryAgent | Research topics and produce reports |
@@ -13305,7 +13420,7 @@ async for message in group_chat.invoke(
 ## Key Concepts Summary Table
 
 | Concept | Description | Analogy |
-|---|---|---|
+| --- | --- | --- |
 | **Kernel** | Central orchestrator managing all components | Like a DI container / application host |
 | **Plugin** | A named collection of functions | Like a NuGet package / Python module |
 | **Function** | An individual capability the AI can invoke | Like a REST API endpoint |
@@ -13498,6 +13613,7 @@ finally
 ## Best Practices
 
 ### Agent Design
+
 - ✅ Give agents **clear, specific instructions** – ambiguous instructions lead to unpredictable behavior
 - ✅ Use **descriptive function names and descriptions** so the LLM can select the right tool
 - ✅ **Limit agent scope** – specialized agents outperform generalist ones
@@ -13505,19 +13621,22 @@ finally
 - ❌ Don't put all capabilities in a single agent – use multi-agent patterns instead
 
 ### Plugin Development
+
 - ✅ Keep function descriptions **concise but informative** (the LLM reads them)
 - ✅ Functions should have **clear return types** – avoid unstructured text where possible
 - ✅ **Validate inputs** inside functions – the LLM may call with unexpected arguments
 - ✅ Make functions **idempotent** where possible for reliability
 
 ### Production Readiness
-- ✅ Use **`DefaultAzureCredential`** for authentication – never hardcode API keys
+
+- ✅ Use `DefaultAzureCredential` for authentication – never hardcode API keys
 - ✅ Enable **telemetry** with Application Insights for agent observability
 - ✅ Implement **retry logic** – LLM calls can fail transiently
 - ✅ Set **max token limits** to control cost
 - ✅ Use **structured logging** to trace agent decisions
 
 ### Cost Optimization
+
 - ✅ Use `gpt-4o-mini` for simple classification/extraction tasks
 - ✅ Reserve `gpt-4o` for complex reasoning
 - ✅ Cache frequently used plugin results
@@ -13528,7 +13647,7 @@ finally
 ## Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Semantic Kernel Overview | [learn.microsoft.com/semantic-kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) | Official Docs |
 | Azure AI Agent Service Docs | [learn.microsoft.com/azure/ai-services/agents](https://learn.microsoft.com/en-us/azure/ai-services/agents/overview) | Official Docs |
 | Semantic Kernel GitHub | [github.com/microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | Code Samples |
@@ -13560,34 +13679,29 @@ finally
 
 *Last Updated: June 2026 | Based on Learn Live: Develop an AI agent with Semantic Kernel*
 
-
 ---
 
-<a id="document-017"></a>
 ## Source: `Defense-in-Depth-AI-Agents-Guardrails.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Defense in Depth for AI Agents — Layered Guardrails Architecture
 
-> **Source:** [YouTube — Defense in Depth for AI Agents Explained | Layered Guardrails Architecture in 3 Minutes](https://www.youtube.com/watch?v=bp6WYplc-Ew)
-> **Reference:** [Microsoft Security Blog — Defense in depth for autonomous AI agents (May 2026)](https://www.microsoft.com/en-us/security/blog/2026/05/14/defense-in-depth-autonomous-ai-agents/)
-> **Topic:** AI Security, Agentic AI, Guardrails, Zero Trust, HITL, Least Privilege, Agent Identity
-> **Key Claim:** "Secure agentic AI is not a model property — it is an architecture choice."
+> **Source:** [YouTube — Defense in Depth for AI Agents Explained | Layered Guardrails Architecture in 3 Minutes](https://www.youtube.com/watch?v=bp6WYplc-Ew)**Reference:** [Microsoft Security Blog — Defense in depth for autonomous AI agents (May 2026)](https://www.microsoft.com/en-us/security/blog/2026/05/14/defense-in-depth-autonomous-ai-agents/)**Topic:** AI Security, Agentic AI, Guardrails, Zero Trust, HITL, Least Privilege, Agent Identity **Key Claim:** "Secure agentic AI is not a model property — it is an architecture choice."
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Core Concepts](#3-core-concepts)
-4. [Architecture — Four-Layer Security Model](#4-architecture--four-layer-security-model)
-5. [Key Components](#5-key-components)
-6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
-7. [Comparison Table](#7-comparison-table)
-8. [Code Examples](#8-code-examples)
-9. [Threat Model Reference](#9-threat-model-reference)
+ 1. [Overview](#1-overview)
+ 2. [Problem Statement](#2-problem-statement)
+ 3. [Core Concepts](#3-core-concepts)
+ 4. [Architecture — Four-Layer Security Model](#4-architecture--four-layer-security-model)
+ 5. [Key Components](#5-key-components)
+ 6. [How It Works — Step by Step](#6-how-it-works--step-by-step)
+ 7. [Comparison Table](#7-comparison-table)
+ 8. [Code Examples](#8-code-examples)
+ 9. [Threat Model Reference](#9-threat-model-reference)
 10. [Best Practices](#10-best-practices)
 11. [Interview Talking Points](#11-interview-talking-points)
 12. [Learning Resources](#12-learning-resources)
@@ -13607,7 +13721,7 @@ Agentic AI systems move beyond content generation to invoke tools, modify data, 
 ### Why Traditional Software Security Is Insufficient
 
 | Problem | Agentic Amplification |
-|---|---|
+| --- | --- |
 | Over-permissioned service accounts | Agent inherits permissions → single prompt hijack = full blast radius |
 | SQL injection / command injection | Prompt injection achieves same effect with natural language |
 | Missing audit trails | Agents take multi-step autonomous actions across systems — hard to trace |
@@ -13619,7 +13733,7 @@ Agentic AI systems move beyond content generation to invoke tools, modify data, 
 ### Five New Threat Classes Specific to Agentic AI
 
 | Threat | Description |
-|---|---|
+| --- | --- |
 | **Agent Hijacking** | Adversarial prompts redirect agent to attacker-controlled goals |
 | **Intent Breaking** | Model reasons its way out of required constraints or oversight |
 | **Sensitive Data Leakage** | Agent exfiltrates data through tool calls or generated outputs |
@@ -13631,26 +13745,33 @@ Agentic AI systems move beyond content generation to invoke tools, modify data, 
 ## 3. Core Concepts
 
 ### Defense in Depth
+
 A security strategy using multiple independent, overlapping layers of protection so that failure of any single layer does not result in a system compromise. Applied to AI agents: each layer assumes the previous one may be breached and still holds independently.
 
 ### Agentic AI
+
 AI systems that autonomously invoke tools, modify external state, trigger workflows, and chain multi-step reasoning without explicit human instruction at each step.
 
 ### Guardrails
+
 Deterministic or semi-deterministic controls placed around an AI model to enforce behavioral constraints — covering input validation, output filtering, tool-use restrictions, and escalation triggers.
 
 ### Human-in-the-Loop (HITL)
+
 A structural design pattern where specific agent actions or decisions are deterministically routed to human review before execution. Critically, HITL must be enforced by the application layer (code), not delegated to the model's probabilistic reasoning.
 
 ### Least Privilege
+
 A zero-trust principle applied to agents: no actions are permitted by default. Every tool call, data access, and system integration requires deliberate, scoped authorization. Prefer task-bound permissions over persistent broad grants.
 
 ### Agent Identity
+
 A unique, verifiable identity assigned to each agent instance — separate from the user's identity — enabling permission scoping, lifecycle management, accountability logging, and meaningful observability at the agent level.
 
 ### Probabilistic vs. Deterministic Controls
+
 | Type | Examples | Limitation |
-|---|---|---|
+| --- | --- | --- |
 | Probabilistic | Model refusals, RLHF alignment, LLM-based semantic judges | Can be bypassed by adversarial prompts |
 | Deterministic | Code-enforced HITL, allowlists, IAM policies, schema validation | Cannot reason — must be explicitly coded |
 
@@ -13705,7 +13826,7 @@ flowchart TD
 ### Layer Summary
 
 | Layer | Owner | Nature | Key Weakness |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Model Layer | AI provider | Probabilistic | Adversarial prompts can bypass refusals |
 | Safety System Layer | Platform / middleware | Semi-deterministic | Heuristic — no formal coverage guarantees |
 | Application Layer | Builder (you) | **Deterministic** | Must be explicitly coded — no magic defaults |
@@ -13716,7 +13837,7 @@ flowchart TD
 ## 5. Key Components
 
 | Component | Layer | Role |
-|---|---|---|
+| --- | --- | --- |
 | Agent Microservice | Application | Isolates permissions; prevents blast radius expansion |
 | Least Privilege Policy | Application | Zero-trust authorization for every tool call |
 | HITL Escalation Trigger | Application | Code-enforced human review for consequential actions |
@@ -13791,7 +13912,7 @@ sequenceDiagram
 ## 7. Comparison Table
 
 | Dimension | Classic AI Assistant | Defense-in-Depth Agentic AI |
-|---|---|---|
+| --- | --- | --- |
 | **Permission model** | User-level identity, broad grants | Per-agent identity, task-scoped least privilege |
 | **Oversight mechanism** | User reviews output | Deterministic HITL for consequential actions |
 | **Threat surface** | Prompt + response | Prompt + tool execution + multi-system state modification |
@@ -13961,7 +14082,7 @@ export AZURE_SUBSCRIPTION_ID="<your-subscription-id>"
 ## 9. Threat Model Reference
 
 | Threat | Vector | Layer to Mitigate | Mitigation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Agent Hijacking** | Adversarial prompt in user input | Safety System (input validation) | Injection pattern detection + input sanitization |
 | **Intent Breaking** | Model reasons around HITL requirement | Application (deterministic HITL) | Code-enforce escalation — never delegate to model |
 | **Sensitive Data Leakage** | Agent output or tool call exposes PII/secrets | Safety System (output filter) | Output content classification before returning |
@@ -14039,7 +14160,7 @@ export AZURE_SUBSCRIPTION_ID="<your-subscription-id>"
 ## 12. Learning Resources
 
 | Resource | Link | Type |
-|---|---|---|
+| --- | --- | --- |
 | Microsoft Security Blog — Defense in Depth for Autonomous AI Agents | [microsoft.com/security/blog](https://www.microsoft.com/en-us/security/blog/2026/05/14/defense-in-depth-autonomous-ai-agents/) | Official Blog |
 | YouTube — Layered Guardrails Architecture in 3 Minutes | [youtube.com/watch?v=bp6WYplc-Ew](https://www.youtube.com/watch?v=bp6WYplc-Ew) | Video |
 | OWASP Top 10 for LLM Applications | [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Security Standard |
@@ -14051,44 +14172,29 @@ export AZURE_SUBSCRIPTION_ID="<your-subscription-id>"
 
 *Last Updated: July 2026 | Source: Microsoft Security Blog + YouTube — Defense in Depth for AI Agents*
 
-
 ---
 
-<a id="document-018"></a>
 ## Source: `Description-NewConcepts2.txt`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
-Memory in terms of LLM
-Model Stacking
-Tool Splitting
+Memory in terms of LLM Model Stacking Tool Splitting
 
+---
 
-------------------
-
-Langfuse (total details)
-Splunk
-ELK stack
+Langfuse (total details) Splunk ELK stack
 
 Langsmith
 
-OWASP top 10 for Top10 LLM vulnerabilities      
+OWASP top 10 for Top10 LLM vulnerabilities
 
 (Read full details)
 
+Prompt chaining Prompt Caching
 
-Prompt chaining
-Prompt Caching
+## Hooks total details Event details
 
-
-Hooks total details
-Event details
-----------
-
-
-
-1. Claude Code Concepts to Know
-When you see questions about how the Claude Code platform works, or how to build an app using its features, here are the key concepts they expect you to know:
+1. Claude Code Concepts to Know When you see questions about how the Claude Code platform works, or how to build an app using its features, here are the key concepts they expect you to know:
 
 Claude Code Agents
 
@@ -14132,8 +14238,7 @@ Why it matters: This is the actual execution environment. If you're asked "How d
 
 For interviewers: This tells them you understand how Claude Code agents run in a production environment. You can talk about the container being fully self-contained, which makes it portable and easy to deploy.
 
-2. Key Features to Mention
-When answering questions about Claude Code, weave these features into your responses to show you know the platform:
+2. Key Features to Mention When answering questions about Claude Code, weave these features into your responses to show you know the platform:
 
 Real-Time Collaboration
 
@@ -14175,8 +14280,7 @@ Why it matters: Enables complex, multi-step reasoning and automation.
 
 For interviewers: "For complex tasks, we can chain prompts together. Each step has its own prompt and acts as a module."
 
-3. Useful Prompts to Show Understanding
-Here are examples of prompts you can use or reference in interviews to demonstrate your knowledge:
+3. Useful Prompts to Show Understanding Here are examples of prompts you can use or reference in interviews to demonstrate your knowledge:
 
 # Prompt: Explain Claude Code
 
@@ -14213,8 +14317,7 @@ Compare Claude Code with other development tools (e.g., GitHub Copilot, Replit G
 
 Highlight the unique advantages of Claude Code.
 
-4. What Interviewers Look For
-When you discuss Claude Code, interviewers are listening for:
+4. What Interviewers Look For When you discuss Claude Code, interviewers are listening for:
 
 ✅ Understanding of Agent Architecture: Do you know it's not just a chatbot but an agent-based system?
 
@@ -14226,58 +14329,37 @@ When you discuss Claude Code, interviewers are listening for:
 
 ✅ Practical Application: Can you describe how you'd actually build and use agents in real projects?
 
-
 ---
 
-<a id="document-019"></a>
 ## Source: `DOC_1.1.txt`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 The most notable "new" API verb being adopted in modern web architecture is QUERY, a dedicated HTTP request method designed specifically for executing complex data searches.While traditional core API verbs handle basic CRUD operations, QUERY fills a long-standing architectural gap for data-driven applications.Why the QUERY Verb was IntroducedHistorically, developers had to compromise when sending complex search criteria (like large arrays, deep nesting, and extensive filtering/sorting rules):The GET problem: GET is safe and idempotent but forces all parameters into the URL string. Extremely long URLs risk hitting server size limitations (causing 414 URI Too Long errors).The POST workaround: Developers frequently defaulted to using POST just to utilize its request body. However, POST is explicitly designed for creating resources and is architecturally defined as non-idempotent.The QUERY verb solves this by acting as a safe, idempotent method that accepts a configuration payload inside the request body without altering any server state.Core Overview of Standard API VerbsTo contextualize where the new verb fits, here is how the primary HTTP methods are structured across web services:HTTP VerbPrimary ActionIdempotent?Request Body?QUERYFetches data using complex filtersYesYesGETRetrieves a specific resource or listYesNoPOSTCreates a brand-new subordinate resourceNoYesPUTReplaces an entire existing resourceYesYesPATCHModifies a portion of an existing resourceNo/DependsYesDELETERemoves a specified resource completelyYesNoImportant Architectural Best PracticesKeep paths noun-based: Always use nouns for endpoints (e.g., /customers or /books) instead of verbs. The chosen HTTP method handles the action automatically.Understand idempotency: Safe operations like GET and QUERY can be run repeatedly without changing data or throwing errors.Are you looking to implement the QUERY verb in a specific framework (like Node.js, Go, or Python), or are you design-testing a new endpoint for a project? Let me know so I can provide customized routing examples.
 
+---
 
-------------------------------------
-
-
-Claude CAVEMAN strategy implementation 
+Claude CAVEMAN strategy implementation
 
 SHORT POLLING vs Server Sent events
 
-
 Rate limit sliding window
 
------------
+---
 
 If you’re trying to learn Retrieval-Augmented Generation (RAG) but are overwhelmed by scattered resources, this repository is for you.
 
 I’ve put together a complete conceptual roadmap that takes you from beginner to advanced, all in one place.
 
-Inside, you’ll learn:
-✅ What RAG is and why it matters
-✅ Embeddings and Vector Databases
-✅ Chunking strategies
-✅ Indexing & Retrieval
-✅ Similarity Search
-✅ Re-ranking
-✅ Hybrid Search
-✅ Query Transformation
-✅ Context Engineering
-✅ Evaluation techniques
-✅ Advanced RAG concepts
-✅ And much more…
+Inside, you’ll learn: ✅ What RAG is and why it matters ✅ Embeddings and Vector Databases ✅ Chunking strategies ✅ Indexing & Retrieval ✅ Similarity Search ✅ Re-ranking ✅ Hybrid Search ✅ Query Transformation ✅ Context Engineering ✅ Evaluation techniques ✅ Advanced RAG concepts ✅ And much more…
 
 Whether you’re preparing for AI interviews, building GenAI applications, or simply want to understand how modern AI systems retrieve knowledge, this repository gives you a structured path without jumping between dozens of articles.
 
 Comment “RAG” below, and I’ll send you the FREE GitHub Repository in your DM.
 
-[Retrieval Augmented Generation, RAG, Generative AI, GenAI, Large Language Models, LLM, AI Engineer, Machine Learning, Deep Learning, Vector Database, Embeddings, FAISS, ChromaDB, Pinecone, Weaviate, LangChain, LlamaIndex, Semantic Search, Hybrid Search, Re-ranking, Chunking, AI Roadmap, AI Learning, AI Interview Preparation, AI Projects, Prompt Engineering, AI Development, Artificial Intelligence, Python, Open Source]
+\[Retrieval Augmented Generation, RAG, Generative AI, GenAI, Large Language Models, LLM, AI Engineer, Machine Learning, Deep Learning, Vector Database, Embeddings, FAISS, ChromaDB, Pinecone, Weaviate, LangChain, LlamaIndex, Semantic Search, Hybrid Search, Re-ranking, Chunking, AI Roadmap, AI Learning, AI Interview Preparation, AI Projects, Prompt Engineering, AI Development, Artificial Intelligence, Python, Open Source\]
 
-
-
-
-----------------------------
-
+---
 
 𝐌𝐨𝐬𝐭 "𝐀𝐈 𝐚𝐫𝐜𝐡𝐢𝐭𝐞𝐜𝐭𝐮𝐫𝐞𝐬" 𝐢𝐧 𝐩𝐫𝐨𝐝𝐮𝐜𝐭𝐢𝐨𝐧 𝐫𝐢𝐠𝐡𝐭 𝐧𝐨𝐰 𝐚𝐫𝐞 𝐨𝐧𝐞 𝐏𝐲𝐭𝐡𝐨𝐧 𝐬𝐜𝐫𝐢𝐩𝐭 𝐚𝐧𝐝 𝐚 𝐩𝐫𝐚𝐲𝐞𝐫.
 
@@ -14285,85 +14367,37 @@ That works for prototypes. It does not work for enterprise scale, multi-vendor r
 
 𝐇𝐞𝐫𝐞 𝐚𝐫𝐞 𝟔 𝐩𝐚𝐭𝐭𝐞𝐫𝐧𝐬 𝐞𝐯𝐞𝐫𝐲 𝐀𝐈 𝐚𝐫𝐜𝐡𝐢𝐭𝐞𝐜𝐭 𝐬𝐡𝐨𝐮𝐥𝐝 𝐤𝐧𝐨𝐰:
 
-1. Agentic Mesh
-• Best for: scaling many agents across the enterprise without chaos
-• Agents: custom and SaaS agents working as peers, not silos
-• Governance: identity, guardrails, audit wrap every action
-• Exchange: shared context flows across all agents
-• Network: decentralized, no single point of failure
-• Tools: unified registry, reusable across workflows
+1. Agentic Mesh • Best for: scaling many agents across the enterprise without chaos • Agents: custom and SaaS agents working as peers, not silos • Governance: identity, guardrails, audit wrap every action • Exchange: shared context flows across all agents • Network: decentralized, no single point of failure • Tools: unified registry, reusable across workflows
 
-2. RAG Pattern
-• Best for: grounding LLMs in your enterprise data without retraining
-• Source attribution is non-negotiable for trust and compliance
+2. RAG Pattern • Best for: grounding LLMs in your enterprise data without retraining • Source attribution is non-negotiable for trust and compliance
 
-3. LLM Router
-• Best for: controlling cost and latency across a model portfolio
-• Small/local model: simple classification, formatting, extraction
-• Mid-tier API: standard reasoning, summaries, drafts
-• Frontier model: complex reasoning, code, multi-step planning
-• Fallback: retry path when primary fails
-• Stop sending every query to your most expensive model
+3. LLM Router • Best for: controlling cost and latency across a model portfolio • Small/local model: simple classification, formatting, extraction • Mid-tier API: standard reasoning, summaries, drafts • Frontier model: complex reasoning, code, multi-step planning • Fallback: retry path when primary fails • Stop sending every query to your most expensive model
 
-4. Hub-and-Spoke
-• Best for: centralizing AI governance while letting business units innovate
-• Hub (central platform): models, guardrails, observability, FinOps
-• Spokes (business units and domain teams): build use cases on platform standards, own domain logic
-• Standards (shared layer): reusable APIs, prompt libraries, evals
-• Center of Excellence: sets policy, audits, upskills
+4. Hub-and-Spoke • Best for: centralizing AI governance while letting business units innovate • Hub (central platform): models, guardrails, observability, FinOps • Spokes (business units and domain teams): build use cases on platform standards, own domain logic • Standards (shared layer): reusable APIs, prompt libraries, evals • Center of Excellence: sets policy, audits, upskills
 
-5. Event-Driven Agents
-• Best for: real-time, asynchronous agent workflows at scale
-• Event bus: single source of truth for what happened
-• Publishers: agents emit events, never call directly
-• Subscribers: agents react to events they care about
-• Replay: full audit trail, deterministic debugging
-• Decoupling: add or remove agents without breaking flow
+5. Event-Driven Agents • Best for: real-time, asynchronous agent workflows at scale • Event bus: single source of truth for what happened • Publishers: agents emit events, never call directly • Subscribers: agents react to events they care about • Replay: full audit trail, deterministic debugging • Decoupling: add or remove agents without breaking flow
 
-6. Hexagonal Architecture for AI
-• Best for: keeping your AI system swappable as models and vendors change
-• LLM port: swap GPT, Claude, Gemini without rewriting
-• Vector port: swap Pinecone, Weaviate, pgvector freely
-• Tool port: add new APIs without touching core logic
-• UI port: same brain, different interfaces
-• Observability: logging, tracing, evals plug in cleanly
+6. Hexagonal Architecture for AI • Best for: keeping your AI system swappable as models and vendors change • LLM port: swap GPT, Claude, Gemini without rewriting • Vector port: swap Pinecone, Weaviate, pgvector freely • Tool port: add new APIs without touching core logic • UI port: same brain, different interfaces • Observability: logging, tracing, evals plug in cleanly
 
 The takeaway
 
-Your model will get cheaper. Your vendor will change. Your data will multiply. 
-Your agent count will explode.
+Your model will get cheaper. Your vendor will change. Your data will multiply. Your agent count will explode.
 
 The architects who win in 2026 will be the ones who designed for swap-ability, governance, and scale from day one not the ones who shipped a clever demo and called it a system.
 
 ♻️ Repost to help your team build for the long game
 
-
-------------------------
+---
 
 Event sourcing
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 ---
 
-<a id="document-020"></a>
 ## Source: `Syllabus - AI Core\Syllabus - AI Agent Development Guide.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 **For this role, the technology stack spans AI/LLM engineering, cloud engineering,**
-
 
 **backend development, distributed systems, DevOps, and enterprise architecture .**
 
@@ -14371,56 +14405,21 @@ Below is a comprehensive breakdown of the technical skills required.
 
 ## 1. AI & Generative AI (Highest Priority)
 
-
 ### LLM Fundamentals
 
-Transformer architecture
-Attention mechanism
-Tokenization
-Context window
-Embeddings
-Fine-tuning vs Prompt Engineering
-Model selection
-Function Calling
-Structured Outputs
-Streaming responses
+Transformer architecture Attention mechanism Tokenization Context window Embeddings Fine-tuning vs Prompt Engineering Model selection Function Calling Structured Outputs Streaming responses
 
 **Models**
 
-GPT-4.x
-GPT-5 family
-Claude
-Gemini
-Llama
-Mistral
+GPT-4.x GPT-5 family Claude Gemini Llama Mistral
 
 ## 2. Azure AI Foundry
 
-Need strong hands-on knowledge of:
-Agent Service
-Prompt Flow
-Model Catalog
-Azure OpenAI
-Evaluation
-AI Search integration
-Fine-tuning
-Content Safety
-Monitoring
-Deployment
-SDK
+Need strong hands-on knowledge of: Agent Service Prompt Flow Model Catalog Azure OpenAI Evaluation AI Search integration Fine-tuning Content Safety Monitoring Deployment SDK
 
 ---
 
-REST APIs
-Managed Identity
-Should understand
-AI Projects
-AI Hub
-Connections
-Prompt Templates
-Evaluators
-Tracing
-Telemetry
+REST APIs Managed Identity Should understand AI Projects AI Hub Connections Prompt Templates Evaluators Tracing Telemetry
 
 ## 3. AI Agent Frameworks
 
@@ -14428,370 +14427,125 @@ Must know at least two well.
 
 ### Semantic Kernel
 
-Plugins
-Skills
-Memory
-Planner
-Function Calling
-Agent orchestration
+Plugins Skills Memory Planner Function Calling Agent orchestration
 
 ### LangChain
 
-Chains
-Agents
-Tools
-Memory
-LCEL
-LangGraph
-Retrieval
-Output Parsers
+Chains Agents Tools Memory LCEL LangGraph Retrieval Output Parsers
 
 ### AutoGen
 
-Multi-agent conversations
-Task planning
-Tool usage
-Group Chat
-Human-in-the-loop
+Multi-agent conversations Task planning Tool usage Group Chat Human-in-the-loop
 
 ---
 
-Also useful
-CrewAI
-Microsoft Agent Framework
-OpenAI Agent SDK
-LlamaIndex
+Also useful CrewAI Microsoft Agent Framework OpenAI Agent SDK LlamaIndex
 
 ## 4. Multi-Agent Systems
 
-Understand
-Planner Agent
-Executor Agent
-Critic Agent
-Reviewer Agent
-Supervisor Agent
-Routing Agent
-Patterns
-Hierarchical agents
-Swarm
-Sequential
-Parallel
-Event-driven
-Reflection
-ReAct
-Tree of Thoughts
+Understand Planner Agent Executor Agent Critic Agent Reviewer Agent Supervisor Agent Routing Agent Patterns Hierarchical agents Swarm Sequential Parallel Event-driven Reflection ReAct Tree of Thoughts
 
 ## 5. RAG (Retrieval Augmented Generation)
 
-Need deep knowledge.
-Topics
-Embeddings
-Chunking
-Metadata
-Hybrid Search
-Semantic Search
-Keyword Search
-Reranking
+Need deep knowledge. Topics Embeddings Chunking Metadata Hybrid Search Semantic Search Keyword Search Reranking
 
 ---
 
-Vector Database
-Grounding
-Context Injection
-Vector databases
-Azure AI Search
-Pinecone
-Qdrant
-Chroma
-FAISS
-Milvus
+Vector Database Grounding Context Injection Vector databases Azure AI Search Pinecone Qdrant Chroma FAISS Milvus
 
 ## 6. Prompt Engineering
 
-Need to know
-System prompts
-User prompts
-Chain of Thought
-Few-shot prompting
-Zero-shot prompting
-Role prompting
-XML prompting
-JSON outputs
-Prompt optimization
-Prompt evaluation
+Need to know System prompts User prompts Chain of Thought Few-shot prompting Zero-shot prompting Role prompting XML prompting JSON outputs Prompt optimization Prompt evaluation
 
 ## 7. Backend Development
 
-Python preferred.
-Should know
-FastAPI
-Flask
-Async Programming
-REST APIs
-WebSockets
-Streaming APIs
-Dependency Injection
+Python preferred. Should know FastAPI Flask Async Programming REST APIs WebSockets Streaming APIs Dependency Injection
 
 ---
 
-If Java
-Spring Boot
-Spring AI
-REST APIs
+If Java Spring Boot Spring AI REST APIs
 
 ## 8. API Integration
 
-Must understand
-REST
-GraphQL
-OAuth
-JWT
-API Gateway
-Webhooks
-Integration
-Microsoft Graph
-SharePoint
-SAP
-Salesforce
-ServiceNow
-Databases
-CRM
-ERP
+Must understand REST GraphQL OAuth JWT API Gateway Webhooks Integration Microsoft Graph SharePoint SAP Salesforce ServiceNow Databases CRM ERP
 
 ## 9. Cloud (Azure)
 
-Need strong Azure experience.
-Services
-Azure Functions
-Azure Storage
-Azure App Service
-Azure Container Apps
-AKS
-Azure Kubernetes Service
-Azure AI Search
-Azure Service Bus
+Need strong Azure experience. Services Azure Functions Azure Storage Azure App Service Azure Container Apps AKS Azure Kubernetes Service Azure AI Search Azure Service Bus
 
 ---
 
-Event Grid
-Event Hub
-Cosmos DB
-Azure SQL
-Key Vault
-Azure Monitor
-Application Insights
-Azure DevOps
+Event Grid Event Hub Cosmos DB Azure SQL Key Vault Azure Monitor Application Insights Azure DevOps
 
 ## 10. Microservices
 
-Need
-REST APIs
-Event-driven architecture
-Domain-driven design
-API Gateway
-CQRS
-Saga Pattern
-Circuit Breaker
-Retry
-Message Queue
+Need REST APIs Event-driven architecture Domain-driven design API Gateway CQRS Saga Pattern Circuit Breaker Retry Message Queue
 
 ## 11. Event-Driven Systems
 
-Should know
-Azure Service Bus
-RabbitMQ
-Kafka
-Azure Event Grid
-Concepts
-Pub/Sub
-Queue
-Topic
-Dead Letter Queue
-Retry
-Event Sourcing
+Should know Azure Service Bus RabbitMQ Kafka Azure Event Grid Concepts Pub/Sub Queue Topic Dead Letter Queue Retry Event Sourcing
 
 ---
-
 
 ## 12. Databases
 
-SQL
-SQL Server
-PostgreSQL
-MySQL
-NoSQL
-Cosmos DB
-MongoDB
-Caching
-Redis
-Vector DB
-Azure AI Search
-Pinecone
-Qdrant
+SQL SQL Server PostgreSQL MySQL NoSQL Cosmos DB MongoDB Caching Redis Vector DB Azure AI Search Pinecone Qdrant
 
 ## 13. DevOps
 
-Need
-Azure DevOps
-GitHub Actions
-CI/CD
-YAML pipelines
-Release pipelines
-Testing
-Deployment automation
+Need Azure DevOps GitHub Actions CI/CD YAML pipelines Release pipelines Testing Deployment automation
 
 ## 14. Containers
 
-Need
-Docker
-Docker Compose
-Kubernetes
-AKS
-Helm
-Container Registry
+Need Docker Docker Compose Kubernetes AKS Helm Container Registry
 
 ---
-
 
 ## 15. Security
 
-Need understanding of
-OAuth
-OpenID Connect
-JWT
-RBAC
-Managed Identity
-Azure Key Vault
-Encryption
-Secrets Management
-AI Security
-Prompt Injection
-Jailbreak protection
-Data Leakage
-Content Filtering
-Responsible AI
+Need understanding of OAuth OpenID Connect JWT RBAC Managed Identity Azure Key Vault Encryption Secrets Management AI Security Prompt Injection Jailbreak protection Data Leakage Content Filtering Responsible AI
 
 ## 16. Monitoring
 
-Need
-Azure Monitor
-Application Insights
-OpenTelemetry
-Logging
-Metrics
-Tracing
-AI Evaluation
-Cost Monitoring
+Need Azure Monitor Application Insights OpenTelemetry Logging Metrics Tracing AI Evaluation Cost Monitoring
 
 ## 17. Performance Optimization
 
-Need
-Token optimization
-Caching
-Async execution
-Batch processing
-Parallel execution
+Need Token optimization Caching Async execution Batch processing Parallel execution
 
 ---
 
-Streaming
-Model routing
-Latency optimization
-Cost optimization
+Streaming Model routing Latency optimization Cost optimization
 
 ## 18. Testing
 
-Need
-PyTest
-Unit Testing
-Integration Testing
-Mocking
-AI Evaluation
-Prompt Testing
-Regression Testing
+Need PyTest Unit Testing Integration Testing Mocking AI Evaluation Prompt Testing Regression Testing
 
 ## 19. Frontend (Nice to Have)
 
-React
-TypeScript
-Chat UI
-Streaming UI
-Markdown rendering
-Authentication
+React TypeScript Chat UI Streaming UI Markdown rendering Authentication
 
 ## 20. Architecture Skills
 
-Should know
-Solution Architecture
-Enterprise Architecture
-Cloud Architecture
-AI Architecture
-Distributed Systems
-Scalability
-High Availability
-Fault Tolerance
+Should know Solution Architecture Enterprise Architecture Cloud Architecture AI Architecture Distributed Systems Scalability High Availability Fault Tolerance
 
 ---
-
 
 ## 21. Software Engineering Best Practices
 
-Need
-SOLID Principles
-Design Patterns
-Clean Architecture
-Hexagonal Architecture
-Repository Pattern
-Dependency Injection
-Async Programming
-Git
+Need SOLID Principles Design Patterns Clean Architecture Hexagonal Architecture Repository Pattern Dependency Injection Async Programming Git
 
 ## 22. Enterprise AI Governance
 
-Need
-Responsible AI
-Explainability
-Compliance
-Monitoring
-Model Evaluation
-Bias Detection
-Auditability
+Need Responsible AI Explainability Compliance Monitoring Model Evaluation Bias Detection Auditability
 
 ### Ideal Technology Stack for This Role
 
-Category
-Technologies
-Language
-Python, Java
-AI Platform
-Azure AI Foundry, Azure OpenAI
-Agent Frameworks
-Semantic Kernel, LangChain, AutoGen, OpenAI Agent SDK
-LLM
-GPT, Claude, Gemini, Llama
-RAG
-Azure AI Search, FAISS, Pinecone, Qdrant
-Backend
-FastAPI, Flask, Spring Boot
-Cloud
-Azure Functions, AKS, App Service, Storage, Cosmos DB
+Category Technologies Language Python, Java AI Platform Azure AI Foundry, Azure OpenAI Agent Frameworks Semantic Kernel, LangChain, AutoGen, OpenAI Agent SDK LLM GPT, Claude, Gemini, Llama RAG Azure AI Search, FAISS, Pinecone, Qdrant Backend FastAPI, Flask, Spring Boot Cloud Azure Functions, AKS, App Service, Storage, Cosmos DB
 
 ---
 
-Category
-Technologies
-Messaging
-Azure Service Bus, Kafka, RabbitMQ
-DevOps
-Azure DevOps, GitHub Actions
-Containers
-Docker, Kubernetes
-Monitoring
-Application Insights, Azure Monitor, OpenTelemetry
-Security
-OAuth, Managed Identity, Key Vault
-Frontend
-React, TypeScript
+Category Technologies Messaging Azure Service Bus, Kafka, RabbitMQ DevOps Azure DevOps, GitHub Actions Containers Docker, Kubernetes Monitoring Application Insights, Azure Monitor, OpenTelemetry Security OAuth, Managed Identity, Key Vault Frontend React, TypeScript
 
 ### Most Critical Technologies (Priority Order)
 
@@ -14799,64 +14553,47 @@ If you have limited time, focus on these in order:
 
 **1. Python**
 
-
 **2. Azure AI Foundry**
-
 
 **3. Azure OpenAI**
 
-
 **4. Semantic Kernel**
-
 
 **5. LangChain/LangGraph**
 
-
 **6. Retrieval-Augmented Generation (RAG)**
-
 
 **7. FastAPI**
 
-
 **8. Azure AI Search**
-
 
 **9. Azure Functions**
 
-
 **10. Docker**
-
 
 **11. Kubernetes (AKS)**
 
-
 **12. Azure Service Bus**
-
 
 **13. Azure DevOps (CI/CD)**
 
-
 **14. OpenTelemetry & Application Insights**
-
 
 **15. Multi-agent architectures and orchestration**
 
-Mastering these technologies will cover the majority of the technical expectations for a
-senior Software Engineer working on enterprise Agentic AI solutions with Azure.
+Mastering these technologies will cover the majority of the technical expectations for a senior Software Engineer working on enterprise Agentic AI solutions with Azure.
 
 ---
 
-
 ---
 
-<a id="document-021"></a>
 ## Source: `Top-AI-Multi-Agent-Patterns.md`
 
 > Source content follows verbatim. The archived source is the canonical copy.
 
 # Top AI Multi-Agent Patterns
 
-**Source:** techwith.ram | Multi-Agent Systems Series  
+**Source:** techwith.ram | Multi-Agent Systems Series\
 **Total Patterns:** 8 architectural patterns every AI builder needs to know — with real-world examples and when to use each.
 
 ---
@@ -14884,8 +14621,8 @@ flowchart TD
 
 > All agents report back to supervisor. Supervisor decides: next agent or FINISH.
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Research pipelines, content creation, any multi-step workflow needing intelligent routing. |
 | **Key Insight** | The supervisor doesn't do the work — it decides who does. One brain, many hands. |
 
@@ -14910,8 +14647,8 @@ flowchart LR
 
 > No branching. No routing. Each agent enriches the context and passes it forward.
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Document processing, ETL pipelines, structured data transformation, translation workflows. |
 | **Key Insight** | The simplest MAS pattern. Predictable, easy to debug, no dynamic decisions needed. |
 
@@ -14944,8 +14681,8 @@ flowchart TD
 
 > All agents run simultaneously. 4x faster than sequential for independent tasks.
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Market research, large-scale analysis, any task that can be split into truly independent parts. |
 | **Key Insight** | Speed multiplier. If tasks don't depend on each other — run them simultaneously. |
 
@@ -14970,8 +14707,8 @@ flowchart TD
     CRIT -->|PASS| PASS
 ```
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Code generation, essay writing, legal drafts, any output needing quality assurance. |
 | **Key Insight** | Self-correcting systems. A different AI reviewing another AI's work catches what the generator misses. |
 
@@ -15001,8 +14738,8 @@ flowchart TD
     EM --> TA
 ```
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Enterprise workflows, complex software projects, large-scale data pipelines — anything with clear domain separation. |
 | **Key Insight** | Scales without chaos. Each manager owns its domain — the top agent never gets overwhelmed. |
 
@@ -15032,8 +14769,8 @@ flowchart TD
 
 > Only one agent is ever called per request. Fast, low-cost, and easy to expand.
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Customer support systems, helpdesks, chatbots handling multiple intents — any triage scenario. |
 | **Key Insight** | The simplest way to have specialists without complexity. Add more specialists by just adding more routes. |
 
@@ -15062,8 +14799,8 @@ flowchart TD
     PHASE1 --> PHASE2
 ```
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Complex software engineering, autonomous coding agents, long research projects requiring structured decomposition. |
 | **Key Insight** | Separating thinking from doing reduces errors massively. The planner never gets confused by execution details. |
 
@@ -15095,8 +14832,8 @@ flowchart TD
 
 > Agents never call each other. They speak through shared state. This is how LangGraph works natively.
 
-| | |
-|---|---|
+|  |  |
+| --- | --- |
 | **Best For** | Any LangGraph-based MAS. Stateful agents, long-running tasks, systems requiring full audit trails. |
 | **Key Insight** | Decouples agents completely. Add or remove agents without changing any others — just update what they read/write. |
 
@@ -15105,7 +14842,7 @@ flowchart TD
 ## Quick Reference Summary
 
 | Pattern | Core Idea | Best For |
-|---|---|---|
+| --- | --- | --- |
 | **01 Supervisor** | One orchestrator routes to specialists in a loop | Research pipelines, multi-step workflows |
 | **02 Pipeline** | Fixed sequential chain, no routing | ETL, document processing, translation |
 | **03 Parallel** | Independent agents run simultaneously, aggregated | Market research, large-scale analysis |
@@ -15115,6 +14852,4 @@ flowchart TD
 | **07 Plan Then Execute** | Planner decoupled from executor agents | Autonomous coding, research projects |
 | **08 Shared Memory** | All agents read/write a common blackboard state | LangGraph MAS, stateful long-running tasks |
 
-
 ---
-

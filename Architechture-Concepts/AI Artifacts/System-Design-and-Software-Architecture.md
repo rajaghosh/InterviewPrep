@@ -2,6 +2,42 @@
 
 > Consolidated from 19 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+System-design fundamentals, APIs, distributed systems, architecture patterns, trade-offs, scalability and interview case studies.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+
+For end-to-end architecture discovery, NFRs, C4 views, resilience patterns, capacity estimation and system-design interview practice, see [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md).
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart LR
+  U[Clients] --> EDGE[Edge / gateway]
+  EDGE --> SVC[Application services]
+  SVC --> CACHE[Cache]
+  SVC --> DB[(Persistent data)]
+  SVC --> Q[Queue / event stream]
+  Q --> WORK[Async workers]
+  WORK --> DB
+  OBS[Logs, metrics and traces] -. observe .-> EDGE
+  OBS -. observe .-> SVC
+  OBS -. observe .-> WORK
+```
+
+**Related topics:** [Azure and Cloud](Azure-and-Cloud.md) · [.NET Development](.NET-and-Application-Development.md) · [Reliability](Reliability-and-Observability.md) · [Security](Security-Authentication-and-Privacy.md)
+
+---
+
 ## Contents
 
 - [12-Architecture-Concepts-Every-Developer-Should-Know.md](#document-001)

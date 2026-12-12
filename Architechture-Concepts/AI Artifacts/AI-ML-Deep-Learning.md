@@ -2,6 +2,34 @@
 
 > Consolidated from 13 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Foundations of AI and machine learning, deep-learning concepts, model lifecycle, MLOps, and interview-oriented material.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart LR
+  A[Problem and data] --> B[Data preparation]
+  B --> C[Model selection and training]
+  C --> D[Evaluation and validation]
+  D --> E[Deployment]
+  E --> F[Monitoring and feedback]
+  F --> B
+  C -. specialised model families .-> G[Deep learning]
+  E -. operational lifecycle .-> H[MLOps]
+```
+
+**Related topics:** [Generative AI and LLMs](Generative-AI-LLMs.md) · [RAG and AI Search](RAG-and-AI-Search.md) · [Reliability and Observability](Reliability-and-Observability.md)
+
+---
+
 ## Contents
 
 - [AI-ML-Interview-QA-Complete-Guide.md](#document-001)

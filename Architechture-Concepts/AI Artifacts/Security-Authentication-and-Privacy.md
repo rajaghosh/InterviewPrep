@@ -2,6 +2,39 @@
 
 > Consolidated from 6 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Identity, authentication, authorization, cloud security, privacy and security architecture for AI-enabled systems.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+
+For cross-cutting enterprise security architecture, AI threat scenarios and security interview practice, see [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md).
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart TD
+  ID[Identity] --> AUTHN[Authentication]
+  AUTHN --> AUTHZ[Authorization]
+  AUTHZ --> POL[Policy and least privilege]
+  POL --> RES[Protected resource]
+  SEC[Secrets and key management] -. protects credentials .-> RES
+  AUD[Audit and monitoring] -. records access .-> RES
+  DATA[Data classification and privacy controls] -. protects data .-> RES
+```
+
+**Related topics:** [Azure and Cloud](Azure-and-Cloud.md) · [AI Agents](AI-Agents-and-Multi-Agent-Systems.md) · [RAG](RAG-and-AI-Search.md) · [System Design](System-Design-and-Software-Architecture.md)
+
+---
+
 ## Contents
 
 - [consolidated/Authentication-7-Core-Concepts-Guide.md](#document-001)

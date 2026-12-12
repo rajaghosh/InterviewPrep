@@ -2,6 +2,40 @@
 
 > Consolidated from 3 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Reliability engineering, chaos engineering, observability signals, monitoring and operational feedback loops.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+
+For resilience patterns, production telemetry, deployment/rollback, incident reasoning and reliability interview questions, see [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md).
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart LR
+  S[Service behaviour] --> T[Telemetry: logs, metrics, traces]
+  T --> SLI[SLIs and SLOs]
+  SLI --> A[Alerting and detection]
+  A --> I[Incident response]
+  I --> R[Recovery and learning]
+  R --> IMP[Resilience improvements]
+  IMP --> S
+  CHAOS[Controlled failure testing] -. validates .-> IMP
+```
+
+**Related topics:** [System Design](System-Design-and-Software-Architecture.md) · [Azure and Cloud](Azure-and-Cloud.md) · [Security](Security-Authentication-and-Privacy.md)
+
+---
+
 ## Contents
 
 - [chaos-engg-Complete.md](#document-001)

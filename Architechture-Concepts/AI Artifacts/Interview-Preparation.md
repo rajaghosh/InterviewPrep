@@ -2,6 +2,38 @@
 
 > Consolidated from 7 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Interview question banks, answer structures, architecture concepts and preparation material.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+
+Use the [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md) for a structured architect interview method, system-design scenarios, Azure integration questions, RAG/agentic AI questions, cross-question prompts and project-story preparation.
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart TD
+  Q[Interview question] --> CL[Clarify scope and assumptions]
+  CL --> ST[Structure the response]
+  ST --> EX[Explain concepts and examples]
+  EX --> TR[Discuss trade-offs and failure modes]
+  TR --> VAL[Validate with constraints]
+  VAL --> SUM[Concise conclusion]
+```
+
+**Related topics:** [AI/ML](AI-ML-Deep-Learning.md) · [Azure](Azure-and-Cloud.md) · [System Design](System-Design-and-Software-Architecture.md) · [Agile and Leadership](Agile-Project-Leadership.md)
+
+---
+
 ## Contents
 
 - [consolidated_md/Description-Questions-Complete.md](#document-001)

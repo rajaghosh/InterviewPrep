@@ -1,27 +1,67 @@
-# Architecture Concepts ? Consolidated Topic Library
+# Architecture and Engineering Knowledge Base
 
-Processed 160 Markdown/text source documents. The `old artifacts` folder was excluded. Original relative paths are preserved under `Archived/sources/`.
+## Purpose and preservation model
 
-Each source is retained in full under one primary topic. The duplicate/context register records exact copies and likely overlaps. Diagrams and tables are preserved in topic files; generated SVG replacements are documented in the diagram README.
+This library organizes the uploaded knowledge into dedicated topic documents while preserving the original source material. The three top-level folders have distinct roles:
 
-## Topic files
+- **`Archived/`** — canonical, unmodified source material. Treat this as the original record.
+- **`assets/`** — shared visual assets supplied with the archive.
+- **`AI Artifacts/`** — refined topic library, navigation, editorial diagrams, traceability records, and audit results.
 
-- [AI, machine learning, and deep learning ? 13 sources](AI-ML-Deep-Learning.md)
-- [Generative AI and LLMs ? 12 sources](Generative-AI-LLMs.md)
-- [RAG and AI search ? 9 sources](RAG-and-AI-Search.md)
-- [AI agents and multi-agent systems ? 21 sources](AI-Agents-and-Multi-Agent-Systems.md)
-- [Azure and cloud ? 26 sources](Azure-and-Cloud.md)
-- [System design and software architecture ? 19 sources](System-Design-and-Software-Architecture.md)
-- [Frontend, UI, and mobile ? 16 sources](Frontend-UI-and-Mobile.md)
-- [.NET and application development ? 5 sources](.NET-and-Application-Development.md)
-- [Developer tools and Claude Code ? 14 sources](Developer-Tools-and-Claude-Code.md)
-- [Reliability and observability ? 3 sources](Reliability-and-Observability.md)
-- [Security, authentication, and privacy ? 6 sources](Security-Authentication-and-Privacy.md)
-- [Interview preparation ? 7 sources](Interview-Preparation.md)
-- [Agile and project leadership ? 8 sources](Agile-Project-Leadership.md)
-- [Data and analytics ? 1 sources](Data-and-Analytics.md)
-- [Duplicate and Context Overlap Register](Duplicate-Context-Register.md)
+**Preservation guarantee:** all 160 source documents listed in the source inventory have their full normalized text present in their assigned topic artifact. Sources that were not already embedded as one uninterrupted block have been added as clearly labelled verbatim preservation supplements. Repetition is intentionally retained.
 
+## Start here
+
+0. Read the [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md) for cross-topic architecture methods, reference diagrams, production considerations and architect-level interview practice.
+1. Read the [Preservation and Structure Audit](Preservation-and-Structure-Audit.md) for the changes and verification results.
+2. Use the [Source-to-Artifact Traceability Matrix](Source-to-Artifact-Traceability-Matrix.md) to locate any archived source in its topic document.
+3. Open the [CSV traceability matrix](Source-to-Artifact-Traceability-Matrix.csv) for source hashes and machine-readable mapping.
+4. Use the [Duplicate and Context Overlap Register](Duplicate-Context-Register.md) to understand repeated and overlapping material.
+5. Review the [Revision 2 Change Log](CHANGELOG-REVISION-2.md) for the exact modifications.
+
+## Advanced architecture learning pack
+
+- [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md) — 32 additional diagrams covering distributed systems, APIs, Azure integration, data lifecycle, RAG, agents, security, observability and .NET; five end-to-end case studies; 20 architect-level interview questions with answer outlines; implementation walkthroughs and study exercises.
+- [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md) — architecture discovery, NFRs, system design, Azure integration, production RAG, agentic AI, security, LLMOps and interview method.
+
+## Cross-topic companion
+
+- [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md) — architecture discovery, NFRs, system design, Azure integration, RAG, agents, security, reliability, capacity planning and interview scenarios.
+
+## Dedicated topic documents
+
+| Topic | Dedicated file | Archived source documents |
+|---|---|---:|
+| AI, machine learning, and deep learning | [`AI-ML-Deep-Learning.md`](AI-ML-Deep-Learning.md) | 13 |
+| Generative AI and LLMs | [`Generative-AI-LLMs.md`](Generative-AI-LLMs.md) | 12 |
+| RAG and AI search | [`RAG-and-AI-Search.md`](RAG-and-AI-Search.md) | 9 |
+| AI agents and multi-agent systems | [`AI-Agents-and-Multi-Agent-Systems.md`](AI-Agents-and-Multi-Agent-Systems.md) | 21 |
+| Azure and cloud | [`Azure-and-Cloud.md`](Azure-and-Cloud.md) | 26 |
+| System design and software architecture | [`System-Design-and-Software-Architecture.md`](System-Design-and-Software-Architecture.md) | 19 |
+| Frontend, UI, and mobile | [`Frontend-UI-and-Mobile.md`](Frontend-UI-and-Mobile.md) | 16 |
+| .NET and application development | [`.NET-and-Application-Development.md`](.NET-and-Application-Development.md) | 5 |
+| Developer tools and Claude Code | [`Developer-Tools-and-Claude-Code.md`](Developer-Tools-and-Claude-Code.md) | 14 |
+| Reliability and observability | [`Reliability-and-Observability.md`](Reliability-and-Observability.md) | 3 |
+| Security, authentication, and privacy | [`Security-Authentication-and-Privacy.md`](Security-Authentication-and-Privacy.md) | 6 |
+| Interview preparation | [`Interview-Preparation.md`](Interview-Preparation.md) | 7 |
+| Agile and project leadership | [`Agile-Project-Leadership.md`](Agile-Project-Leadership.md) | 8 |
+| Data and analytics | [`Data-and-Analytics.md`](Data-and-Analytics.md) | 1 |
+
+Each topic document contains:
+
+- A short orientation explaining the topic's scope.
+- An editorial topic map to show major relationships and reading flow.
+- Navigation links to related topic files.
+- The complete source material assigned to that topic, including original examples, code, references, repeated context and diagrams.
+- A clearly labelled verbatim supplement where needed to close a source-preservation gap.
+
+## Diagram policy
+
+Original Mermaid diagrams and image references are retained with their source material. Added topic maps are explicitly labelled **editorial navigation diagrams**; they help readers understand the subject structure but do not replace source diagrams or claim to be original diagrams.
+
+## Source inventory
+
+**Total mapped source documents: 160 across 14 topic files.**
 ## Source inventory
 
 - `AI-ML-Deep-Learning` ? `AI-ML-Interview-QA-Complete-Guide.md`

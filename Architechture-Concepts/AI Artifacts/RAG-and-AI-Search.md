@@ -2,6 +2,46 @@
 
 > Consolidated from 9 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Knowledge ingestion, chunking, embeddings, indexing, retrieval strategies, grounding, evaluation and production RAG.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+## Architecture and interview companion
+For expanded diagrams, detailed sequences, end-to-end case studies and architect-level interview practice, see [Advanced Architecture Deep Dives and Case Studies](Advanced-Architecture-Deep-Dives-and-Case-Studies.md).
+
+
+For a complete production RAG architecture, ingestion/retrieval design, evaluation matrix, security controls and RAG interview questions, see [Architecture Design and Interview Companion](Architecture-and-Interview-Companion.md).
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart TD
+  S[Knowledge sources] --> I[Ingestion]
+  I --> X[Extraction and normalization]
+  X --> C[Chunking and metadata]
+  C --> E[Embedding generation]
+  E --> VI[Vector index]
+  C --> KI[Keyword index]
+  Q[User query] --> QR[Query processing]
+  QR --> RET[Hybrid retrieval]
+  VI --> RET
+  KI --> RET
+  RET --> RR[Filtering / reranking]
+  RR --> CTX[Grounded context]
+  CTX --> LLM[LLM response]
+  LLM --> A[Answer with source references]
+```
+
+**Related topics:** [Generative AI and LLMs](Generative-AI-LLMs.md) · [AI Agents](AI-Agents-and-Multi-Agent-Systems.md) · [Azure and Cloud](Azure-and-Cloud.md) · [Security](Security-Authentication-and-Privacy.md)
+
+---
+
 ## Contents
 
 - [Agentic-Search-Azure-AI-Search-Complete-Guide.md](#document-001)

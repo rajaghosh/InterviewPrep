@@ -2,6 +2,34 @@
 
 > Consolidated from 16 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Frontend architecture, UI design and implementation, frameworks, mobile considerations and user-experience structure.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart TD
+  USER[User interaction] --> VIEW[Presentation components]
+  VIEW --> STATE[UI state and navigation]
+  STATE --> CLIENT[API / data client]
+  CLIENT --> BACK[Backend services]
+  BACK --> CLIENT
+  CLIENT --> STATE
+  STATE --> VIEW
+  A11Y[Accessibility, responsiveness and device constraints] -. cross-cutting .-> VIEW
+```
+
+**Related topics:** [System Design](System-Design-and-Software-Architecture.md) · [.NET Development](.NET-and-Application-Development.md)
+
+---
+
 ## Contents
 
 - [consolidated/Description-Mobile-Complete.md](#document-001)

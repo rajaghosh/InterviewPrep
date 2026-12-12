@@ -2,6 +2,31 @@
 
 > Consolidated from 1 source document(s). Each source is retained in full below, including repeated material and diagrams. Exact duplicates and likely topic overlap are recorded in `Duplicate-Context-Register.md`.
 
+
+
+## Topic orientation
+
+Data-analysis interview preparation and the supplied data/analytics reference material.
+
+**How to use this file:** Start with the overview diagram, then use the contents list to navigate the source documents. Original source sections are retained below; where a source required recovery, it is included in a clearly labelled verbatim preservation supplement. Repeated material is intentionally retained rather than silently discarded.
+
+### Topic map (editorial navigation diagram)
+
+The diagram below is an added navigation aid. It summarizes the broad relationships between concepts in this topic; it does not replace or reinterpret the detailed diagrams embedded in the original sources.
+
+```mermaid
+flowchart LR
+  SRC[Data sources] --> ING[Ingestion]
+  ING --> CLEAN[Cleaning and validation]
+  CLEAN --> MODEL[Analysis / data model]
+  MODEL --> INS[Insights]
+  INS --> COM[Communication and decisions]
+```
+
+**Related topics:** [AI/ML](AI-ML-Deep-Learning.md)
+
+---
+
 ## Contents
 
 - [Zomato-Data-Analyst-Interview-Questions.md](#document-001)

@@ -9,7 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Step1 - Basic AI Concepts\AI Concepts_1_Planning_Agent.py" />
+    <Compile Include="Step1 - Basic AI Concepts\AI Concepts_1_coding\AI Concepts_1_Planning_Agent.py" />
+    <Compile Include="Step1 - Basic AI Concepts\AI Concepts_6 - Interview to actual concepts.txt" />
   </ItemGroup>
 
 </Project>
