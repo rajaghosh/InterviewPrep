@@ -1,17 +1,17 @@
-# claudeCode_llm_caller
+# claudeCode_key
 
 Ask Claude questions from your own Python scripts, using the Claude Code login you already have. No API key needed.
 
 Two modules, used together or separately:
 
-- **`claudeCode_llm_caller.py`** sends each question to Claude Code's non-interactive mode (`claude -p`) and returns Claude's answer. Standard library only.
+- **`claudeCode_key.py`** sends each question to Claude Code's non-interactive mode (`claude -p`) and returns Claude's answer. Standard library only.
 - **`claudeCode_langchain.py`** wraps it as `ChatClaudeCode`, a LangChain chat model, for chains, agents with tools, LangGraph and LangSmith.
 
-Two working examples are in this folder: [test1.py](test1.py), a command-line app, and [test2.py](test2.py), which shows LangChain calling claudeCode_llm_caller.
+Two working examples are in this folder: [test1.py](test1.py), a command-line app, and [test2.py](test2.py), which shows LangChain calling claudeCode_key.
 
 ## Requirements
 
-- **Python 3.9 or later** for `claudeCode_llm_caller.py`. On macOS, Apple's built-in `python3` (3.9) is fine.
+- **Python 3.9 or later** for `claudeCode_key.py`. On macOS, Apple's built-in `python3` (3.9) is fine.
 - **Claude Code, signed in**, on Windows or macOS. The VS Code extension is enough: if you can chat with Claude in VS Code, the module can use it.
 - **For LangChain and LangGraph:** Python 3.10 or later, and `pip install langchain langgraph`. The LangSmith client comes with LangChain.
 
@@ -20,7 +20,7 @@ Two working examples are in this folder: [test1.py](test1.py), a command-line ap
 Keep the modules in the same folder as your script (or add that folder to `PYTHONPATH`), then:
 
 ```python
-from claudeCode_llm_caller import ask_llm
+from claudeCode_key import ask_llm
 
 answer = ask_llm("What is the CAP theorem? Answer in 2 sentences.")
 print(answer)
@@ -58,7 +58,7 @@ ask_llm(question, system_prompt=DEFAULT_SYSTEM_PROMPT, model=None, effort=None, 
 Returns the answer text. Each call stands alone: Claude doesn't see your earlier questions, and nothing is saved in Claude Code's history.
 
 ```python
-from claudeCode_llm_caller import ask_llm
+from claudeCode_key import ask_llm
 
 review = ask_llm(
     "Review this design: one Postgres instance behind three API servers.",
@@ -74,7 +74,7 @@ print(review)
 Use `ClaudeChat` when follow-up questions need the earlier ones.
 
 ```python
-from claudeCode_llm_caller import ClaudeChat
+from claudeCode_key import ClaudeChat
 
 chat = ClaudeChat(effort="low")
 print(chat.ask("What is a vector database? Answer in one sentence."))
@@ -97,7 +97,7 @@ Each `ClaudeChat` is saved as one session in Claude Code's history. That's what 
 - `"session_id"`: with `keep_session=True`, pass it back as `session_id=` to continue the conversation.
 
 ```python
-from claudeCode_llm_caller import run_claude
+from claudeCode_key import run_claude
 
 data = run_claude(
     "Rate this interview answer from 1 to 5: 'TCP is connectionless.'",
@@ -123,7 +123,7 @@ A simple chain doesn't need `ChatClaudeCode`. You can wrap `ask_llm()` in a `Run
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
-from claudeCode_llm_caller import DEFAULT_SYSTEM_PROMPT, ask_llm
+from claudeCode_key import DEFAULT_SYSTEM_PROMPT, ask_llm
 
 def call_claude(prompt_value):
     messages = prompt_value.to_messages()
@@ -247,7 +247,7 @@ To trace plain calls that don't go through LangChain, wrap them with `traceable`
 
 ```python
 from langsmith import traceable
-from claudeCode_llm_caller import ask_llm
+from claudeCode_key import ask_llm
 
 ask = traceable(run_type="llm", name="claude-code")(ask_llm)
 print(ask("What is RAG?"))
@@ -270,7 +270,7 @@ LangChain then runs the tools and sends the results back on the next call, the s
 Every failure raises `ClaudeCodeError`, so one `except` covers them all:
 
 ```python
-from claudeCode_llm_caller import ClaudeCodeError, ask_llm
+from claudeCode_key import ClaudeCodeError, ask_llm
 
 try:
     print(ask_llm("Explain the ReAct agent pattern."))
@@ -298,7 +298,7 @@ except ClaudeCodeError as e:
 4. The newest copy bundled with the Claude Code extension in your VS Code extensions folder, found the same way the extension itself finds it.
 
 ```python
-from claudeCode_llm_caller import find_claude
+from claudeCode_key import find_claude
 
 print(find_claude())
 ```
@@ -344,7 +344,7 @@ On macOS, use `python3` instead of `python`. With the LangSmith variables set, e
 
 ## Example: test2.py
 
-[test2.py](test2.py) runs the LangChain examples on Claude Code and shows both ways of connecting LangChain to claudeCode_llm_caller:
+[test2.py](test2.py) runs the LangChain examples on Claude Code and shows both ways of connecting LangChain to claudeCode_key:
 
 | Command | What it runs |
 |---|---|

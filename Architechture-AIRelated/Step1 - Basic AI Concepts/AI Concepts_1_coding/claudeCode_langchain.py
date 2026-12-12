@@ -10,7 +10,7 @@ agents with tools (langchain.agents.create_agent), LangGraph graphs, and LangSmi
     print(llm.invoke("What is RAG?").content)
 
 Needs LangChain (Python 3.10+):  pip install langchain langgraph
-See claudeCode_llm_caller.md for the full guide.
+See claudeCode_key.md for the full guide.
 """
 
 import json
@@ -24,7 +24,7 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 from langchain_core.utils.function_calling import convert_to_openai_tool
 from pydantic import ConfigDict
 
-from claudeCode_llm_caller import DEFAULT_SYSTEM_PROMPT, DEFAULT_TIMEOUT, answering_model, run_claude
+from claudeCode_key import DEFAULT_SYSTEM_PROMPT, DEFAULT_TIMEOUT, answering_model, run_claude
 
 __all__ = ["ChatClaudeCode"]
 

@@ -1,9 +1,9 @@
 """
-LangChain examples that use Claude through claudeCode_llm_caller - no API key needed.
+LangChain examples that use Claude through claudeCode_key - no API key needed.
 
-Two ways to connect LangChain to claudeCode_llm_caller:
+Two ways to connect LangChain to claudeCode_key:
   1. Wrap ask_llm() in a RunnableLambda. The simplest way, and enough for chains like prompt | llm | parser.
-  2. Use ChatClaudeCode (claudeCode_langchain.py), a full LangChain chat model built on claudeCode_llm_caller.
+  2. Use ChatClaudeCode (claudeCode_langchain.py), a full LangChain chat model built on claudeCode_key.
      Needed for agents with tools, and for keeping who-said-what in conversations.
 
 Usage (use python3 instead of python on macOS; needs: pip install langchain langgraph):
@@ -26,8 +26,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from langchain_core.tools import tool
 
-from claudeCode_langchain import ChatClaudeCode  # way 2: a chat model built on claudeCode_llm_caller
-from claudeCode_llm_caller import DEFAULT_SYSTEM_PROMPT, ClaudeCodeError, ask_llm  # way 1
+from claudeCode_langchain import ChatClaudeCode  # way 2: a chat model built on claudeCode_key
+from claudeCode_key import DEFAULT_SYSTEM_PROMPT, ClaudeCodeError, ask_llm  # way 1
 
 # Settings for every example. test2.md explains every value, and why there's no temperature setting.
 MODEL = None   # None = your Claude Code default model; or "opus", "sonnet", "haiku", "fable"
@@ -44,7 +44,7 @@ parser = StrOutputParser()
 # ---------- Way 1: call ask_llm() directly from a chain ----------
 
 def call_claude(prompt_input: PromptValue | str) -> str:
-    """Send a LangChain prompt to Claude with claudeCode_llm_caller.ask_llm().
+    """Send a LangChain prompt to Claude with claudeCode_key.ask_llm().
 
     System messages become the system prompt, and the other messages become the user prompt.
     """
@@ -97,7 +97,7 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # no crash on Windows when output is redirected
 
-    p = argparse.ArgumentParser(description="LangChain examples that use Claude through claudeCode_llm_caller.")
+    p = argparse.ArgumentParser(description="LangChain examples that use Claude through claudeCode_key.")
     p.add_argument("example", nargs="?", choices=[*EXAMPLES, "all"], default="all",
                    help="which example to run (default: all)")
     p.add_argument("text", nargs="?", help="the topic or question for the example (optional)")

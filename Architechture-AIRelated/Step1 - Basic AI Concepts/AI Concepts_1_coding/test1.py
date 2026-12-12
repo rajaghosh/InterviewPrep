@@ -1,7 +1,7 @@
 """
 Ask an LLM (Claude) from the command line - no API key needed.
 
-Every call goes through Claude Code: claudeCode_llm_caller.py for plain Python, and
+Every call goes through Claude Code: claudeCode_key.py for plain Python, and
 claudeCode_langchain.py (ChatClaudeCode) for LangChain and LangGraph.
 
 Usage (use python3 instead of python on macOS):
@@ -20,7 +20,7 @@ LangSmith tracing: set LANGSMITH_TRACING=true and LANGSMITH_API_KEY=<your key>, 
 import argparse
 import sys
 
-from claudeCode_llm_caller import ClaudeChat, ClaudeCodeError, ask_llm, find_claude
+from claudeCode_key import ClaudeChat, ClaudeCodeError, ask_llm, find_claude
 
 SYSTEM_PROMPT = (
     "You are a helpful assistant for software architecture and AI interview prep. "
@@ -54,7 +54,7 @@ def traced(fn, name: str):
     return traceable(run_type="llm", name=name)(fn)
 
 
-# ---------- Plain Python: claudeCode_llm_caller ----------
+# ---------- Plain Python: claudeCode_key ----------
 
 def ask_once(args: argparse.Namespace) -> None:
     ask = traced(ask_llm, "claude-code ask_llm")

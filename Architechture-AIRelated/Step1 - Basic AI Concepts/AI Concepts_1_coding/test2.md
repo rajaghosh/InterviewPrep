@@ -83,4 +83,4 @@ Useful background for interviews, since many other models still have these setti
 | Effort | `EFFORT = "low"` | `--effort low` | `ask_llm(..., effort="low")` or `ChatClaudeCode(effort="low")` |
 | Temperature | Not available | `--temperature` explains why | Not available |
 
-[claudeCode_llm_caller.md](claudeCode_llm_caller.md) has the full guide to the modules.
+[claudeCode_key.md](claudeCode_key.md) has the full guide to the modules.

@@ -2,7 +2,7 @@ r"""
 LangChain examples that call Claude through Claude Code, with no API key.
 
 The same examples and structure as test2_b.py, but using ChatClaudeCode (claudeCode_langchain.py, built on
-claudeCode_llm_caller) instead of ChatAnthropic. Every request goes through Claude Code and uses your
+claudeCode_key) instead of ChatAnthropic. Every request goes through Claude Code and uses your
 Claude Code login, so it counts toward your Claude plan's usage rather than being billed to an API key.
 
 Claude Code must be installed and signed in (the VS Code extension is enough). If it isn't found automatically:
@@ -28,7 +28,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 
 from claudeCode_langchain import ChatClaudeCode
-from claudeCode_llm_caller import ClaudeCodeError, find_claude
+from claudeCode_key import ClaudeCodeError, find_claude
 
 # ---------- Claude Code (in place of an API key) ----------
 # The Claude Code program that answers, found automatically. It uses your Claude Code login.

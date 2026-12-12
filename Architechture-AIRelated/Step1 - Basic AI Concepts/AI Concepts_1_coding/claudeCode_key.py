@@ -1,10 +1,10 @@
 """
-claudeCode_llm_caller - ask Claude questions from Python through Claude Code (no API key needed).
+claudeCode_key - ask Claude questions from Python through Claude Code (no API key needed).
 
 Each call runs Claude Code's non-interactive mode (`claude -p`), which uses the account you're
 already logged into in Claude Code (the CLI or the VS Code extension).
 
-    from claudeCode_llm_caller import ask_llm, ClaudeChat
+    from claudeCode_key import ask_llm, ClaudeChat
 
     print(ask_llm("What is RAG?"))           # one-off question
 
@@ -13,7 +13,7 @@ already logged into in Claude Code (the CLI or the VS Code extension).
     print(chat.ask("Give me a short example."))
 
 For LangChain, LangGraph and LangSmith, use ChatClaudeCode from claudeCode_langchain.py.
-See claudeCode_llm_caller.md for the full guide.
+See claudeCode_key.md for the full guide.
 """
 
 from __future__ import annotations  # lets the "str | None" hints work on Python 3.9 (Apple's built-in python3)
